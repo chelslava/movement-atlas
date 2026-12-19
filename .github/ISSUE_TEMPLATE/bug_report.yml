@@ -1,0 +1,38 @@
+name: Bug report / Сообщить об ошибке
+description: Something does not work as expected / Что-то работает не так, как ожидалось
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / Что произошло?
+      description: Describe the problem and what you expected / Опишите проблему и ожидаемое поведение
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL (with query parameters) / Адрес страницы (с параметрами)
+      placeholder: https://USERNAME.github.io/movement-atlas/?view=top
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS / Браузер и ОС
+      placeholder: Chrome 140, Windows 11 / Safari on iPhone 15
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors / Ошибки консоли
+      description: DevTools → Console / Network
+      render: shell

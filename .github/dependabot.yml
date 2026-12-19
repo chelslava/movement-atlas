@@ -1,0 +1,16 @@
+# Автоматические обновления зависимостей: npm-пакеты (Three.js, Vite)
+# и версии GitHub Actions. Проверка раз в месяц, чтобы не засорять репозиторий.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # Все минорные и патч-обновления приходят одним pull request
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,24 @@
+name: Model accuracy / Точность модели
+description: A part, description or kinematics does not match the real movement / Деталь, описание или кинематика не соответствуют реальному калибру
+labels: [accuracy]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part (key from slava2414_parts.json) / Деталь (ключ из slava2414_parts.json)
+      placeholder: balance_wheel
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is inaccurate? / Что неточно?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source / Источник
+      description: Link, photo or document that confirms the correction / Ссылка, фото или документ, подтверждающие исправление
+    validations:
+      required: true

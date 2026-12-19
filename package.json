@@ -1,0 +1,33 @@
+{
+  "name": "movement-atlas",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Interactive 3D exploded views of mechanical watch movements (Three.js + Vite) / Интерактивные 3D-разборки часовых калибров",
+  "keywords": [
+    "threejs",
+    "three.js",
+    "vite",
+    "3d",
+    "webgl",
+    "watch",
+    "movement",
+    "horology",
+    "exploded-view",
+    "github-pages"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}
