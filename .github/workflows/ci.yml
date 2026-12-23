@@ -22,7 +22,7 @@ jobs:
     steps:
       # Получаем исходники репозитория
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Устанавливаем Node.js той же версии, что и в deploy.yml, с кэшем npm
       - name: Set up Node.js
