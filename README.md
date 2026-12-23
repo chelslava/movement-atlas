@@ -180,6 +180,7 @@ Sub-path hosting is supported out of the box: assets are loaded through `import.
 ├── vite.config.js
 ├── CONTRIBUTING.md
 ├── CREDITS.md
+├── ROADMAP.md                  # phased plan: catalog, i18n, new calibers
 ├── README.md                    # English
 └── README.ru.md                 # Русский
 ```
@@ -253,10 +254,9 @@ After wiring a new model, verify the number of loaded parts, rotation centres, e
 ## Roadmap
 
 - [x] Slava 2414 — first model
-- [ ] Move assets to `public/models/` with a `models.json` manifest
-- [ ] Model switcher and a start page with previews
-- [ ] English interface (i18n) next to the Russian one
-- [ ] More calibers (suggestions are welcome via an [issue](../../issues/new/choose))
+- [ ] Next steps in [ROADMAP.md](ROADMAP.md): catalog infrastructure and English i18n ([#7](../../issues/7), [#8](../../issues/8)), then new calibers in order of fame and CAD availability — Слава 2428 ([#12](../../issues/12)), ETA/Unitas 6497 ([#9](../../issues/9)), ETA 2824-2 ([#10](../../issues/10)), Valjoux 7750 ([#11](../../issues/11)), Молния 3602 ([#13](../../issues/13)), Восток 2416 ([#14](../../issues/14)), Полёт 2609 ([#15](../../issues/15))
+
+Suggestions for other calibers are welcome via an [issue](../../issues/new/choose).
 
 ## Pre-release checklist
 
