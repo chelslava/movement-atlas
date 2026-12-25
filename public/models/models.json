@@ -307,6 +307,155 @@
           }
         }
       }
+    },
+    {
+      "id": "eta-6497",
+      "title": "ETA/Unitas 6497-1",
+      "shortTitle": "6497",
+      "overline": "ETA / UNITAS · ШВЕЙЦАРСКАЯ КЛАССИКА",
+      "subtitle": "Интерактивный разбор калибра",
+      "description": "Легендарный швейцарский ручной калибр 16½ линии для часовых школ и Panerai: один барабан, малая секунда на 9 часах, швейцарский анкерный спуск, 17 камней и защита Incabloc.",
+      "model": "models/eta-6497/model.glb",
+      "parts": "models/eta-6497/parts.json",
+      "preview": "models/eta-6497/preview.webp",
+      "partsCount": 64,
+      "tags": [
+        "36,6 × 4,5 мм",
+        "17 камней",
+        "2,5 Гц",
+        "Малая секунда на 9"
+      ],
+      "about": {
+        "heading": "ETA/Unitas 6497-1 — реконструкция по бюллетеню ETA",
+        "summary": "Крупный швейцарский механизм с ручным заводом, одним барабаном и малой секундной стрелкой на 9 часах. Построен параметрически по официальному техническому бюллетеню ETA CT 6497-1: планарные координаты осей, отверстия винтов мостов и передаточные числа колёс взяты из векторных чертежей производителя. Это первая зарубежная модель атласа.",
+        "facts": [
+          {
+            "value": "36,6 мм",
+            "label": "диаметр · высота 4,5 мм"
+          },
+          {
+            "value": "17",
+            "label": "рубиновых камней"
+          },
+          {
+            "value": "18 000",
+            "label": "полуколебаний в час · 2,5 Гц"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Почему 6497 — эталон для обучения и кастомных часов",
+            "text": "Калибр Unitas 6497 вышел в серию в 1950-е и позже стал ETA 6497-1. Его большая платина 16½ линии (36,6 мм), простая схема без календаря и удобная регулировка сделали его главным учебным механизмом часовых школ. В 1990-е и 2000-е он получил вторую жизнь в крупных наручных часах — прежде всего в Panerai Radiomir и Luminor, а также у сотен независимых мастерских. Модификация 6497-1 работает на 18 000 п/ч с запасом хода около 46 часов; версия 6497-2 поднимает частоту до 21 600 п/ч."
+          },
+          {
+            "title": "Точные передаточные числа и малая секунда на 9 часах",
+            "text": "Зубья колёс заданы по данным обучающего инструмента ETA и Horological Times: центральное колесо 80 зубьев и триб третьего 10 лопастей, третье колесо 60 и триб секундного 8, секундное колесо 70 и триб анкерного 7 — суммарное отношение от центра к анкеру ровно 600:1. Анкерное колесо с 15 клубообразными зубьями делает пять полушагов по 12° в секунду и оборачивается за 6 секунд. Секундное колесо делает оборот за минуту (6°/с), центральное — за час (0,1°/с). У 6497 секундное колесо находится строго напротив штока: при короне на 3 часах малая секунда оказывается на 9 часах (у «савонетного» 6498 малая секунда на 6 часах, иное взаимное положение секундного и третьего колёс, а также другое расположение храпового и коронного колёс и клика)."
+          },
+          {
+            "title": "Мосты, 17 камней и мелкие фирменные детали",
+            "text": "В отличие от многих клонов, мост барабана (Pos 18) накрывает и центральное колесо — его камень сидит там, а на отдельном трёхкаменном мосту передачи (Pos 16) расположены третье, секундное и анкерное колёса. Анкерная вилка под собственным двухвинтовым мостом (поз. 26). Учтены все 17 рабочих рубинов: 8 камней колёс, 2 камня оси вилки, 4 камня в опорах баланса Incabloc (по отверстному и накладному камню в каждой опоре), 2 рубиновые паллеты и импульсный камень ролика. На балансовом мосту воспроизведены держатель питона ETACHRON и градусник, а на мосту барабана — клик с пружиной, опорное кольцо и винт коронного колеса с левой резьбой (отвинчивается по часовой стрелке)."
+          },
+          {
+            "title": "Точность реконструкции и оси движения",
+            "text": "Геометрия создана с нуля в параметрическом скрипте Blender (src/model_eta6497.py), без переноса чужих CAD-моделей. По векторному бюллетеню ETA CT 6497-1 измерены планарные положения осей и винтов мостов (совпадение отверстий до сотых долей миллиметра), а модули зубчатых зацеплений вычислены из точных межосевых расстояний. Внешние контуры мостов собраны параметрически с упрощёнными фасками, осевые зазоры и толщины деталей увеличены для читаемости, посадка рычагов ремонтуара и вертикальное звено заводного триба с коронным колесом упрощены. В движке вращение колёс идёт вокруг вертикальной оси Y, поэтому горизонтальный шток и его трибы показаны неподвижными; скорости храпового и коронного колёс на мосту демонстрационные. Календаря в калибре нет, поэтому кнопки «Дата +1» и «День +1» здесь не выводятся."
+          }
+        ],
+        "links": [
+          {
+            "label": "Бюллетень ETA CT 6497-1 (PDF)",
+            "url": "https://www.om-mechanics.com/brochures/ETA%206497-1.pdf"
+          },
+          {
+            "label": "Watch-Wiki: ETA 6497",
+            "url": "https://www.watch-wiki.net/doku.php?id=eta_6497"
+          },
+          {
+            "label": "Grail Watch Wiki: ETA 6497",
+            "url": "https://wiki.grail-watch.com/index.php/ETA_6497"
+          },
+          {
+            "label": "Передаточные числа (Horology Student)",
+            "url": "http://horology-student.org/movements/modern-eta-and-clones/unitas-eta-6497-6498/"
+          },
+          {
+            "label": "Разборка (Case & Caliber)",
+            "url": "https://caseandcaliber.com/eta-6497-disassembly/"
+          }
+        ]
+      },
+      "i18n": {
+        "en": {
+          "title": "ETA/Unitas 6497-1",
+          "shortTitle": "6497",
+          "overline": "ETA / UNITAS · SWISS CLASSIC",
+          "subtitle": "Interactive movement breakdown",
+          "description": "The legendary Swiss hand-wound 16½-ligne calibre for watchmaking schools and Panerai: single barrel, small seconds at 9, Swiss lever escapement, 17 jewels and Incabloc protection.",
+          "tags": [
+            "36.6 × 4.5 mm",
+            "17 jewels",
+            "2.5 Hz",
+            "Small seconds at 9"
+          ],
+          "about": {
+            "heading": "ETA/Unitas 6497-1 — reconstruction from the ETA bulletin",
+            "summary": "A large Swiss manual-wind movement with a single barrel and a small seconds hand at 9. Built parametrically from the official ETA CT 6497-1 technical bulletin: planar arbor coordinates, bridge screw holes and gear tooth counts come from the manufacturer's vector drawings. The first non-Soviet model in the atlas.",
+            "facts": [
+              {
+                "value": "36.6 mm",
+                "label": "diameter · 4.5 mm height"
+              },
+              {
+                "value": "17",
+                "label": "ruby jewels"
+              },
+              {
+                "value": "18,000",
+                "label": "beats per hour · 2.5 Hz"
+              }
+            ],
+            "sections": [
+              {
+                "title": "Why the 6497 became the teaching and custom-watch benchmark",
+                "text": "Unitas launched the 6497 in the 1950s; it later became the ETA 6497-1. Its large 16½-ligne (36.6 mm) plate, calendar-free layout and easy regulation made it the standard school movement worldwide. From the 1990s onwards large wristwatches gave it a second career — most famously in the Panerai Radiomir and Luminor — alongside hundreds of independent makers. The 6497-1 runs at 18,000 vph with about 46 hours of power reserve; the 6497-2 variant runs at 21,600 vph."
+              },
+              {
+                "title": "Exact gear ratios and small seconds at 9",
+                "text": "Tooth counts follow the ETA training figures and Horological Times: 80-tooth centre wheel with a 10-leaf third pinion, 60-tooth third wheel with an 8-leaf fourth pinion, 70-tooth fourth wheel with a 7-leaf escape pinion — an exact 600:1 ratio from centre to escape. The 15-club-tooth escape wheel advances in five 12° half-steps per second and turns once every 6 seconds. The fourth (seconds) wheel turns once a minute (6°/s) and the centre wheel once an hour (0.1°/s). On the 6497 the fourth wheel sits directly opposite the stem: with the crown at 3, small seconds appear at 9 (the Savonette-style 6498 puts small seconds at 6, reverses the fourth/third wheel relationship and repositions the ratchet and crown wheels and click)."
+              },
+              {
+                "title": "Bridges, 17 jewels and signature details",
+                "text": "Unlike many clones, the barrel bridge (Pos 18) also carries the centre wheel — its jewel sits there, while a separate three-jewel train bridge (Pos 16) carries the third, fourth and escape wheels. The pallet fork has its own two-screw bridge (Pos 26). All 17 working rubies are accounted for: 8 train bearings, 2 fork staff bearings, 4 balance shock jewels (one pierced and one cap jewel per Incabloc setting), 2 ruby pallet stones and the roller impulse pin. The balance cock carries the ETACHRON stud holder and regulator index, and the barrel bridge includes the click with spring, crown wheel ring and left-hand crown wheel screw (unscrewed clockwise)."
+              },
+              {
+                "title": "Accuracy and motion axes",
+                "text": "All geometry is created from scratch by a parametric Blender script (src/model_eta6497.py), without copying third-party CAD models. Planar arbor positions and bridge screw holes were measured from the vector ETA CT 6497-1 bulletin to hundredths of a millimetre, and gear modules are computed from exact centre distances. Bridge outlines are parametric with simplified bevels, axial clearances and thicknesses are enlarged for legibility, and keyless lever engagement and the vertical link between winding pinion and crown wheel are simplified. Because the viewer rotates parts around vertical Y axes, the horizontal stem and its pinions are modelled fixed; ratchet and crown wheel speeds on the bridge are illustrative. This calibre has no calendar, so the Date +1 and Day +1 buttons stay hidden."
+              }
+            ],
+            "links": [
+              {
+                "label": "ETA CT 6497-1 bulletin (PDF)",
+                "url": "https://www.om-mechanics.com/brochures/ETA%206497-1.pdf"
+              },
+              {
+                "label": "Watch-Wiki: ETA 6497",
+                "url": "https://www.watch-wiki.net/doku.php?id=eta_6497"
+              },
+              {
+                "label": "Grail Watch Wiki: ETA 6497",
+                "url": "https://wiki.grail-watch.com/index.php/ETA_6497"
+              },
+              {
+                "label": "Gear ratios (Horology Student)",
+                "url": "http://horology-student.org/movements/modern-eta-and-clones/unitas-eta-6497-6498/"
+              },
+              {
+                "label": "Disassembly (Case & Caliber)",
+                "url": "https://caseandcaliber.com/eta-6497-disassembly/"
+              }
+            ]
+          }
+        }
+      }
     }
   ]
 }

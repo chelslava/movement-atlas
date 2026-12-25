@@ -16,7 +16,7 @@ The atlas grows in phases: first the shared infrastructure, then new calibers in
 ## Phase 2 — First new calibers, CAD-first
 
 - [x] [#12 Слава 2428](https://github.com/chelslava/movement-atlas/issues/12) — cheapest meaningful add: the same platform as 2414; validates the catalog before the big calibers
-- [ ] [#9 ETA/Unitas 6497](https://github.com/chelslava/movement-atlas/issues/9) — the classic Swiss hand-wound caliber (schools, Panerai era, custom watches); abundant CAD references ([GrabCAD](https://grabcad.com/library/tag/6497), [STLFinder](https://www.stlfinder.com/3dmodels/eta-6498-movement/))
+- [x] [#9 ETA/Unitas 6497](https://github.com/chelslava/movement-atlas/issues/9) — the classic Swiss hand-wound caliber (schools, Panerai era, custom watches); rebuilt parametrically from the official ETA CT 6497-1 technical bulletin (`eta-6497`, small seconds at 9)
 - [ ] [#10 ETA 2824-2](https://github.com/chelslava/movement-atlas/issues/10) — the most widespread Swiss automatic; open CAD reconstruction exists ([yepher/eta-2824-2-watch](https://github.com/yepher/eta-2824-2-watch), no license file — reference only)
 
 ## Phase 3 — Chronograph
@@ -64,7 +64,7 @@ The atlas grows in phases: first the shared infrastructure, then new calibers in
 ### Фаза 2 — Первые новые калибры, сначала те, у которых есть CAD
 
 - [x] [#12 Слава 2428](https://github.com/chelslava/movement-atlas/issues/12) — самое дешёвое расширение: та же платформа, что у 2414; проверяет каталог до больших калибров
-- [ ] [#9 ETA/Unitas 6497](https://github.com/chelslava/movement-atlas/issues/9) — классический швейцарский ручной калибр (часовые школы, эпоха Panerai, кастомные часы); много CAD-референсов
+- [x] [#9 ETA/Unitas 6497](https://github.com/chelslava/movement-atlas/issues/9) — классический швейцарский ручной калибр (часовые школы, эпоха Panerai, кастомные часы); параметрическая реконструкция по официальному бюллетеню ETA CT 6497-1 (`eta-6497`, малая секунда на 9 часах)
 - [ ] [#10 ETA 2824-2](https://github.com/chelslava/movement-atlas/issues/10) — самый распространённый швейцарский автомат; есть открытая CAD-реконструкция (без файла лицензии — только как референс размеров)
 
 ### Фаза 3 — Хронограф

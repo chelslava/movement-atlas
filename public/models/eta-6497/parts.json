@@ -1,0 +1,2065 @@
+{
+  "meta": {
+    "title": "ETA/Unitas 6497-1 — параметрическая реконструкция по бюллетеню ETA CT 6497-1",
+    "titleEn": "ETA/Unitas 6497-1 — parametric reconstruction from the ETA CT 6497-1 technical bulletin",
+    "caliber": "ETA 6497-1 (Unitas 6497)",
+    "diameterMm": 36.6,
+    "heightMm": 4.5,
+    "lignes": "16½",
+    "jewels": 17,
+    "jewelVariants": "17 рабочих камней в современном исполнении 6497-1; исторические версии Unitas с 15 камнями без полного амортизационного комплекта",
+    "frequencyBph": 18000,
+    "frequencyHz": 2.5,
+    "beatStepDeg": 12,
+    "powerReserveHours": 46,
+    "barrels": 1,
+    "toothCounts": "центральное колесо 80 / триб третьего 10; венец третьего 60 / триб секундного 8; венец секундного 70 / триб анкерного 7; анкерное колесо 15 клубообразных зубьев (передаточные модули m1≈0,131 мм, m2≈0,120 мм, m3≈0,101 мм по точным межосевым расстояниям)",
+    "layout": "Корона на 3 часах, малая секунда на 9 часах (6497); у 6498 малая секунда на 6 часах, секундное колесо с другой стороны третьего, иное положение храпового/коронного колёс и клика",
+    "displayScale": 3.6,
+    "units": "мм × 3,6 для экранного масштаба; осевые зазоры и толщины узлов визуально увеличены для читаемости",
+    "parts": 64,
+    "totalTris": 105945,
+    "accuracy": "Планарные координаты осей (барабан, центр, третье, секундное, анкерное, вилка, баланс, коронное колесо), отверстия винтов мостов, передаточные числа и спецификация камней/колёс восстановлены по официальному векторному бюллетеню ETA CT 6497-1 FDE 482160 09. Чужая 3D-геометрия не использовалась: мосты построены параметрическими объединениями с точными посадками, их внешние фаски и канавки упрощены. Вертикальные уровни колёс и рычагов ремонтуара распределены для чистой бесстолкновительной демонстрации.",
+    "kinematics": "Баланс, вилка и камни вилки осциллируют с частотой 2,5 Гц (18 000 п/ч). Анкерное колесо делает шаг -12° пять раз в секунду (оборот за 6 с), секундное колесо и стрелка малой секунды — 6°/с (оборот за 60 с), центральное колесо и минутная стрелка — 0,1°/с (оборот за час), часовое колесо и часовая стрелка — 1/12 часового темпа. Передаточные отношения колёсной системы соответствуют точным зубьям (80:10, 60:8, 70:7 = 600:1 между центром и анкером). Скорости барабана и заводных колёс на мосту барабана демонстрационные.",
+    "jewelAccounting": "Ровно 17 функциональных рубинов: 4 нижних камня передачи в платине + 4 верхних камня передачи (1 центрального в мосте барабана, 3 на мосту передачи) + 2 камня оси вилки + 4 камня опор баланса Incabloc (2 отверстных и 2 накладных) + 2 рубиновые паллеты + 1 импульсный камень ролика = 17.",
+    "sources": [
+      "https://www.om-mechanics.com/brochures/ETA%206497-1.pdf",
+      "https://www.watch-wiki.net/doku.php?id=eta_6497",
+      "https://wiki.grail-watch.com/index.php/ETA_6497",
+      "http://horology-student.org/movements/modern-eta-and-clones/unitas-eta-6497-6498/",
+      "https://www.awci.com/wp-content/uploads/ht/2006/2006-09-web.pdf",
+      "https://caseandcaliber.com/eta-6497-disassembly/",
+      "https://monochrome-watches.com/history-eta-unitas-6497-and-6498-hand-wound-lepine-savonette-movements-technical-guide/"
+    ]
+  },
+  "parts": {
+    "main_plate": {
+      "src": "ETA-6497/main_plate",
+      "ru": "Основная платина Ø36,6 мм",
+      "en": "Main plate, Ø36.6 mm (16½ lignes)",
+      "desc": "Несущая латунная платина калибра ETA/Unitas 6497-1 диаметром 16,5 линии (36,6 мм). В её банках расположены нижние камни колёсной системы, заводного барабана, анкерной вилки и противоударной опоры баланса, а с торца прорезан канал заводного штока. Координаты осей взяты из официального бюллетеня ETA CT 6497-1.",
+      "descEn": "Brass main plate of the ETA/Unitas 6497-1, 16½ lignes (36.6 mm) in diameter. It houses the lower bearing jewels of the going train, barrel and pallet staff as well as the lower balance shock setting, with a milled winding-stem channel on the crown side. Arbor coordinates are taken from the official ETA CT 6497-1 technical bulletin.",
+      "material": "plate",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 15596,
+      "size": [
+        131.6084442138672,
+        4.680000066757202,
+        131.75999450683594
+      ],
+      "explodeRank": 0,
+      "center": [
+        0.0,
+        -0.54,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "case_clamps": {
+      "src": "ETA-6497/case_clamps",
+      "ru": "Прижимы корпуса",
+      "en": "Case clamps (pair)",
+      "desc": "Пара фиксаторов на периметре платины, удерживающих механизм внутри часового корпуса.",
+      "descEn": "A pair of clamps on the plate perimeter that secure the movement inside the watch case.",
+      "material": "steel",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 240,
+      "size": [
+        116.59923553466797,
+        3.600000023841858,
+        10.799535751342773
+      ],
+      "explodeRank": 0.25,
+      "center": [
+        0.0,
+        2.232,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "dial_fasteners": {
+      "src": "ETA-6497/dial_fasteners",
+      "ru": "Держатели циферблата (поз. 1-2)",
+      "en": "Dial fasteners (Pos 1-2)",
+      "desc": "Винтовые держатели циферблата (позиция 1-2 по каталогу ETA), прижимающие лапки циферблата к платине.",
+      "descEn": "Screw-in dial fasteners (Pos 1-2 in the ETA parts list) clamping the dial feet to the main plate.",
+      "material": "steel",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 616,
+      "size": [
+        9.0,
+        1.440000057220459,
+        47.880001068115234
+      ],
+      "explodeRank": -0.9,
+      "center": [
+        55.080000000000005,
+        -3.7800000000000002,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "barrel_bridge": {
+      "src": "ETA-6497/barrel_bridge",
+      "ru": "Мост барабана с камнем центрального колеса (поз. 18)",
+      "en": "Barrel bridge, jewelled (Pos 18)",
+      "desc": "Мост барабана (Pos 18): удерживает верхнюю опору заводного барабана и верхний рубиновый камень центрального колеса на трёх цилиндрических винтах. На нём крепятся храповое и коронное колёса с кликом; гравировка оригинала «SEVENTEEN 17 JEWELS» располагается на его скошенном плече.",
+      "descEn": "Barrel bridge (Pos 18) carrying the upper barrel bearing and the upper ruby jewel of the centre wheel on three cylindrical screws. It supports the ratchet and crown wheels and click; on the original its bevelled arm is engraved 'SEVENTEEN 17 JEWELS'.",
+      "material": "bridge",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 8353,
+      "size": [
+        85.7411994934082,
+        4.680001258850098,
+        82.57320022583008
+      ],
+      "explodeRank": 1.65,
+      "center": [
+        12.24,
+        11.700000000000001,
+        -12.24
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "train_bridge": {
+      "src": "ETA-6497/train_bridge",
+      "ru": "Мост колёсной передачи на три камня (поз. 16)",
+      "en": "Train wheel bridge, three jewels (Pos 16)",
+      "desc": "Отдельный мост колёсной передачи (Pos 16) накрывает третье колесо, четвёртое (секундное) колесо и анкерное колесо; несёт три рубиновых подшипника и крепится двумя винтами. На калибре 6497 центральное колесо сидит не на нём, а в мосту барабана — отличительная особенность платформы Unitas.",
+      "descEn": "Separate train wheel bridge (Pos 16) covering the third, fourth (seconds) and escape wheels, fitted with three ruby bearings and held by two screws. Unlike some clones, on the 6497 the centre wheel is borne in the barrel bridge rather than the train bridge — a signature Unitas layout feature.",
+      "material": "bridge",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 6876,
+      "size": [
+        40.11479949951172,
+        2.1599998474121094,
+        62.154001235961914
+      ],
+      "explodeRank": 1.35,
+      "center": [
+        -28.8,
+        9.18,
+        -0.7200000000000001
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "pallet_bridge": {
+      "src": "ETA-6497/pallet_bridge",
+      "ru": "Мост анкерной вилки (поз. 26)",
+      "en": "Pallet bridge (Pos 26)",
+      "desc": "Отдельный мост анкерной вилки (Pos 26) с верхним камнем оси вилки и характерным окном под плечами. Закреплён на двух винтах (Pos 906) независимо от моста баланса, что позволяет снимать вилку и баланс по отдельности.",
+      "descEn": "Separate pallet bridge (Pos 26) with the upper pivot jewel of the fork and a characteristic window between its arms. Fixed by two screws (Pos 906) independently of the balance cock so the fork and balance can be removed separately.",
+      "material": "bridge",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 3158,
+      "size": [
+        30.985201835632324,
+        1.7999992370605469,
+        19.493998527526855
+      ],
+      "explodeRank": 2.35,
+      "center": [
+        -25.2,
+        11.448,
+        28.8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "balance_cock": {
+      "src": "ETA-6497/balance_cock",
+      "ru": "Мост баланса (балансовая коковая опора, поз. 28-1)",
+      "en": "Balance bridge / cock (Pos 28-1)",
+      "desc": "Мост баланса (Pos 28-1) на одном винте у края платины поддерживает верхнюю противоударную опору Incabloc, держатель питона ETACHRON и градусник. Форма моста и положения отверстий повторяют заводскую схему; плечо слегка упрощено параметрически.",
+      "descEn": "Balance cock (Pos 28-1) fixed by a single screw near the rim of the main plate, supporting the upper Incabloc shock setting, the ETACHRON stud holder and the regulator index. Its outline and hole positions follow the factory drawing, with the arm simplified parametrically.",
+      "material": "bridge",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 3152,
+      "size": [
+        25.282800912857056,
+        1.944000244140625,
+        42.3108024597168
+      ],
+      "explodeRank": 4.25,
+      "center": [
+        -14.4,
+        14.832,
+        46.080000000000005
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "barrel_bridge_screws": {
+      "src": "ETA-6497/barrel_bridge_screws",
+      "ru": "Три винта моста барабана",
+      "en": "Three barrel bridge screws",
+      "desc": "Три цилиндрических винта (Pos 902) крепления моста барабана к платине; точные координаты отверстий взяты из чертежа ETA. Головки показаны синими для читаемости на сатиновом мосту.",
+      "descEn": "Three cylindrical screws (Pos 902) fastening the barrel bridge to the main plate, placed at the exact hole coordinates from the factory drawing.",
+      "material": "blued",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 504,
+      "size": [
+        77.24519920349121,
+        1.008000373840332,
+        69.01560020446777
+      ],
+      "explodeRank": 1.85,
+      "center": [
+        13.68,
+        13.284,
+        -10.8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "train_bridge_screws": {
+      "src": "ETA-6497/train_bridge_screws",
+      "ru": "Два винта моста колёсной передачи",
+      "en": "Two train bridge screws",
+      "desc": "Пара цилиндрических винтов крепления моста колёсной передачи (по спецификации ETA на Pos 16 приходится 2 винта Pos 902).",
+      "descEn": "A pair of cylindrical screws fastening the train wheel bridge; the ETA specification assigns two Pos 902 screws to position 16.",
+      "material": "blued",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 336,
+      "size": [
+        11.480400085449219,
+        1.008000373840332,
+        55.02599906921387
+      ],
+      "explodeRank": 1.55,
+      "center": [
+        -43.2,
+        10.764,
+        -1.62
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "pallet_bridge_screws": {
+      "src": "ETA-6497/pallet_bridge_screws",
+      "ru": "Два винта моста вилки (поз. 906)",
+      "en": "Two pallet bridge screws (Pos 906)",
+      "desc": "Два винта (Pos 906), фиксирующие мост анкерной вилки на платине.",
+      "descEn": "Two screws (Pos 906) securing the pallet bridge to the main plate.",
+      "material": "blued",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 336,
+      "size": [
+        25.441198348999023,
+        1.0079994201660156,
+        5.615999221801758
+      ],
+      "explodeRank": 2.5,
+      "center": [
+        -25.272,
+        12.780000000000001,
+        29.188800000000004
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "balance_cock_screw": {
+      "src": "ETA-6497/balance_cock_screw",
+      "ru": "Винт моста баланса (поз. 902)",
+      "en": "Balance cock screw (Pos 902)",
+      "desc": "Единственный винт крепления моста баланса к платине (по ETA — один винт Pos 902 на позицию 28).",
+      "descEn": "Single screw fastening the balance cock to the main plate (the ETA schedule specifies one Pos 902 screw for position 28).",
+      "material": "blued",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        6.335999488830566,
+        1.008000373840332,
+        6.33599853515625
+      ],
+      "explodeRank": 4.4,
+      "center": [
+        -14.940000000000001,
+        16.272000000000002,
+        57.96000000000001
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "barrel_drum": {
+      "src": "ETA-6497/barrel_drum",
+      "ru": "Заводной барабан с зубчатым венцом (поз. 17)",
+      "en": "Mainspring barrel with toothed drum (Pos 17)",
+      "desc": "Полый заводной барабан (Pos 17) диаметром около 15,3 мм с внешним зубчатым венцом. Вращается вокруг неподвижной при работе оси и через боковые зубья вращает центральный триб; запас хода калибра 6497-1 составляет около 46 часов.",
+      "descEn": "Hollow mainspring barrel (Pos 17) about 15.3 mm across its teeth. It rotates around its arbor and drives the centre pinion through its external teeth; the 6497-1 power reserve is about 46 hours.",
+      "material": "brass",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "spin",
+        "rate": -0.011
+      },
+      "tris": 5600,
+      "size": [
+        55.06508731842041,
+        4.931999683380127,
+        55.07999873161316
+      ],
+      "explodeRank": 0.65,
+      "center": [
+        14.2308,
+        5.328,
+        -26.506800000000002
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "mainspring": {
+      "src": "ETA-6497/mainspring",
+      "ru": "Заводная пружина (внутри барабана)",
+      "en": "Mainspring inside the barrel",
+      "desc": "Витая стальная пружина внутри барабана: один конец закреплён за крюк барабана, другой — за вал барабана. Показана в разрезе скрываемой крышки для наглядности; её масштаб витков иллюстративный.",
+      "descEn": "Coiled steel mainspring inside the barrel, anchored at one end to the barrel wall and at the other to the barrel arbor. Shown through an open centre window in the cover for legibility; its coil spacing is illustrative.",
+      "material": "blued",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "breathe",
+        "amp": 0.025,
+        "freqHz": 0.4
+      },
+      "tris": 4160,
+      "size": [
+        46.03292179107666,
+        3.312000274658203,
+        44.113844871520996
+      ],
+      "explodeRank": 0.55,
+      "center": [
+        14.2308,
+        5.328,
+        -26.506800000000002
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "barrel_arbor": {
+      "src": "ETA-6497/barrel_arbor",
+      "ru": "Вал барабана с квадратом под храповое колесо",
+      "en": "Barrel arbor with ratchet square",
+      "desc": "Ось заводного барабана: проходит через отверстия платины и моста барабана и несёт квадрат под храповое колесо. Во время работы часов вал удерживается храповиком от обратного вращения, а пружина раскручивает барабан.",
+      "descEn": "Barrel shaft running through bores in the main plate and barrel bridge, with a square top for the ratchet wheel. During unwinding the arbor is held by the click and ratchet while the drum turns around it.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        3.679825782775879,
+        8.297999620437622,
+        3.6798248291015625
+      ],
+      "explodeRank": 0.85,
+      "center": [
+        14.2308,
+        6.048,
+        -26.506800000000002
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "ratchet_wheel": {
+      "src": "ETA-6497/ratchet_wheel",
+      "ru": "Храповое (заводное) колесо (поз. 23)",
+      "en": "Ratchet wheel (Pos 23)",
+      "desc": "Большое стальное храповое колесо сидит на квадрате вала барабана над мостом барабана. При вращении заводной головки коронное колесо вращает его в сторону натяжения пружины, а клик удерживает от самопроизвольной размотки.",
+      "descEn": "Large steel ratchet wheel seated on the square of the barrel arbor above the barrel bridge. When the crown is turned it winds the mainspring, while the click prevents it from unwinding backwards.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "spin",
+        "rate": 0.04
+      },
+      "tris": 3856,
+      "size": [
+        37.35821533203125,
+        1.4400005340576172,
+        37.3582124710083
+      ],
+      "explodeRank": 2.85,
+      "center": [
+        14.2308,
+        13.751999999999999,
+        -26.506800000000002
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "ratchet_wheel_screw": {
+      "src": "ETA-6497/ratchet_wheel_screw",
+      "ru": "Винт храпового колеса (поз. 905)",
+      "en": "Ratchet wheel screw (Pos 905)",
+      "desc": "Крупный винт (Pos 905) на оси барабана, прижимающий храповое колесо к квадрату вала.",
+      "descEn": "Large screw (Pos 905) on the barrel arbor retaining the ratchet wheel on its square.",
+      "material": "blued",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        7.559999465942383,
+        1.008000373840332,
+        7.559999465942383
+      ],
+      "explodeRank": 3.05,
+      "center": [
+        14.2308,
+        14.76,
+        -26.506800000000002
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "crown_wheel": {
+      "src": "ETA-6497/crown_wheel",
+      "ru": "Коронное колесо (поз. 20)",
+      "en": "Crown wheel (Pos 20)",
+      "desc": "Коронное колесо (Pos 20) передаёт вращение от заводного триба на штоке к храповому колесу. Устанавливается на своём плече моста барабана под отдельным винтом с левой резьбой — на что обращает внимание документация ETA.",
+      "descEn": "Crown wheel (Pos 20) transmitting winding torque from the stem pinion to the ratchet wheel. Mounted on its own boss on the barrel bridge under a dedicated left-hand-thread screw, as emphasized in ETA service documentation.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "spin",
+        "rate": -0.25
+      },
+      "tris": 2752,
+      "size": [
+        29.1441650390625,
+        1.4400005340576172,
+        29.174400329589844
+      ],
+      "explodeRank": 2.85,
+      "center": [
+        35.3052,
+        13.607999999999999,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "crown_wheel_ring": {
+      "src": "ETA-6497/crown_wheel_ring",
+      "ru": "Кольцо коронного колеса (поз. 19)",
+      "en": "Crown wheel ring (Pos 19)",
+      "desc": "Опорное кольцо (Pos 19) под коронным колесом: служит промежуточной опорой и осевой шайбой между мостом барабана и втулкой колеса.",
+      "descEn": "Bearing ring (Pos 19) beneath the crown wheel, acting as a spacer and thrust washer between the barrel bridge and the crown wheel hub.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 384,
+      "size": [
+        9.719999313354492,
+        0.5760002136230469,
+        9.720000267028809
+      ],
+      "explodeRank": 2.7,
+      "center": [
+        35.3052,
+        12.671999999999999,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "crown_wheel_screw": {
+      "src": "ETA-6497/crown_wheel_screw",
+      "ru": "Винт коронного колеса с левой резьбой (поз. 903)",
+      "en": "Left-hand crown wheel screw (Pos 903)",
+      "desc": "Винт (Pos 903) с левой резьбой: для снятия коронного колеса его отвинчивают по часовой стрелке, как указано в руководствах по разборке 6497.",
+      "descEn": "Left-hand-thread screw (Pos 903): to remove the crown wheel it is unscrewed clockwise, as stated in 6497 disassembly guides.",
+      "material": "blued",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        6.840000152587891,
+        1.0079994201660156,
+        6.840000152587891
+      ],
+      "explodeRank": 3.05,
+      "center": [
+        35.3052,
+        14.544,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "click": {
+      "src": "ETA-6497/click",
+      "ru": "Клик (собачка) (поз. 22)",
+      "en": "Click / ratchet pawl (Pos 22)",
+      "desc": "Заходит зубом в храповое колесо и пропускает его только в направлении завода пружины. При оттягивании клика через спусковой крючок пружина разблокируется для аккуратной размотки (спуск завода).",
+      "descEn": "Pawl engaging the ratchet wheel teeth so the mainspring can only be wound, not unwound through the crown. Lifting the click off the ratchet lets the mainspring down safely.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 164,
+      "size": [
+        12.863978385925293,
+        0.935999870300293,
+        9.389354705810547
+      ],
+      "explodeRank": 2.88,
+      "center": [
+        -0.5932027740504187,
+        13.751999999999999,
+        -46.11664837160451
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "click_spring": {
+      "src": "ETA-6497/click_spring",
+      "ru": "Пружина клика (поз. 21)",
+      "en": "Click spring (Pos 21)",
+      "desc": "Плоская изогнутая пружина (Pos 21), поджимающая клик к венцу храпового колеса и удерживающая его в зацеплении.",
+      "descEn": "Curved flat spring (Pos 21) pressing the click into mesh with the ratchet wheel and keeping it engaged.",
+      "material": "blued",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 324,
+      "size": [
+        11.184573888778687,
+        0.5039997100830078,
+        10.761985778808594
+      ],
+      "explodeRank": 2.82,
+      "center": [
+        0.8467972259495814,
+        13.751999999999999,
+        -45.39664837160451
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "click_screw": {
+      "src": "ETA-6497/click_screw",
+      "ru": "Винт клика (поз. 904)",
+      "en": "Click screw (Pos 904)",
+      "desc": "Винт (Pos 904) крепления клика на мосту барабана вокруг собственной оси.",
+      "descEn": "Screw (Pos 904) fastening the click on the barrel bridge.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        5.040000081062317,
+        1.008000373840332,
+        5.040000915527344
+      ],
+      "explodeRank": 3.02,
+      "center": [
+        -0.5932027740504187,
+        14.472,
+        -46.11664837160451
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "winding_stem": {
+      "src": "ETA-6497/winding_stem",
+      "ru": "Заводной шток (поз. 5)",
+      "en": "Winding stem (Pos 5)",
+      "desc": "Стальной заводной шток (Pos 5), проходящий через канал платины параллельно плоскости механизма в позиции 3 часа. Имеет заводное и второе (перевод стрелок) положения; в базовой позиции закреплён неподвижно, так как ось движения в движке вертикальна.",
+      "descEn": "Steel winding stem (Pos 5) passing through the main-plate channel parallel to the movement plane at the 3 o'clock position. It has a winding position and a hand-setting position; it is modelled fixed because rotational motion in the viewer is around vertical Y axes.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 276,
+      "size": [
+        51.839996337890625,
+        3.4560000896453857,
+        3.4560000896453857
+      ],
+      "explodeRank": -0.7,
+      "center": [
+        62.63999999999999,
+        -0.54,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "crown": {
+      "src": "ETA-6497/crown",
+      "ru": "Заводная головка (корона)",
+      "en": "Winding crown",
+      "desc": "Наружная рифлёная заводная головка на конце штока. В карманном исполнении Lépine шток находится на оси 12 часов; на наручных часах и в нашем виде циферблата корона расположена на 3 часах.",
+      "descEn": "Knurled external crown on the outer end of the stem. In pendant (Lépine pocket) orientation the stem points toward 12; in wristwatch orientation shown here the crown is at 3 o'clock.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 1704,
+      "size": [
+        12.05999755859375,
+        25.128000259399414,
+        25.128000259399414
+      ],
+      "explodeRank": -0.5,
+      "center": [
+        92.52,
+        -0.54,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "winding_pinion": {
+      "src": "ETA-6497/winding_pinion",
+      "ru": "Заводной триб (поз. 3)",
+      "en": "Winding pinion (Pos 3)",
+      "desc": "Ведущий заводной триб на штоке в прорези платины. При положении короны «завод» через зацепление с коронным колесом вращает храповик и натягивает пружину.",
+      "descEn": "Driving pinion on the stem inside the plate pocket. In crown position 1 it engages the winding train to drive the crown and ratchet wheels and tension the mainspring.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 576,
+      "size": [
+        4.1399993896484375,
+        6.806991100311279,
+        6.806991100311279
+      ],
+      "explodeRank": -0.85,
+      "center": [
+        48.78,
+        -0.54,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "sliding_pinion": {
+      "src": "ETA-6497/sliding_pinion",
+      "ru": "Скользящий триб / муфта (поз. 4)",
+      "en": "Sliding pinion / clutch (Pos 4)",
+      "desc": "Скользящий триб (поз. 4) перемещается вдоль штока под действием вилки коромысла: в первом положении передаёт вращение коронному/заводному узлу, во втором (вытянутой короне) включает перевод стрелок через колёсную цепочку ремонтуара.",
+      "descEn": "Clutch pinion (Pos 4) that slides along the stem under the yoke. In the pushed-in position it drives winding; pulled out to position 2 it engages the hand-setting wheel train to set the hands.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 480,
+      "size": [
+        4.5,
+        7.324369430541992,
+        7.48799991607666
+      ],
+      "explodeRank": -0.95,
+      "center": [
+        42.66,
+        -0.54,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "setting_lever": {
+      "src": "ETA-6497/setting_lever",
+      "ru": "Рычаг переключения / тирета (поз. 2)",
+      "en": "Setting lever / tirette (Pos 2)",
+      "desc": "Первый рычаг механизма перевода стрелок на циферблатной стороне платины (Pos 2, ставится по сборочной схеме ETA сразу после платины). Передаёт вытягивание штока на коромысло и фиксируется специальным винтом Pos 900.",
+      "descEn": "First lever of the hand-setting mechanism on the dial side of the main plate (Pos 2, listed by ETA immediately after the main plate). Transfers stem pull to the yoke and is held by special screw Pos 900.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 272,
+      "size": [
+        25.0601749420166,
+        0.7920002937316895,
+        26.58789873123169
+      ],
+      "explodeRank": -1.45,
+      "center": [
+        38.16,
+        -5.22,
+        -20.16
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "setting_lever_screw": {
+      "src": "ETA-6497/setting_lever_screw",
+      "ru": "Специальный винт рычага (поз. 900)",
+      "en": "Setting lever special screw (Pos 900)",
+      "desc": "Специальный винт Pos 900 крепления рычага переключения к платине. По инструкции ETA при извлечении штока его отпускают не более чем на два оборота, удерживая рычаг поджатым.",
+      "descEn": "Special screw Pos 900 retaining the setting lever on the plate. Per ETA instructions, when extracting the stem this screw is loosened by at most two turns to release the lever pressure.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        5.615997314453125,
+        1.008000135421753,
+        5.616001129150391
+      ],
+      "explodeRank": -1.32,
+      "center": [
+        38.16,
+        -4.5360000000000005,
+        -20.16
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "yoke": {
+      "src": "ETA-6497/yoke",
+      "ru": "Коромысло муфты (поз. 6)",
+      "en": "Yoke (Pos 6)",
+      "desc": "Рычаг-коромысло (Pos 6) с U-образной вилкой, охватывающей канавку скользящего триба. Под действием рычага переключения поворачивается вокруг своей оси и сдвигает муфту вдоль штока.",
+      "descEn": "Pivoted yoke lever (Pos 6) with a U-shaped fork embracing the groove of the sliding pinion. Moved by the setting lever, it pivots on its post and slides the clutch along the stem.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 188,
+      "size": [
+        15.65999984741211,
+        1.0440001487731934,
+        26.37000036239624
+      ],
+      "explodeRank": -1.2,
+      "center": [
+        47.519999999999996,
+        -3.9600000000000004,
+        8.64
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "yoke_spring": {
+      "src": "ETA-6497/yoke_spring",
+      "ru": "Пружина коромысла (поз. 7)",
+      "en": "Yoke spring (Pos 7)",
+      "desc": "Проволочная V-образная пружина (Pos 7), удерживающая коромысло в одном из двух устойчивых положений — завод или перевод стрелок.",
+      "descEn": "V-shaped wire spring (Pos 7) holding the yoke in one of its two stable positions: winding or hand setting.",
+      "material": "blued",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 24,
+      "size": [
+        7.965633392333984,
+        0.504000186920166,
+        8.317795276641846
+      ],
+      "explodeRank": -1.26,
+      "center": [
+        51.84,
+        -4.5360000000000005,
+        9.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "setting_wheel_1": {
+      "src": "ETA-6497/setting_wheel_1",
+      "ru": "Переводное колесо (поз. 8)",
+      "en": "Setting wheel (Pos 8)",
+      "desc": "Малое колесо промежуточной передачи (Pos 8) на циферблатной стороне: по каталогу ETA позиции 8 и 9 — взаимозаменяемые идентичные колёса. Передают вращение от скользящего триба к минутному колесу.",
+      "descEn": "Small intermediate setting wheel on the dial side (Pos 8). According to the ETA catalogue positions 8 and 9 are identical interchangeable parts. Together they connect the sliding pinion to the minute wheel.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "spin",
+        "rate": 0.08
+      },
+      "tris": 1088,
+      "size": [
+        8.733837127685547,
+        0.9000000953674316,
+        8.73383629322052
+      ],
+      "explodeRank": -1.62,
+      "center": [
+        33.552,
+        -4.32,
+        -4.32
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "setting_wheel_2": {
+      "src": "ETA-6497/setting_wheel_2",
+      "ru": "Промежуточное переводное колесо (поз. 9)",
+      "en": "Intermediate setting wheel (Pos 9)",
+      "desc": "Второе вексельное/переводное колесо (Pos 9, идентично позиции 8). Вместе с поз. 8 замыкает цепочку от муфты штока к минутному колесу при вытянутой для перевода стрелок головке.",
+      "descEn": "Second setting wheel (Pos 9, identical to position 8). Completes the gear chain from the stem clutch to the minute wheel when the crown is pulled out to the hand-setting position.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "spin",
+        "rate": -0.1
+      },
+      "tris": 1088,
+      "size": [
+        8.733833312988281,
+        0.9000000953674316,
+        8.73383617401123
+      ],
+      "explodeRank": -1.62,
+      "center": [
+        41.472,
+        -4.32,
+        0.9
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "minute_wheel": {
+      "src": "ETA-6497/minute_wheel",
+      "ru": "Минутное колесо в сборе (поз. 10)",
+      "en": "Minute wheel, assembled (Pos 10)",
+      "desc": "Ступенчатое минутное колесо (Pos 10, поставляется собранным) с характерными четырьмя круглыми отверстиями. Зацепляется с часовым колесом на центральной оси и переводными колёсами ремонтуара; обеспечивает пересчёт 12:1 к часовому колесу.",
+      "descEn": "Compound minute wheel (Pos 10, supplied assembled) with four characteristic circular lightening holes. Meshes with the hour wheel on the centre arbor and with the setting wheels, providing the 12:1 reduction to the hour wheel.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "spin",
+        "rate": -0.0333333333
+      },
+      "tris": 2272,
+      "size": [
+        21.577832221984863,
+        0.9900000095367432,
+        21.577831983566284
+      ],
+      "explodeRank": -1.78,
+      "center": [
+        20.52,
+        -4.32,
+        -13.68
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "minute_wheel_post": {
+      "src": "ETA-6497/minute_wheel_post",
+      "ru": "Штифт минутного колеса",
+      "en": "Minute wheel post",
+      "desc": "Неподвижная ось-штифт на платине, на которой вращается минутное колесо.",
+      "descEn": "Fixed stud pressed into the main plate on which the minute wheel turns.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 92,
+      "size": [
+        1.7280006408691406,
+        3.9600000381469727,
+        1.7279996871948242
+      ],
+      "explodeRank": -1.1,
+      "center": [
+        20.52,
+        -3.42,
+        -13.68
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "setting_lever_jumper": {
+      "src": "ETA-6497/setting_lever_jumper",
+      "ru": "Фиксатор рычага переключения (поз. 11)",
+      "en": "Setting lever jumper (Pos 11)",
+      "desc": "Пружинная пластина-фиксатор (Pos 11, «sautoir de tirette») с длинным хвостом, удерживающая рычаг переключения и шток в выбранной позиции. Устанавливается последним в группе механизма перевода стрелок под потайной винт Pos 901.",
+      "descEn": "Spring-steel jumper plate (Pos 11, 'sautoir de tirette') with a long tail holding the setting lever and stem detent in position. Installed last in the hand-setting group under countersunk screw Pos 901.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 150,
+      "size": [
+        26.64000129699707,
+        0.7920002937316895,
+        15.119998931884766
+      ],
+      "explodeRank": -1.95,
+      "center": [
+        38.16,
+        -5.904,
+        -25.92
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "jumper_screw": {
+      "src": "ETA-6497/jumper_screw",
+      "ru": "Винт фиксатора рычага (поз. 901)",
+      "en": "Jumper screw (Pos 901)",
+      "desc": "Потайной винт Pos 901, крепящий фиксатор рычага к платине.",
+      "descEn": "Countersunk screw Pos 901 fastening the setting lever jumper to the main plate.",
+      "material": "steel",
+      "group": "winding",
+      "groupRu": "Завод и ремонтуар",
+      "groupEn": "Winding and keyless works",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 168,
+      "size": [
+        4.463998794555664,
+        1.0079998970031738,
+        4.464000701904297
+      ],
+      "explodeRank": -2.08,
+      "center": [
+        32.04,
+        -5.364,
+        -24.48
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "center_wheel": {
+      "src": "ETA-6497/center_wheel",
+      "ru": "Центральное колесо (80 зубьев) и вал (поз. 15)",
+      "en": "Centre wheel (80 teeth) with arbor (Pos 15)",
+      "desc": "Центральное колесо (Pos 15) с 80 зубьями, на котором сидит минутная передача. Получает энергию от зубьев барабана через центральный триб и совершает один оборот в час (0,1°/с). Верхняя опора — рубин в мосту барабана, нижняя — в платине.",
+      "descEn": "Centre wheel (Pos 15) with 80 teeth, driven by the barrel teeth through its pinion and turning once per hour (0.1°/s). Its upper bearing jewel sits in the barrel bridge and its lower jewel in the main plate.",
+      "material": "brass",
+      "group": "train",
+      "groupRu": "Колёсная система",
+      "groupEn": "Going train",
+      "motion": {
+        "type": "spin",
+        "rate": 0.1
+      },
+      "tris": 4920,
+      "size": [
+        38.715999603271484,
+        15.840000629425049,
+        38.715999603271484
+      ],
+      "explodeRank": 1.0,
+      "center": [
+        0.0,
+        4.5,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "third_wheel": {
+      "src": "ETA-6497/third_wheel",
+      "ru": "Третье колесо (60 зубьев) с трибом на 10 лопастей (поз. 13)",
+      "en": "Third wheel (60 teeth) with 10-leaf pinion (Pos 13)",
+      "desc": "Третье колесо передачи (Pos 13, в швейцарской номенклатуре также промежуточное): венец на 60 зубьев входит в зацепление с трибом секундного колеса (8 лопастей), а его триб на 10 лопастей принимает усилие от центрального колеса (80/10 = 8). Полный оборот — каждые 7,5 минуты.",
+      "descEn": "Third wheel of the train (Pos 13): its 60-tooth wheel drives the 8-leaf pinion of the fourth (seconds) wheel, while its 10-leaf pinion is driven by the 80-tooth centre wheel (80/10 = 8). It makes one revolution every 7.5 minutes.",
+      "material": "brass",
+      "group": "train",
+      "groupRu": "Колёсная система",
+      "groupEn": "Going train",
+      "motion": {
+        "type": "spin",
+        "rate": -0.8
+      },
+      "tris": 3832,
+      "size": [
+        26.616358280181885,
+        9.0,
+        26.6163592338562
+      ],
+      "explodeRank": 1.06,
+      "center": [
+        -19.908,
+        5.58,
+        -7.516800000000001
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "fourth_wheel": {
+      "src": "ETA-6497/fourth_wheel",
+      "ru": "Секундное (четвёртое) колесо на 70 зубьев с длинной осью (поз. 14)",
+      "en": "Fourth / seconds wheel (70 teeth) with long pivot (Pos 14)",
+      "desc": "Четвёртое колесо — «секундное колесо» (Pos 14, Roue de seconde) с трибом на 8 лопастей и венцом на 70 зубьев. Делает ровно один оборот в минуту (6°/с): его длинный нижний хвостовик проходит сквозь платину и несёт малую секундную стрелку на вспомогательной шкале на 9 часах у калибра 6497. В калибре 6498 это колесо расположено иначе — малая секунда на 6 часах.",
+      "descEn": "Fourth wheel — the 'seconds wheel' (Pos 14, Roue de seconde) with an 8-leaf pinion and 70-tooth wheel. It turns once per minute (6°/s); its long pivot passes through the main plate to carry the small seconds hand on the 9 o'clock subdial of the 6497. On the sibling 6498 this wheel sits differently to place small seconds at 6.",
+      "material": "brass",
+      "group": "train",
+      "groupRu": "Колёсная система",
+      "groupEn": "Going train",
+      "motion": {
+        "type": "spin",
+        "rate": 6.0
+      },
+      "tris": 4216,
+      "size": [
+        26.13123321533203,
+        15.119999885559082,
+        26.142934799194336
+      ],
+      "explodeRank": 1.12,
+      "center": [
+        -32.4576,
+        4.5,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "escape_wheel": {
+      "src": "ETA-6497/escape_wheel",
+      "ru": "Анкерное колесо на 15 зубьев с трибом (поз. 12)",
+      "en": "Escape wheel (15 club teeth) with pinion (Pos 12)",
+      "desc": "Стальное анкерное колесо (Pos 12) с 15 клубообразными зубьями и трибом на 7 лопастей. При частоте баланса 2,5 Гц (18 000 полуколебаний в час) колесо делает пять полушагов по 12° в секунду и совершает полный оборот ровно за 6 секунд.",
+      "descEn": "Steel escape wheel (Pos 12) with 15 club teeth and a 7-leaf pinion. At a balance frequency of 2.5 Hz (18,000 vph) it advances in five 12° half-steps per second and completes one revolution in exactly 6 seconds.",
+      "material": "steel",
+      "group": "train",
+      "groupRu": "Колёсная система",
+      "groupEn": "Going train",
+      "motion": {
+        "type": "step",
+        "stepDeg": -12.0,
+        "stepsPerSec": 5.0
+      },
+      "tris": 1304,
+      "size": [
+        18.979949951171875,
+        8.27999997138977,
+        18.9038724899292
+      ],
+      "explodeRank": 1.18,
+      "center": [
+        -33.822,
+        6.66,
+        13.932
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "pallet_fork": {
+      "src": "ETA-6497/pallet_fork",
+      "ru": "Анкерная вилка с рожками и предохранительным штифтом (поз. 25)",
+      "en": "Pallet fork with horns and guard pin (Pos 25)",
+      "desc": "Качающаяся стальная вилка (Pos 25) со швейцарским прямым анкерным спуском: рожки взаимодействуют с импульсным камнем двойного ролика баланса, а предохранительный штифт работает с малым роликом. Совершает колебания с частотой 2,5 Гц в такт балансу. Ось колебания в модели совпадает с осью вилки на чертеже ETA.",
+      "descEn": "Oscillating steel lever fork (Pos 25) of the Swiss straight-line lever escapement. Its horns engage the ruby impulse pin of the double roller and its guard pin works with the safety roller. It oscillates at 2.5 Hz in phase with the balance about its true pivot axis from the ETA drawing.",
+      "material": "steel",
+      "group": "escapement",
+      "groupRu": "Анкерный узел",
+      "groupEn": "Lever escapement",
+      "motion": {
+        "type": "osc",
+        "ampDeg": 5.5,
+        "freqHz": 2.5,
+        "shape": "square"
+      },
+      "tris": 260,
+      "size": [
+        16.37373924255371,
+        1.4760003089904785,
+        15.447644233703613
+      ],
+      "explodeRank": 1.85,
+      "center": [
+        -25.2756,
+        7.02,
+        21.574800000000003
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "entry_pallet": {
+      "src": "ETA-6497/entry_pallet",
+      "ru": "Входная паллета (рубиновый камень)",
+      "en": "Entry pallet (ruby stone)",
+      "desc": "Входной рубиновый камень вилки: запирает зуб анкерного колеса и подаёт импульс энергии при разблокировке. Закреплён на плече вилки и качается вместе с ней вокруг оси вилки.",
+      "descEn": "Ruby entry stone on the pallet fork: locks the escape wheel teeth and receives unlocking impulse. Mounted on the fork arm and oscillating with it about the fork pivot.",
+      "material": "ruby",
+      "group": "escapement",
+      "groupRu": "Анкерный узел",
+      "groupEn": "Lever escapement",
+      "motion": {
+        "type": "osc",
+        "ampDeg": 5.5,
+        "freqHz": 2.5,
+        "shape": "square"
+      },
+      "tris": 108,
+      "size": [
+        1.731576919555664,
+        1.0799999237060547,
+        3.292485237121582
+      ],
+      "explodeRank": 1.92,
+      "center": [
+        -25.2756,
+        7.02,
+        21.574800000000003
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "exit_pallet": {
+      "src": "ETA-6497/exit_pallet",
+      "ru": "Выходная паллета (рубиновый камень)",
+      "en": "Exit pallet (ruby stone)",
+      "desc": "Выходной рубиновый камень вилки: поочерёдно со входной паллетой удерживает анкерное колесо между импульсами. Разнесение паллет соответствует углу спана около 60° (2,5 зуба анкерного колеса).",
+      "descEn": "Ruby exit stone alternating with the entry stone to lock and release the escape wheel. Angular spacing corresponds to a ~60° pallet span (2.5 teeth of the 15-tooth escape wheel).",
+      "material": "ruby",
+      "group": "escapement",
+      "groupRu": "Анкерный узел",
+      "groupEn": "Lever escapement",
+      "motion": {
+        "type": "osc",
+        "ampDeg": 5.5,
+        "freqHz": 2.5,
+        "shape": "square"
+      },
+      "tris": 108,
+      "size": [
+        3.3018665313720703,
+        1.0799999237060547,
+        2.016153335571289
+      ],
+      "explodeRank": 1.92,
+      "center": [
+        -25.2756,
+        7.02,
+        21.574800000000003
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "pallet_staff": {
+      "src": "ETA-6497/pallet_staff",
+      "ru": "Ось анкерной вилки",
+      "en": "Pallet fork staff",
+      "desc": "Стальная ось вилки, нижний конец которой вращается в камне платины, а верхний — в рубине моста вилки.",
+      "descEn": "Steel pivot staff of the fork, running in the lower jewel of the main plate and the upper jewel of the pallet bridge.",
+      "material": "steel",
+      "group": "escapement",
+      "groupRu": "Анкерный узел",
+      "groupEn": "Lever escapement",
+      "motion": {
+        "type": "osc",
+        "ampDeg": 5.5,
+        "freqHz": 2.5,
+        "shape": "square"
+      },
+      "tris": 92,
+      "size": [
+        1.0799999237060547,
+        9.359999775886536,
+        1.0799999237060547
+      ],
+      "explodeRank": 1.75,
+      "center": [
+        -25.2756,
+        6.192,
+        21.574800000000003
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "pallet_banking_pins": {
+      "src": "ETA-6497/pallet_banking_pins",
+      "ru": "Банкинговые штифты ограничения хода вилки",
+      "en": "Pallet banking pins",
+      "desc": "Два латунных штифта по сторонам плеча вилки: ограничивают угол размаха анкерной вилки и задают фазу запирания паллет на зубьях анкерного колеса.",
+      "descEn": "Two brass pins flanking the fork arm, limiting its angular swing and setting the locking and unlocking positions of the pallet stones.",
+      "material": "brass",
+      "group": "escapement",
+      "groupRu": "Анкерный узел",
+      "groupEn": "Lever escapement",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 152,
+      "size": [
+        3.4331836700439453,
+        3.239999771118164,
+        3.725553512573242
+      ],
+      "explodeRank": 1.6,
+      "center": [
+        -25.2756,
+        5.9399999999999995,
+        21.574800000000003
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "balance_wheel": {
+      "src": "ETA-6497/balance_wheel",
+      "ru": "Балансовое колесо с регулировочными винтами (поз. 27)",
+      "en": "Balance wheel with timing screws (Pos 27)",
+      "desc": "Крупное балансовое колесо (Pos 27) диаметром около 13,2 мм с тремя спицами и винтами балансировки/коррекции по ободу. Осциллирует с частотой 2,5 Гц (период 0,4 с, 18 000 полуколебаний в час) с амплитудой, увеличенной для наглядности.",
+      "descEn": "Large balance wheel (Pos 27), about 13.2 mm in diameter, with three arms and peripheral timing screws. Oscillates at 2.5 Hz (0.4 s period, 18,000 vph) with amplitude chosen for clear visual demonstration.",
+      "material": "gold",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "osc",
+        "ampDeg": -240.0,
+        "freqHz": 2.5,
+        "shape": "sine"
+      },
+      "tris": 2596,
+      "size": [
+        49.4466609954834,
+        1.871999740600586,
+        49.44666004180908
+      ],
+      "explodeRank": 3.05,
+      "center": [
+        -13.5972,
+        9.18,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "balance_staff": {
+      "src": "ETA-6497/balance_staff",
+      "ru": "Ось баланса с шпоночным сиденьем спирали",
+      "en": "Balance staff with hairspring collet seat",
+      "desc": "Стальная ось баланса с утолщёнными цапфами в опорах и посадкой для колетки спирали. Вместе с балансовым колесом совершает крутильные колебания в двух противоударных рубиновых опорах.",
+      "descEn": "Steel balance staff with pivots running in the two shock-protected jewel settings and a seat for the hairspring collet. Rotates with the balance wheel.",
+      "material": "steel",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "osc",
+        "ampDeg": -240.0,
+        "freqHz": 2.5,
+        "shape": "sine"
+      },
+      "tris": 308,
+      "size": [
+        3.0239992141723633,
+        17.819999933242798,
+        3.023998260498047
+      ],
+      "explodeRank": 3.0,
+      "center": [
+        -13.5972,
+        6.84,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "double_roller": {
+      "src": "ETA-6497/double_roller",
+      "ru": "Двойной ролик баланса (большой и предохранительный)",
+      "en": "Double roller (impulse table and safety roller)",
+      "desc": "Двухъярусный ролик на оси баланса: большой столик несёт импульсный камень и взаимодействует с рожками вилки, малый — с предохранительным штифтом для защиты от неправильного прохода вилки при ударе.",
+      "descEn": "Two-tier roller on the balance staff: the larger table carries the ruby impulse pin working with the fork horns, while the smaller safety roller works with the guard pin to prevent accidental fork release on impact.",
+      "material": "steel",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "osc",
+        "ampDeg": -240.0,
+        "freqHz": 2.5,
+        "shape": "sine"
+      },
+      "tris": 344,
+      "size": [
+        8.784000396728516,
+        1.2239999771118164,
+        8.784000396728516
+      ],
+      "explodeRank": 2.85,
+      "center": [
+        -13.5972,
+        7.02,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "impulse_jewel": {
+      "src": "ETA-6497/impulse_jewel",
+      "ru": "Импульсный рубиновый камень (эллипс ролика)",
+      "en": "Ruby impulse pin (roller jewel)",
+      "desc": "Цилиндрический рубиновый импульсный камень на ролике баланса — один из 17 камней калибра. При каждом проходе баланса через нейтральную зону входит между рожками анкерной вилки и передаёт/принимает импульс энергии. Ось качания совпадает с осью баланса.",
+      "descEn": "Cylindrical ruby impulse pin on the balance roller — one of the calibre's 17 jewels. Once per balance pass through its neutral position it enters between the fork horns to transmit the unlocking and impulse action. Shares the balance rotation axis.",
+      "material": "ruby",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "osc",
+        "ampDeg": -240.0,
+        "freqHz": 2.5,
+        "shape": "sine"
+      },
+      "tris": 92,
+      "size": [
+        1.008000373840332,
+        1.1519999504089355,
+        1.0079994201660156
+      ],
+      "explodeRank": 2.9,
+      "center": [
+        -13.5972,
+        6.984,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hairspring": {
+      "src": "ETA-6497/hairspring",
+      "ru": "Волосяная (спиральная) пружина баланса",
+      "en": "Hairspring",
+      "desc": "Тонкая плоская спиральная пружина с внешним закреплением в держателе питона (студе) и внутренним — на колетке оси баланса. В модели показана цветной сталисто-синей для читаемости и совершает дыхательные деформации в такт с балансом; крутильный момент её деформации определяет период колебаний баланса.",
+      "descEn": "Fine flat spiral hairspring, anchored at its outer coil in the stud and at its inner coil on the staff collet. Coloured blued steel for legibility and animated with a gentle breathing deformation in time with the balance; its restoring torque sets the oscillation period.",
+      "material": "blued",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "breathe",
+        "amp": 0.03,
+        "freqHz": 2.5
+      },
+      "tris": 8052,
+      "size": [
+        18.901221752166748,
+        0.16212081909179688,
+        18.53554916381836
+      ],
+      "explodeRank": 3.4,
+      "center": [
+        -13.5972,
+        11.448,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hairspring_stud": {
+      "src": "ETA-6497/hairspring_stud",
+      "ru": "Питон (штифт закрепления спирали)",
+      "en": "Hairspring stud",
+      "desc": "Латунный штифт внешнего закрепления волосяной спирали, фиксируемый в держателе питона ETACHRON (поз. 28-2) на мосту баланса.",
+      "descEn": "Brass outer anchor of the hairspring, clamped in the ETACHRON stud carrier (Pos 28-2) on the balance cock.",
+      "material": "brass",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 12,
+      "size": [
+        2.124265193939209,
+        2.1599998474121094,
+        2.1242637634277344
+      ],
+      "explodeRank": 3.5,
+      "center": [
+        -7.59990702612463,
+        11.700000000000001,
+        24.471661975914042
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "regulator_index": {
+      "src": "ETA-6497/regulator_index",
+      "ru": "Держатель питона ETACHRON и градусник (поз. 28-2…28-4)",
+      "en": "ETACHRON stud support and regulator index (Pos 28-2…28-4)",
+      "desc": "Узел точной регулировки хода калибра 6497-1: кольцо-держатель питона ETACHRON (поз. 28-2) позволяет смещать точку закрепления спирали без снятия баланса, а пара указателей-ракеток (поз. 28-3 и 28-4) меняет эффективную длину спирали для регулировки «быстро/медленно».",
+      "descEn": "Rate regulation assembly of the 6497-1: the ETACHRON stud support (Pos 28-2) allows shifting the hairspring pinning point without removing the balance, while the index arms (Pos 28-3 and 28-4) alter effective hairspring length for fine regulation.",
+      "material": "steel",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 636,
+      "size": [
+        24.156241178512573,
+        1.0439996719360352,
+        16.326189041137695
+      ],
+      "explodeRank": 4.65,
+      "center": [
+        -13.5972,
+        16.2,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "incabloc_top": {
+      "src": "ETA-6497/incabloc_top",
+      "ru": "Верхняя противоударная опора баланса Incabloc",
+      "en": "Upper balance shock setting, Incabloc",
+      "desc": "Оправа амортизатора верхней цапфы баланса (поз. 28-5) с характерной Г-образной/лировидной пружинкой и чашечкой камня: при ударе камень смещается и отпружинивает назад, не давая тонкой цапфе сломаться.",
+      "descEn": "Upper shock-absorber jewel setting (Pos 28-5) with its lyre-shaped retaining spring and jewelled chaton: on impact the setting yields and springs back instead of letting the thin balance pivot snap.",
+      "material": "steel",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 1156,
+      "size": [
+        9.93600082397461,
+        1.295999526977539,
+        9.93600082397461
+      ],
+      "explodeRank": 4.75,
+      "center": [
+        -13.5972,
+        16.2,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "incabloc_bottom": {
+      "src": "ETA-6497/incabloc_bottom",
+      "ru": "Нижняя противоударная опора баланса (поз. 1-1)",
+      "en": "Lower balance shock setting (Pos 1-1)",
+      "desc": "Встроенная в платину нижняя ударопрочная опора баланса (поз. 1-1, Incabloc с буртиком). Вместе с верхней опорой защищает цапфы баланса при падениях часов.",
+      "descEn": "Lower shock-absorbing jewel setting pressed into the main plate (Pos 1-1, shouldered Incabloc). Together with the upper setting it protects the balance pivots against drops.",
+      "material": "steel",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 1156,
+      "size": [
+        9.93600082397461,
+        1.2960000038146973,
+        9.93600082397461
+      ],
+      "explodeRank": -0.5,
+      "center": [
+        -13.5972,
+        -3.096,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "train_jewels_plate": {
+      "src": "ETA-6497/train_jewels_plate",
+      "ru": "Четыре нижних камня колёсной передачи",
+      "en": "Four lower train bearing jewels",
+      "desc": "Четыре рубиновые подшипниковые вставки в платине под осями центрального, третьего, секундного и анкерного колёс. Каждая удерживает цапфу колеса с минимальным трением и отдаёт вертикальную ось для демонстрации.",
+      "descEn": "Four ruby bearing jewels set in the main plate for the pivots of the centre, third, fourth (seconds) and escape wheels.",
+      "material": "ruby",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 1520,
+      "size": [
+        38.718000411987305,
+        0.5399998426437378,
+        26.344799041748047
+      ],
+      "explodeRank": 0.65,
+      "center": [
+        -13.68,
+        2.0160000000000005,
+        -3.6
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "train_jewels_bridge": {
+      "src": "ETA-6497/train_jewels_bridge",
+      "ru": "Четыре верхних камня колёсной передачи (1 на мосту барабана + 3 на мосту передачи)",
+      "en": "Four upper train jewels (centre in barrel bridge + three on train bridge)",
+      "desc": "Верхние рубиновые опоры четырёх колёс передачи: камень центрального колеса установлен в мосту барабана, а камни третьего, секундного и анкерного колёс — в отдельном мосте колёсной передачи (поз. 16). Вместе с камнями в платине образуют 8 камней колёсной системы.",
+      "descEn": "Upper ruby bearings of the four train wheels: the centre wheel jewel is set in the barrel bridge, while the third, fourth and escape jewels are in the separate train bridge (Pos 16). Together with the plate jewels these form the 8 train bearing jewels.",
+      "material": "ruby",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 2720,
+      "size": [
+        40.87800121307373,
+        3.131999969482422,
+        28.21679973602295
+      ],
+      "explodeRank": 2.25,
+      "center": [
+        -16.2,
+        10.44,
+        -1.8
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "pallet_jewels": {
+      "src": "ETA-6497/pallet_jewels",
+      "ru": "Два камня оси анкерной вилки",
+      "en": "Two pallet staff jewels",
+      "desc": "Нижний и верхний рубиновые подшипники оси вилки — в платине и в отдельном мосту вилки. Вместе с паллетами и импульсным камнем образуют рубиновую часть анкерного узла.",
+      "descEn": "Lower and upper ruby bearings of the pallet fork staff, one in the main plate and one in the pallet bridge.",
+      "material": "ruby",
+      "group": "case",
+      "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 512,
+      "size": [
+        3.6000003814697266,
+        10.836000323295593,
+        3.6000003814697266
+      ],
+      "explodeRank": 2.45,
+      "center": [
+        -25.2756,
+        5.4,
+        21.574800000000003
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "balance_jewels": {
+      "src": "ETA-6497/balance_jewels",
+      "ru": "Четыре камня противоударных опор баланса",
+      "en": "Four balance shock-setting jewels",
+      "desc": "В каждой из двух опор Incabloc по два рубина: сквозной отверстный камень (опора цапфы) и плоский накладной камень-подпятник (упор при осевом смещении). Вместе — 4 камня баланса. Учёт камней модели: 8 камней передачи + 2 камня вилки + 4 камня баланса + 2 рубиновые паллеты + 1 импульсный камень ролика = ровно 17 рабочих камней. Старые версии Unitas без амортизаторов комплектовались 15 камнями.",
+      "descEn": "Two rubies in each Incabloc setting: a pierced hole jewel carrying the pivot and a flat cap jewel (endstone) taking end thrust — 4 balance jewels in all. Total jewel accounting of this model: 8 train + 2 pallet staff + 4 balance + 2 ruby pallet stones + 1 roller impulse pin = exactly 17 working jewels. Older non-shock-protected Unitas versions used 15.",
+      "material": "ruby",
+      "group": "balance",
+      "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 760,
+      "size": [
+        2.7360000610351562,
+        20.627999305725098,
+        2.736001968383789
+      ],
+      "explodeRank": 4.85,
+      "center": [
+        -13.5972,
+        6.84,
+        32.0292
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hour_wheel": {
+      "src": "ETA-6497/hour_wheel",
+      "ru": "Часовое колесо (поз. 29)",
+      "en": "Hour wheel (Pos 29)",
+      "desc": "Часовое колесо с центральной трубкой (Pos 29), свободно надетой на втулку минутного триба. Вращается со скоростью один оборот за 12 часов (0,00833°/с) через минутное колесо с пересчётом 12:1 и несёт часовую стрелку. Снятие циферблатной группы начинается именно с часового колеса и ведущего минутного триба.",
+      "descEn": "Hour wheel with central tube (Pos 29), rotating freely on the cannon pinion tube at one revolution per 12 hours (0.00833°/s) via the 12:1 minute wheel and carrying the hour hand. On the dial side, service starts by removing the hour wheel and cannon pinion.",
+      "material": "brass",
+      "group": "train",
+      "groupRu": "Колёсная система",
+      "groupEn": "Going train",
+      "motion": {
+        "type": "spin",
+        "rate": 0.0083333333
+      },
+      "tris": 2368,
+      "size": [
+        24.16185188293457,
+        3.9599997997283936,
+        24.16185188293457
+      ],
+      "explodeRank": -1.35,
+      "center": [
+        0.0,
+        -4.86,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "cannon_pinion": {
+      "src": "ETA-6497/cannon_pinion",
+      "ru": "Ведущий минутный триб / трубка (поз. 24)",
+      "en": "Driver cannon pinion (Pos 24)",
+      "desc": "Ведущий минутный триб с трубкой (Pos 24, «chaussée entraîneuse» — приводной минутный триб), насаживаемый с фрикционным натягом на продолжение оси центрального колеса со стороны циферблата. Передаёт минутное вращение на минутную стрелку и через минутное колесо — на часовое колесо.",
+      "descEn": "Driver cannon pinion with central tube (Pos 24, 'chaussée entraîneuse'), friction-fitted on the extension of the centre wheel arbor on the dial side. Drives the minute hand and, through the minute wheel, the hour wheel.",
+      "material": "steel",
+      "group": "train",
+      "groupRu": "Колёсная система",
+      "groupEn": "Going train",
+      "motion": {
+        "type": "spin",
+        "rate": 0.1
+      },
+      "tris": 1600,
+      "size": [
+        8.198838233947754,
+        5.399999618530273,
+        8.198838233947754
+      ],
+      "explodeRank": -1.55,
+      "center": [
+        0.0,
+        -5.58,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "dial": {
+      "src": "ETA-6497/dial",
+      "ru": "Циферблат со шкалой малой секунды на 9 часов",
+      "en": "Dial with small seconds subdial at 9",
+      "desc": "Светлый классический циферблат с арабскими цифрами, железнодорожной минутной дорожкой и дополнительной секундной шкалой на 9 часах — строго над осью секундного колеса. Для калибра 6497 (по традиции Lépine в наручной посадке) характерно расположение малой секунды на 9 часах напротив заводной головки на 3 часах; у родственного 6498 малая секунда находится на 6 часах.",
+      "descEn": "Light classic dial with Arabic numerals, railway minute track and a subsidiary seconds track at 9 o'clock directly above the fourth wheel arbor. For the 6497 (Lépine tradition in wristwatch layout) small seconds sit at 9 opposite the crown at 3; the sibling 6498 places small seconds at 6.",
+      "material": "dial",
+      "group": "hands",
+      "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
+      "motion": {
+        "type": "static"
+      },
+      "tris": 1012,
+      "size": [
+        127.08000183105469,
+        0.9360003471374512,
+        127.08000183105469
+      ],
+      "explodeRank": -3.45,
+      "center": [
+        0.0,
+        -7.74,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hour_hand": {
+      "src": "ETA-6497/hour_hand",
+      "ru": "Часовая стрелка",
+      "en": "Hour hand",
+      "desc": "Часовая стрелка на трубке часового колеса; показана в классическом положении около 10:10 вместе с минутной стрелкой и делает один оборот за 12 часов.",
+      "descEn": "Hour hand mounted on the hour wheel tube, shown in the classic ~10:10 display pose together with the minute hand, turning once every 12 hours.",
+      "material": "hands",
+      "group": "hands",
+      "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
+      "motion": {
+        "type": "spin",
+        "rate": 0.0083333333
+      },
+      "tris": 20,
+      "size": [
+        33.2775673866272,
+        0.3600006103515625,
+        22.73094081878662
+      ],
+      "explodeRank": -3.7,
+      "center": [
+        0.0,
+        -8.568,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "minute_hand": {
+      "src": "ETA-6497/minute_hand",
+      "ru": "Минутная стрелка",
+      "en": "Minute hand",
+      "desc": "Минутная стрелка на ведущем минутном трибе, совершает один оборот в час (0,1°/с), синхронно с центральным колесом.",
+      "descEn": "Minute hand on the driver cannon pinion, making one turn per hour (0.1°/s) in sync with the centre wheel.",
+      "material": "hands",
+      "group": "hands",
+      "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
+      "motion": {
+        "type": "spin",
+        "rate": 0.1
+      },
+      "tris": 20,
+      "size": [
+        48.15596342086792,
+        0.3599996566772461,
+        25.752246856689453
+      ],
+      "explodeRank": -3.85,
+      "center": [
+        0.0,
+        -9.072000000000001,
+        0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    },
+    "small_seconds_hand": {
+      "src": "ETA-6497/small_seconds_hand",
+      "ru": "Секундная стрелка малой секунды",
+      "en": "Small seconds hand",
+      "desc": "Тонкая стрелка на длинном нижнем хвостовике секундного колеса над вспомогательной шкалой на 9 часах. Поворачивается синхронно с секундным колесом — один оборот в минуту (6°/с); при 18 000 п/ч в реальном механизме движение подчёркнуто дискретными полушагами 5 раз в секунду.",
+      "descEn": "Slim hand on the long lower pivot of the fourth (seconds) wheel above the subdial at 9. Turns once a minute (6°/s) with the seconds wheel; at 18,000 vph the real mechanism advances it in five discrete half-beat steps per second.",
+      "material": "hands",
+      "group": "hands",
+      "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
+      "motion": {
+        "type": "spin",
+        "rate": 6.0
+      },
+      "tris": 276,
+      "size": [
+        3.0240001678466797,
+        0.43200016021728516,
+        21.05999994277954
+      ],
+      "explodeRank": -4.0,
+      "center": [
+        -32.4576,
+        -8.496,
+        -0.0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ]
+    }
+  }
+}
