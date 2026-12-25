@@ -1,0 +1,365 @@
+{
+  "groups": {
+    "case": "Plates and bridges",
+    "winding": "Winding and barrels",
+    "train": "Gear train",
+    "escapement": "Escapement",
+    "balance": "Balance and hairspring",
+    "calendar": "Instant calendar",
+    "hands": "Dial and hands"
+  },
+  "parts": {
+    "main_plate": {
+      "en": "Main plate, 24 mm",
+      "descEn": "Supporting plate with bores for the centre seconds, barrel and hand-setting arbors, jewel seats and pivot supports for the calendar levers. Diameter 24 mm; mounting dimensions are reconstructed."
+    },
+    "barrel_1_drum": {
+      "en": "Barrel 1 drum",
+      "descEn": "Hollow drum with a bottom and an internal S-shaped mainspring. Both barrels deliver torque to a common summing pinion."
+    },
+    "barrel_1_spring": {
+      "en": "Mainspring 1",
+      "descEn": "S-shaped mainspring inside the barrel. Its outer end hooks onto the barrel drum and its inner end onto the arbor; spring deformation is not simulated in the demo."
+    },
+    "barrel_1_arbor": {
+      "en": "Barrel 1 arbor",
+      "descEn": "The arbor is supported by the main plate and barrel bridge. In running operation the barrel drum turns around this arbor, which is modelled fixed here."
+    },
+    "barrel_1_gear": {
+      "en": "Barrel 1 gear",
+      "descEn": "The toothed barrel rim transfers spring torque to the common summing pinion. For demonstration, both barrel gears turn in synchronisation."
+    },
+    "barrel_2_drum": {
+      "en": "Barrel 2 drum",
+      "descEn": "Hollow drum with a bottom and an internal S-shaped mainspring. Both barrels deliver torque to a common summing pinion."
+    },
+    "barrel_2_spring": {
+      "en": "Mainspring 2",
+      "descEn": "S-shaped mainspring inside the barrel. Its outer end hooks onto the barrel drum and its inner end onto the arbor; spring deformation is not simulated in the demo."
+    },
+    "barrel_2_arbor": {
+      "en": "Barrel 2 arbor",
+      "descEn": "The arbor is supported by the main plate and barrel bridge. In running operation the barrel drum turns around this arbor, which is modelled fixed here."
+    },
+    "barrel_2_gear": {
+      "en": "Barrel 2 gear",
+      "descEn": "The toothed barrel rim transfers spring torque to the common summing pinion. For demonstration, both barrel gears turn in synchronisation."
+    },
+    "barrel_bridge": {
+      "en": "Twin-barrel bridge",
+      "descEn": "The bridge sits above the barrel gear rims and supports the upper ends of both barrel arbors plus the winding transfer wheel arbor, without intersecting the drums or mainsprings."
+    },
+    "winding_transfer": {
+      "en": "Winding transfer wheel",
+      "descEn": "Transfers motion between the two barrels during winding and in the running kinematic chain."
+    },
+    "winding_transfer_staff": {
+      "en": "Winding transfer wheel arbor",
+      "descEn": "The arbor turns in a lower main plate bearing and an upper hole in the barrel bridge; the wheel is mounted on it."
+    },
+    "summing_pinion": {
+      "en": "Summing pinion (суммирующий триб)",
+      "descEn": "Signature 2414 element combining torque from both barrels and feeding it into the gear train. It is mounted on ruby jewel bearings."
+    },
+    "transfer_wheel": {
+      "en": "Transmission wheel",
+      "descEn": "Transfers motion from the barrel assembly to the centre drive wheel pinion."
+    },
+    "winding_pinion_right": {
+      "en": "Winding pinion",
+      "descEn": "Component of the mainspring winding and hand-setting mechanism."
+    },
+    "winding_pinion_right_staff": {
+      "en": "Winding pinion fixed pin",
+      "descEn": "A fixed pin pressed into the main plate on which the winding pinion turns. Its upper shoulder acts as a collar; this assembly has no separate bridge."
+    },
+    "center_wheel": {
+      "en": "Drive wheel with pinion",
+      "descEn": "Drives the intermediate wheel pinion. Position and size are reconstructed from the train layout of the Slava 2414."
+    },
+    "intermediate_wheel": {
+      "en": "Intermediate wheel with two pinions",
+      "descEn": "The wheel drives the centre seconds pinion while its own pinion receives motion from the drive wheel."
+    },
+    "seconds_wheel": {
+      "en": "Centre seconds wheel",
+      "descEn": "60-tooth wheel mounted coaxially with the hands. It drives the six-leaf escape pinion and turns at 6°/s."
+    },
+    "seconds_staff": {
+      "en": "Long centre seconds arbor",
+      "descEn": "A continuous arbor connecting the centre seconds wheel to the seconds hand and passing through bores in the main plate and the hollow minute pinion."
+    },
+    "escape_wheel": {
+      "en": "Escape wheel, 15 teeth",
+      "descEn": "Steel wheel with 15 teeth and a six-leaf pinion. Advances by a 12° half-step on each of the five beats per second."
+    },
+    "escape_staff": {
+      "en": "Escape wheel arbor",
+      "descEn": "Connects the escape wheel to its pinion; the lower pivot sits in the main plate and the upper pivot in the small train bridge."
+    },
+    "center_staff": {
+      "en": "Drive wheel arbor",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge."
+    },
+    "intermediate_staff": {
+      "en": "Intermediate wheel arbor",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge."
+    },
+    "summing_staff": {
+      "en": "Summing pinion arbor",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge."
+    },
+    "transfer_staff": {
+      "en": "Transmission wheel arbor",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge."
+    },
+    "train_bridge": {
+      "en": "Large train bridge",
+      "descEn": "Sculpted bridge supporting the upper pivots of the drive and intermediate wheels, the summing pinion and the transmission wheel. The winding pinion sits outside this bridge and turns on a separate main plate pin."
+    },
+    "central_bridge": {
+      "en": "Small train bridge",
+      "descEn": "Separate bridge for the upper bearings of the centre seconds and escape wheels. The pallet fork arbor is not supported by this bridge."
+    },
+    "fast_bridge_screw_1": {
+      "en": "Small bridge screw 1",
+      "descEn": "Secures the small seconds-and-escape bridge to the main plate."
+    },
+    "fast_bridge_screw_2": {
+      "en": "Small bridge screw 2",
+      "descEn": "Secures the small seconds-and-escape bridge to the main plate."
+    },
+    "pallet_fork": {
+      "en": "Pallet fork (анкерная вилка)",
+      "descEn": "T-shaped steel lever oscillating about its own arbor. The two pallet stones engage the escape wheel, the horns work with the ellipse of the double roller, and the guard pin interacts with the safety roller."
+    },
+    "entry_pallet": {
+      "en": "Entry pallet",
+      "descEn": "Ruby pallet stone set into a fork arm. Its working face lies on the pitch circle of the escape wheel teeth; size and angle are reconstructed."
+    },
+    "exit_pallet": {
+      "en": "Exit pallet",
+      "descEn": "Ruby pallet stone set into a fork arm. Its working face lies on the pitch circle of the escape wheel teeth; size and angle are reconstructed."
+    },
+    "pallet_staff": {
+      "en": "Pallet fork arbor",
+      "descEn": "Pressed into the fork hub. Its lower pivot turns in a main plate jewel and its upper pivot in the jewel of a separate pallet bridge."
+    },
+    "pallet_limit_pins": {
+      "en": "Banking pins (банкинговые штифты)",
+      "descEn": "Two fixed banking pins in the main plate limit fork rotation to approximately ±5° and prevent the pallet stones from leaving their working zone."
+    },
+    "pallet_bridge": {
+      "en": "Pallet bridge",
+      "descEn": "Separate bridge with a centre bore and an upper ruby bearing for the pallet arbor. Two screws fasten it to the main plate; it does not support the escape wheel."
+    },
+    "pallet_bridge_screw_1": {
+      "en": "Pallet bridge screw 1",
+      "descEn": "One of the two screws fixing the pallet bridge to the main plate."
+    },
+    "pallet_bridge_screw_2": {
+      "en": "Pallet bridge screw 2",
+      "descEn": "One of the two screws fixing the pallet bridge to the main plate."
+    },
+    "balance_wheel": {
+      "en": "Screwless balance wheel (баланс)",
+      "descEn": "Three-arm balance of the later 2414 variant. A full frequency of 2.5 Hz corresponds to 18,000 beats per hour; demo amplitude is ±240°."
+    },
+    "balance_staff": {
+      "en": "Balance staff",
+      "descEn": "Runs between the lower and upper shock settings. The double roller and balance wheel are mounted on it."
+    },
+    "double_roller": {
+      "en": "Double roller",
+      "descEn": "The large roller carries the impulse jewel above the fork horns; the smaller safety roller below the fork has a notch for the guard pin."
+    },
+    "impulse_jewel": {
+      "en": "Impulse jewel (эллипс)",
+      "descEn": "Ruby roller jewel attached to the large roller. Near equilibrium it enters between the fork horns, receives an impulse and advances the escapement to the next half-step."
+    },
+    "hairspring": {
+      "en": "Hairspring",
+      "descEn": "Fine spiral spring returning the balance to equilibrium. Its breathing motion is synchronised with the 2.5 Hz balance frequency."
+    },
+    "balance_bridge": {
+      "en": "Balance cock",
+      "descEn": "Upper balance bridge carrying the regulator index and the shock-protected bearing."
+    },
+    "shock_setting": {
+      "en": "Shock-protected balance setting",
+      "descEn": "A cap jewel and spring setting protect the thin balance staff pivots against shock."
+    },
+    "regulator": {
+      "en": "Regulator index (градусник)",
+      "descEn": "Lever adjusting the effective length of the hairspring and the rate of the watch."
+    },
+    "regulator_pivot": {
+      "en": "Regulator pivot",
+      "descEn": "Fixed pin in the balance cock defining the pivot axis of the rate-adjusting lever."
+    },
+    "clutch_wheel": {
+      "en": "Clutch wheel (кулачковая муфта)",
+      "descEn": "Coaxial with the winding stem and crown. A lever system shifts it between winding and hand-setting modes; mode switching is not animated in the demo."
+    },
+    "setting_lever": {
+      "en": "Setting lever",
+      "descEn": "Lever system that shifts the clutch wheel between winding and hand-setting positions."
+    },
+    "setting_lever_pivot": {
+      "en": "Setting lever pivot",
+      "descEn": "Fixed pin fastening the setting lever to the main plate and defining its pivot centre when changing winding modes."
+    },
+    "setting_spring": {
+      "en": "Setting lever spring",
+      "descEn": "Detents the positions of the setting lever and returns the keyless-work components."
+    },
+    "winding_stem": {
+      "en": "Winding stem",
+      "descEn": "Connects the crown to the clutch wheel and the hand-setting mechanism."
+    },
+    "crown": {
+      "en": "Winding crown",
+      "descEn": "Knurled crown for manual winding and hand setting on the 2414 calibre."
+    },
+    "cannon_pinion": {
+      "en": "Hollow cannon pinion (минутный триб)",
+      "descEn": "A ring hub and spokes leave the central bore clear for the independent seconds arbor. The friction coupling allows the hands to be set."
+    },
+    "hour_wheel": {
+      "en": "Two-tier hour wheel",
+      "descEn": "The lower tier meshes with the minute wheel and the upper tier with the calendar drive wheel. The hollow hub is coaxial with the cannon pinion and clears the seconds arbor."
+    },
+    "minute_wheel": {
+      "en": "Minute wheel (вексельное колесо)",
+      "descEn": "Connects the cannon pinion to the hour wheel and provides the hand gear train ratio."
+    },
+    "minute_staff": {
+      "en": "Minute wheel arbor",
+      "descEn": "Runs from the main plate bearing to a bore in the calendar bridge and turns with the minute wheel."
+    },
+    "setting_wheel": {
+      "en": "Setting wheel",
+      "descEn": "Transmits motion from the keyless works to the cannon pinion during hand setting."
+    },
+    "setting_wheel_staff": {
+      "en": "Setting wheel arbor",
+      "descEn": "Mounted between the main plate and the calendar bridge; the setting wheel is fixed to it."
+    },
+    "hour_spring": {
+      "en": "Hour wheel spring washer",
+      "descEn": "Applies axial friction to prevent free hand rotation and loss of mesh with the minute wheel."
+    },
+    "daily_wheel": {
+      "en": "Calendar drive wheel",
+      "descEn": "The upper tier of the hour wheel drives this wheel at a 2:1 ratio: one revolution per day, turning opposite to the hour wheel."
+    },
+    "calendar_cam": {
+      "en": "Calendar change cam",
+      "descEn": "Cam on the calendar drive wheel that lifts the advancing lever and releases it to trigger the instant date change."
+    },
+    "daily_staff": {
+      "en": "Shared calendar drive and cam arbor",
+      "descEn": "One arbor joins the calendar drive wheel and change cam; its ends fit into the main plate and the calendar bridge."
+    },
+    "date_switch": {
+      "en": "Date advancing lever with pawl",
+      "descEn": "When released from the cam, the spring-loaded lever advances the date ring by exactly one tooth."
+    },
+    "date_switch_pivot": {
+      "en": "Date lever pivot",
+      "descEn": "Fixed pin between the main plate and calendar bridge defining the oscillation centre of the advancing lever."
+    },
+    "date_switch_spring": {
+      "en": "Advancing lever spring",
+      "descEn": "Returns the advancing lever to its rest position and powers the instant date-ring change."
+    },
+    "date_disc": {
+      "en": "Date ring",
+      "descEn": "Ring with 31 internal teeth and month dates. It has no separate arbor: the ring is centred on the main plate circumference and rotates by one division on each calendar actuation."
+    },
+    "date_jumper": {
+      "en": "Date jumper",
+      "descEn": "Retains each of the 31 positions of the date disc and prevents it from rotating on its own."
+    },
+    "date_jumper_pivot": {
+      "en": "Date jumper pivot",
+      "descEn": "Fixed pin between the main plate and calendar bridge defining the pivot centre of the date-ring jumper."
+    },
+    "jumper_spring": {
+      "en": "Date jumper spring",
+      "descEn": "Presses the jumper against the internal teeth of the date ring."
+    },
+    "calendar_bridge": {
+      "en": "Calendar bridge",
+      "descEn": "Sculpted bridge on the dial side. Supports the arbors of the minute, setting and calendar drive wheels, as well as the fixed pivots of the advancing lever and date jumper."
+    },
+    "dial": {
+      "en": "Dial with date window",
+      "descEn": "White dial with central hands and a date aperture at the 3 o'clock position. This layout variant comes from a 2414 photo disassembly report."
+    },
+    "hour_hand": {
+      "en": "Hour hand",
+      "descEn": "Central hour hand mounted on the hour wheel sleeve."
+    },
+    "minute_hand": {
+      "en": "Minute hand",
+      "descEn": "Central minute hand mounted on the friction-fitted cannon pinion."
+    },
+    "second_hand": {
+      "en": "Centre seconds hand",
+      "descEn": "Mounted on the long centre seconds arbor that passes through the cannon pinion tube."
+    },
+    "screw_01": {
+      "en": "Bridge screw 01",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_02": {
+      "en": "Bridge screw 02",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_03": {
+      "en": "Bridge screw 03",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_04": {
+      "en": "Bridge screw 04",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_05": {
+      "en": "Bridge screw 05",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_06": {
+      "en": "Bridge screw 06",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_07": {
+      "en": "Bridge screw 07",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_08": {
+      "en": "Bridge screw 08",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "screw_09": {
+      "en": "Bridge screw 09",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout."
+    },
+    "ruby_bearings": {
+      "en": "12 gear train jewels",
+      "descEn": "Six pairs of bearing jewels for the seconds and escape arbors, the intermediate and drive wheels, and the summing pinion and transmission wheel. Together with the pallet and balance jewels these bring the count to 18 bearing jewels."
+    },
+    "pallet_jewels": {
+      "en": "Two pallet arbor jewels",
+      "descEn": "A lower through-hole jewel set into the main plate and an upper jewel in the pallet bridge. Their bores are coaxial with the pallet staff pivots."
+    },
+    "balance_jewels": {
+      "en": "Four balance jewels",
+      "descEn": "Two through-hole and two cap jewels forming the lower and upper shock-protected bearings of the balance staff."
+    },
+    "plate_recesses": {
+      "en": "Main plate recesses",
+      "descEn": "Counterbores and recesses in the main plate for pivots, fastenings and movement components."
+    }
+  }
+}

@@ -1,4 +1,15 @@
-import { formatPartsCount, modelHref } from './catalog.js';
+import {
+  formatPartsCount,
+  formatTriangles,
+  formatUnit,
+  getLanguage,
+  groupName,
+  partDescription,
+  partName,
+  subscribeLanguage,
+  t,
+} from './i18n/index.js';
+import { localizeModel, modelHref } from './catalog.js';
 
 export class UI {
   constructor({ movement, explode, partNodes, picking, cameraAPI, manifest, model, groups, getStats, onExplode }) {
@@ -9,8 +20,10 @@ export class UI {
     this.cameraAPI = cameraAPI;
     this.manifest = manifest || { models: [model] };
     this.model = model;
-    this.groups = groups || [{ id: 'all', label: 'Весь механизм' }];
-    this.groupLabels = new Map(this.groups.map(group => [group.id, group.label]));
+    this.groups = groups || [{ id: 'all' }];
+    this.groupLabels = new Map();
+    this.groupButtons = new Map();
+    this.groupOptions = new Map();
     this.getStats = getStats;
     this.onExplode = onExplode;
     this.activeGroup = 'all';
@@ -25,36 +38,29 @@ export class UI {
     this.mobileFilter = document.getElementById('mobile-filter');
     this.toastTimer = null;
 
-    this.configureModel();
-    this.buildGroupFilters();
     this.buildPartList();
-    document.getElementById('catalog-count').textContent = `КАТАЛОГ · ${formatPartsCount(this.nodes.size).toUpperCase()}`;
-    document.querySelector('#open-inspector span').textContent = String(this.nodes.size);
+    this.buildGroupFilters();
+    this.configureModel();
     const hasDate = [...this.nodes.values()].some(node => node.meta.motion?.type === 'date');
     document.getElementById('date-step').hidden = !hasDate;
     this.bindTransport();
-    this.bindFilters();
     this.bindInspector();
     this.bindDialog();
     this.bindViews();
 
-    this.explode.onChange = value => {
-      const percent = Math.round(value * 100);
-      this.explodeSlider.value = String(value);
-      this.explodeSlider.style.setProperty('--range-progress', `${percent}%`);
-      this.explodeValue.textContent = `${percent}%`;
-      this.explodeButton.textContent = this.explode.target > 0.5 ? 'Собрать' : 'Разобрать';
-      this.explodeButton.setAttribute('aria-pressed', String(this.explode.target > 0.5));
-      document.getElementById('assembly-state').textContent = percent < 3
-        ? 'Собрано'
-        : percent > 97 ? 'Полная разборка' : `Разобрано на ${percent}%`;
-      this.onExplode?.(value);
-    };
-
+    this.explode.onChange = value => this.renderExplodeState(value);
     this.picking.onSelect = (canon, meta) => this.showSelection(canon, meta);
     this.picking.onClear = () => this.resetSelection();
-    this.updatePlayButton();
+    this.unsubscribeLanguage = subscribeLanguage(() => this.refreshLanguage());
+
+    this.refreshLanguage();
     this.explode.set(0);
+  }
+
+  groupLabel(group) {
+    if (group.id === 'all') return t('filter.all');
+    const sample = [...this.nodes.values()].find(node => node.meta.group === group.id);
+    return sample ? groupName(sample.meta) : group.id;
   }
 
   configureModel() {
@@ -63,7 +69,6 @@ export class UI {
     for (const entry of this.manifest.models) {
       const option = document.createElement('option');
       option.value = entry.id;
-      option.textContent = entry.title;
       modelSelect.appendChild(option);
     }
     modelSelect.value = this.model.id;
@@ -72,11 +77,24 @@ export class UI {
         location.assign(modelHref(modelSelect.value));
       }
     });
-    document.getElementById('catalog-link').href = modelHref(null);
+    this.refreshModelControls();
+  }
 
-    const about = this.model.about || {};
-    document.getElementById('about-title').textContent = about.heading || `${this.model.title} — визуальная реконструкция`;
-    document.getElementById('about-summary').textContent = about.summary || this.model.description || '';
+  refreshModelControls() {
+    const modelSelect = document.getElementById('model-select');
+    for (const option of modelSelect.options) {
+      const entry = this.manifest.models.find(item => item.id === option.value);
+      if (entry) option.textContent = localizeModel(entry).title;
+    }
+    modelSelect.value = this.model.id;
+    document.getElementById('catalog-link').href = modelHref(null);
+  }
+
+  renderAbout() {
+    const localized = localizeModel(this.model);
+    const about = localized.about || {};
+    document.getElementById('about-title').textContent = about.heading || t('about.defaultHeading', { title: localized.title });
+    document.getElementById('about-summary').textContent = about.summary || localized.description || '';
 
     const facts = document.getElementById('about-facts');
     facts.replaceChildren();
@@ -91,8 +109,9 @@ export class UI {
       facts.appendChild(item);
     }
 
-    document.getElementById('about-catalog-summary').textContent =
-      `В модели ${formatPartsCount(this.nodes.size)}. Они объединены в функциональные узлы — фильтры доступны на панели узлов и в нижней панели управления.`;
+    document.getElementById('about-catalog-summary').textContent = t('about.catalogSummary', {
+      parts: formatPartsCount(this.nodes.size),
+    });
 
     const sections = document.getElementById('about-sections');
     sections.replaceChildren();
@@ -124,41 +143,103 @@ export class UI {
     const list = document.getElementById('filter-list');
     list.replaceChildren();
     this.mobileFilter.replaceChildren();
+    this.groupButtons.clear();
+    this.groupOptions.clear();
+
     for (const group of this.groups) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.groupFilter = group.id;
-      button.setAttribute('aria-pressed', String(group.id === 'all'));
-      if (group.id === 'all') button.classList.add('on');
       const label = document.createElement('span');
       const count = document.createElement('b');
-      label.textContent = group.label;
       button.append(label, count);
+      button.addEventListener('click', () => this.filter(group.id));
       list.appendChild(button);
+      this.groupButtons.set(group.id, button);
 
       const option = document.createElement('option');
       option.value = group.id;
-      option.textContent = group.label;
       this.mobileFilter.appendChild(option);
+      this.groupOptions.set(group.id, option);
     }
+    this.mobileFilter.addEventListener('change', event => this.filter(event.target.value));
+    this.refreshGroupFilters();
+  }
+
+  refreshGroupFilters() {
+    for (const group of this.groups) {
+      const label = this.groupLabel(group);
+      this.groupLabels.set(group.id, label);
+      const button = this.groupButtons.get(group.id);
+      const count = group.id === 'all'
+        ? this.nodes.size
+        : [...this.nodes.values()].filter(node => node.meta.group === group.id).length;
+      button.querySelector('span').textContent = label;
+      button.querySelector('b').textContent = String(count);
+      button.classList.toggle('on', group.id === this.activeGroup);
+      button.setAttribute('aria-pressed', String(group.id === this.activeGroup));
+      this.groupOptions.get(group.id).textContent = label;
+    }
+    this.mobileFilter.value = this.activeGroup;
   }
 
   buildPartList() {
     const fragment = document.createDocumentFragment();
+    this.list.replaceChildren();
     for (const [canon, node] of this.nodes) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'part-item';
       button.dataset.canon = canon;
       button.dataset.group = node.meta.group;
-      button.innerHTML = `<span>${node.meta.ru}</span><small>${node.meta.groupRu}</small>`;
+      const name = document.createElement('span');
+      name.className = 'part-item-name';
+      const group = document.createElement('small');
+      group.className = 'part-item-group';
+      button.append(name, group);
       button.addEventListener('click', () => {
         this.picking.select(canon);
-        this.toast(`Выбрано: ${node.meta.ru}`);
+        this.toast(t('toast.selected', { name: partName(node.meta) }));
       });
       fragment.appendChild(button);
     }
     this.list.appendChild(fragment);
+    this.refreshPartList();
+  }
+
+  refreshPartList() {
+    for (const button of this.list.querySelectorAll('.part-item')) {
+      const meta = this.nodes.get(button.dataset.canon).meta;
+      button.querySelector('.part-item-name').textContent = partName(meta);
+      button.querySelector('.part-item-group').textContent = this.groupLabels.get(meta.group) || groupName(meta);
+      const selected = button.dataset.canon === this.selectedCanon;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
+  }
+
+  updateCatalogCounts() {
+    document.getElementById('catalog-count').textContent = t('inspector.catalogCount', {
+      parts: formatPartsCount(this.nodes.size).toUpperCase(),
+    });
+    document.getElementById('open-inspector-count').textContent = String(this.nodes.size);
+  }
+
+  refreshLanguage() {
+    this.refreshModelControls();
+    this.renderAbout();
+    this.refreshGroupFilters();
+    this.refreshPartList();
+    this.updateCatalogCounts();
+    this.updatePlayButton();
+    this.renderExplodeState(this.explode.value);
+    if (this.selectedCanon && this.nodes.has(this.selectedCanon)) {
+      this.renderSelection(this.nodes.get(this.selectedCanon).meta);
+    } else {
+      this.resetSelection();
+    }
+    this.updateListVisibility();
+    if (document.getElementById('about-dialog').open) this.updateRenderStats();
   }
 
   bindTransport() {
@@ -171,17 +252,17 @@ export class UI {
       this.movement.playing = false;
       this.movement.stepOnce();
       this.updatePlayButton();
-      this.toast('Механизм продвинут на один такт');
+      this.toast(t('toast.step'));
     });
 
     document.getElementById('date-step').addEventListener('click', () => {
       this.movement.advanceDate();
-      this.toast('Календарь мгновенно переключён на одно деление');
+      this.toast(t('toast.date'));
     });
 
     document.getElementById('speed').addEventListener('change', event => {
       this.movement.setSpeed(Number(event.target.value));
-      this.toast(`Скорость демонстрации: ${event.target.selectedOptions[0].textContent}`);
+      this.toast(t('toast.speed', { speed: event.target.selectedOptions[0].textContent }));
     });
 
     this.explodeSlider.addEventListener('input', event => {
@@ -190,7 +271,7 @@ export class UI {
 
     this.explodeButton.addEventListener('click', () => {
       this.explode.setTarget(this.explode.target > 0.5 ? 0 : 1);
-      this.explodeButton.textContent = this.explode.target > 0.5 ? 'Собрать' : 'Разобрать';
+      this.explodeButton.textContent = this.explode.target > 0.5 ? t('deck.assemble') : t('deck.explode');
     });
 
     document.getElementById('reset').addEventListener('click', () => {
@@ -200,21 +281,8 @@ export class UI {
       this.search.value = '';
       this.filter('all');
       this.cameraAPI.setView('iso');
-      this.toast('Модель возвращена к исходному виду');
+      this.toast(t('toast.reset'));
     });
-  }
-
-  bindFilters() {
-    for (const button of document.querySelectorAll('[data-group-filter]')) {
-      const group = button.dataset.groupFilter;
-      const count = group === 'all'
-        ? this.nodes.size
-        : [...this.nodes.values()].filter(node => node.meta.group === group).length;
-      const counter = button.querySelector('b');
-      if (counter) counter.textContent = String(count);
-      button.addEventListener('click', () => this.filter(group));
-    }
-    this.mobileFilter.addEventListener('change', event => this.filter(event.target.value));
   }
 
   bindViews() {
@@ -242,8 +310,7 @@ export class UI {
   bindDialog() {
     const dialog = document.getElementById('about-dialog');
     document.getElementById('about-button').addEventListener('click', () => {
-      const stats = this.getStats();
-      document.getElementById('render-stats').textContent = `${stats.calls} вызовов отрисовки · ${stats.triangles.toLocaleString('ru-RU')} треугольников`;
+      this.updateRenderStats();
       dialog.showModal();
     });
     dialog.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
@@ -252,10 +319,32 @@ export class UI {
     });
   }
 
+  updateRenderStats() {
+    const stats = this.getStats();
+    document.getElementById('render-stats').textContent = t('about.renderStats', {
+      calls: formatUnit('calls', stats.calls),
+      triangles: formatTriangles(stats.triangles),
+    });
+  }
+
+  renderExplodeState(value) {
+    const percent = Math.round(value * 100);
+    this.explodeSlider.value = String(value);
+    this.explodeSlider.style.setProperty('--range-progress', `${percent}%`);
+    this.explodeValue.textContent = `${percent}%`;
+    const isExploded = this.explode.target > 0.5;
+    this.explodeButton.textContent = isExploded ? t('deck.assemble') : t('deck.explode');
+    this.explodeButton.setAttribute('aria-pressed', String(isExploded));
+    document.getElementById('assembly-state').textContent = percent < 3
+      ? t('readout.assembled')
+      : percent > 97 ? t('readout.fullExplode') : t('readout.partialExplode', { percent });
+    this.onExplode?.(value);
+  }
+
   updatePlayButton() {
-    this.playButton.textContent = this.movement.playing ? 'Пауза' : 'Продолжить';
+    this.playButton.textContent = this.movement.playing ? t('transport.pause') : t('transport.resume');
     this.playButton.setAttribute('aria-pressed', String(!this.movement.playing));
-    document.getElementById('movement-state').textContent = this.movement.playing ? 'Механизм работает' : 'Ход остановлен';
+    document.getElementById('movement-state').textContent = this.movement.playing ? t('brand.running') : t('brand.stopped');
     document.getElementById('movement-dot').classList.toggle('paused', !this.movement.playing);
   }
 
@@ -286,24 +375,26 @@ export class UI {
         material.needsUpdate = true;
       }
     }
-    for (const button of document.querySelectorAll('[data-group-filter]')) {
-      const active = button.dataset.groupFilter === group;
+    for (const [id, button] of this.groupButtons) {
+      const active = id === group;
       button.classList.toggle('on', active);
       button.setAttribute('aria-pressed', String(active));
     }
     this.mobileFilter.value = group;
-    const groupLabel = this.groupLabels.get(group) || 'Весь механизм';
-    if (!this.selectedCanon) document.getElementById('selected-group').textContent = groupLabel;
+    if (!this.selectedCanon) {
+      document.getElementById('selected-group').textContent = this.groupLabels.get(group) || t('filter.all');
+    }
     this.updateListVisibility();
   }
 
   updateListVisibility() {
-    const query = this.search.value.trim().toLocaleLowerCase('ru');
+    const query = this.search.value.trim().toLocaleLowerCase(getLanguage());
     let shown = 0;
     for (const button of this.list.querySelectorAll('.part-item')) {
       const meta = this.nodes.get(button.dataset.canon).meta;
       const groupMatch = this.activeGroup === 'all' || meta.group === this.activeGroup;
-      const textMatch = !query || `${meta.ru} ${meta.src} ${meta.groupRu}`.toLocaleLowerCase('ru').includes(query);
+      const haystack = `${meta.ru} ${meta.en || ''} ${meta.src} ${meta.groupRu} ${meta.groupEn || ''}`;
+      const textMatch = !query || haystack.toLocaleLowerCase(getLanguage()).includes(query);
       button.hidden = !(groupMatch && textMatch);
       if (!button.hidden) shown += 1;
     }
@@ -312,25 +403,33 @@ export class UI {
 
   showSelection(canon, meta) {
     this.selectedCanon = canon;
-    document.getElementById('selected-group').textContent = meta.groupRu;
-    document.getElementById('selected-name').textContent = meta.ru;
-    document.getElementById('selected-desc').textContent = meta.desc;
-    document.getElementById('selected-source').textContent = `${meta.src} · ${meta.tris.toLocaleString('ru-RU')} треугольников`;
+    this.renderSelection(meta);
+    for (const button of this.list.querySelectorAll('.part-item')) {
+      const selected = button.dataset.canon === canon;
+      button.classList.toggle('selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
+  }
+
+  renderSelection(meta) {
+    document.getElementById('selected-group').textContent = this.groupLabels.get(meta.group) || groupName(meta);
+    document.getElementById('selected-name').textContent = partName(meta);
+    document.getElementById('selected-desc').textContent = partDescription(meta);
+    document.getElementById('selected-source').textContent = t('selected.source', {
+      src: meta.src,
+      triangles: formatTriangles(meta.tris),
+    });
     document.getElementById('selected-source').hidden = false;
     document.getElementById('clear-selection').hidden = false;
     document.getElementById('focus-selected').hidden = false;
     document.getElementById('selected-card').classList.add('has-selection');
-    for (const button of this.list.querySelectorAll('.part-item')) {
-      button.classList.toggle('selected', button.dataset.canon === canon);
-      button.setAttribute('aria-pressed', String(button.dataset.canon === canon));
-    }
   }
 
   resetSelection() {
     this.selectedCanon = null;
-    document.getElementById('selected-group').textContent = this.groupLabels.get(this.activeGroup) || 'Весь механизм';
-    document.getElementById('selected-name').textContent = 'Выберите деталь';
-    document.getElementById('selected-desc').textContent = 'Нажмите на деталь модели или на её название в каталоге, чтобы увидеть описание и назначение.';
+    document.getElementById('selected-group').textContent = this.groupLabels.get(this.activeGroup) || t('filter.all');
+    document.getElementById('selected-name').textContent = t('selected.promptName');
+    document.getElementById('selected-desc').textContent = t('selected.promptDesc');
     document.getElementById('selected-source').hidden = true;
     document.getElementById('clear-selection').hidden = true;
     document.getElementById('focus-selected').hidden = true;

@@ -1,3 +1,5 @@
+import { formatModelCount, formatPartsCount, getLanguage, t } from './i18n/index.js';
+
 const rawBaseUrl = import.meta.env.BASE_URL || './';
 const baseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : `${rawBaseUrl}/`;
 
@@ -12,10 +14,10 @@ export function assetUrl(path) {
 
 export async function fetchManifest() {
   const response = await fetch(assetUrl('models/models.json'));
-  if (!response.ok) throw new Error(`Каталог моделей: HTTP ${response.status}`);
+  if (!response.ok) throw new Error(t('error.manifestHttp', { status: response.status }));
   const manifest = await response.json();
   if (!Array.isArray(manifest.models) || manifest.models.length === 0) {
-    throw new Error('В models.json нет ни одной модели');
+    throw new Error(t('error.manifestEmpty'));
   }
   return manifest;
 }
@@ -37,25 +39,25 @@ export function resolveRoute(manifest, search = location.search) {
   return { mode: 'catalog' };
 }
 
+export function localizeModel(model, lang = getLanguage()) {
+  const override = model.i18n?.[lang] || {};
+  return {
+    ...model,
+    ...override,
+    about: {
+      ...(model.about || {}),
+      ...(override.about || {}),
+    },
+  };
+}
+
 export function modelHref(id) {
   const url = new URL(location.href);
   url.search = '';
   url.hash = '';
   if (id) url.searchParams.set('model', id);
+  url.searchParams.set('lang', getLanguage());
   return url.href;
-}
-
-export function pluralizeRu(count, forms) {
-  const mod100 = Math.abs(count) % 100;
-  const mod10 = mod100 % 10;
-  const index = mod100 > 10 && mod100 < 20
-    ? 2
-    : mod10 === 1 ? 0 : mod10 >= 2 && mod10 <= 4 ? 1 : 2;
-  return `${count} ${forms[index]}`;
-}
-
-export function formatPartsCount(count) {
-  return pluralizeRu(count, ['деталь', 'детали', 'деталей']);
 }
 
 function appendTextElement(parent, tag, className, text) {
@@ -72,18 +74,19 @@ export function renderCatalog(manifest, missingModel = '') {
   const page = document.getElementById('catalog-page');
   page.hidden = false;
 
-  const countLabel = pluralizeRu(manifest.models.length, ['калибр', 'калибра', 'калибров']);
-  document.getElementById('catalog-models-count').textContent = countLabel;
+  document.getElementById('catalog-models-count').textContent = formatModelCount(manifest.models.length);
 
   const notice = document.getElementById('catalog-notice');
+  notice.hidden = true;
   if (missingModel) {
-    notice.textContent = `Калибр «${missingModel}» не найден в каталоге. Выберите доступную модель ниже.`;
+    notice.textContent = t('catalog.missingModel', { id: missingModel });
     notice.hidden = false;
   }
 
   const grid = document.getElementById('model-grid');
   grid.replaceChildren();
   manifest.models.forEach((model, index) => {
+    const localized = localizeModel(model);
     const card = document.createElement('a');
     card.className = 'model-card';
     card.href = modelHref(model.id);
@@ -93,28 +96,29 @@ export function renderCatalog(manifest, missingModel = '') {
     media.className = 'model-card-media';
     const image = document.createElement('img');
     image.src = assetUrl(model.preview);
-    image.alt = `3D-модель калибра ${model.title}`;
+    image.alt = t('catalog.imageAlt', { title: localized.title });
     image.loading = index === 0 ? 'eager' : 'lazy';
     image.width = 960;
     image.height = 540;
     media.appendChild(image);
-    appendTextElement(media, 'span', 'model-card-badge', `3D · ${formatPartsCount(model.partsCount || 0)}`);
+    appendTextElement(media, 'span', 'model-card-badge', t('catalog.badge', { parts: formatPartsCount(localized.partsCount || 0) }));
 
     const body = document.createElement('div');
     body.className = 'model-card-body';
-    appendTextElement(body, 'p', 'model-card-overline', model.subtitle || 'Интерактивный разбор калибра');
-    appendTextElement(body, 'h3', 'model-card-title', model.title);
-    appendTextElement(body, 'p', 'model-card-description', model.description || '');
+    appendTextElement(body, 'p', 'model-card-overline', localized.subtitle || t('catalog.defaultSubtitle'));
+    appendTextElement(body, 'h3', 'model-card-title', localized.title);
+    appendTextElement(body, 'p', 'model-card-description', localized.description || '');
 
     const tags = document.createElement('div');
     tags.className = 'model-card-tags';
-    for (const tag of model.tags || []) {
+    for (const tag of localized.tags || []) {
       appendTextElement(tags, 'span', '', tag);
     }
     body.appendChild(tags);
 
-    const action = appendTextElement(body, 'span', 'model-card-action', 'Открыть разборку');
-    appendTextElement(action, 'span', 'model-card-arrow', '→');
+    const action = appendTextElement(body, 'span', 'model-card-action', t('catalog.openModel'));
+    const arrow = appendTextElement(action, 'span', 'model-card-arrow', '→');
+    arrow.setAttribute('aria-hidden', 'true');
 
     card.append(media, body);
     grid.appendChild(card);

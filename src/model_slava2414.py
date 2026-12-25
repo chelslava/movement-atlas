@@ -525,6 +525,22 @@ meta={
         'axisAccounting':'16 осей вращения: две барабанные, заводное передаточное колесо, суммирующий и передаточный трибы, заводной триб, ведущее, промежуточное, секундное и анкерное колёса, вилка, баланс, заводной вал, вексельное, переводное и командное колёса. Четыре неподвижные оси рычагов: переводной рычаг, градусник, переключатель и фиксатор дат. Минутный триб и часовое колесо имеют центральные трубки; числовое кольцо отдельной оси не имеет.',
         'sources':['https://17jewels.info/movements/s/slava/slava-2414/','https://mysku.club/blog/diy/81961.html','http://book-online.com.ua/read.php?book=1096&page=12','https://chasogolik.ru/slava-2414/','https://www.elremont.ru/clock/clock_rem6.php']
     },'parts':PARTS}
+with open(os.path.join(ROOT,'src','i18n','slava2414_parts_en.json'),'r',encoding='utf-8') as f:
+    EN_PARTS = json.load(f)
+if set(EN_PARTS['parts']) != set(PARTS):
+    raise ValueError(f'English translation keys do not match parts: {sorted(set(PARTS) ^ set(EN_PARTS["parts"]))}')
+for key, part in list(PARTS.items()):
+    tr = EN_PARTS['parts'][key]
+    merged = {}
+    for field, value in part.items():
+        merged[field] = value
+        if field == 'ru':
+            merged['en'] = tr['en']
+        elif field == 'desc':
+            merged['descEn'] = tr['descEn']
+        elif field == 'groupRu':
+            merged['groupEn'] = EN_PARTS['groups'][part['group']]
+    PARTS[key] = merged
 with open(os.path.join(OUT,'parts.json'),'w',encoding='utf-8') as f:
     json.dump(meta,f,ensure_ascii=False,indent=2)
 shutil.rmtree(TEXTURE_DIR, ignore_errors=True)

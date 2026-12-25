@@ -31,10 +31,13 @@
     "main_plate": {
       "src": "Slava-2414/main_plate",
       "ru": "Основная платина 24 мм",
+      "en": "Main plate, 24 mm",
       "desc": "Несущая платина с отверстиями секундной, барабанных и стрелочных осей, посадочными местами камней и опорами рычагов календаря. Диаметр 24 мм; посадочные размеры реконструированы.",
+      "descEn": "Supporting plate with bores for the centre seconds, barrel and hand-setting arbors, jewel seats and pivot supports for the calendar levers. Diameter 24 mm; mounting dimensions are reconstructed.",
       "material": "plate",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -59,10 +62,13 @@
     "barrel_1_drum": {
       "src": "Slava-2414/barrel_1_drum",
       "ru": "Заводной барабан 1",
+      "en": "Barrel 1 drum",
       "desc": "Полый корпус с дном и внутренней S-образной пружиной. Оба барабана передают усилие на общий суммирующий триб.",
+      "descEn": "Hollow drum with a bottom and an internal S-shaped mainspring. Both barrels deliver torque to a common summing pinion.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.02
@@ -88,10 +94,13 @@
     "barrel_1_spring": {
       "src": "Slava-2414/barrel_1_spring",
       "ru": "Заводная пружина 1",
+      "en": "Mainspring 1",
       "desc": "S-образная пружина внутри барабана. Наружный конец связан с барабаном, внутренний — с осью; деформация в демонстрации не моделируется.",
+      "descEn": "S-shaped mainspring inside the barrel. Its outer end hooks onto the barrel drum and its inner end onto the arbor; spring deformation is not simulated in the demo.",
       "material": "blued",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -116,10 +125,13 @@
     "barrel_1_arbor": {
       "src": "Slava-2414/barrel_1_arbor",
       "ru": "Ось барабана 1",
+      "en": "Barrel 1 arbor",
       "desc": "Ось удерживается платиной и мостом. В рабочем ходе корпус барабана вращается вокруг неё; ось показана неподвижной.",
+      "descEn": "The arbor is supported by the main plate and barrel bridge. In running operation the barrel drum turns around this arbor, which is modelled fixed here.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -144,10 +156,13 @@
     "barrel_1_gear": {
       "src": "Slava-2414/barrel_1_gear",
       "ru": "Колесо барабана 1",
+      "en": "Barrel 1 gear",
       "desc": "Зубчатый венец передаёт усилие пружины на общий суммирующий триб. Оба венца демонстрационно вращаются согласованно.",
+      "descEn": "The toothed barrel rim transfers spring torque to the common summing pinion. For demonstration, both barrel gears turn in synchronisation.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.02
@@ -173,10 +188,13 @@
     "barrel_2_drum": {
       "src": "Slava-2414/barrel_2_drum",
       "ru": "Заводной барабан 2",
+      "en": "Barrel 2 drum",
       "desc": "Полый корпус с дном и внутренней S-образной пружиной. Оба барабана передают усилие на общий суммирующий триб.",
+      "descEn": "Hollow drum with a bottom and an internal S-shaped mainspring. Both barrels deliver torque to a common summing pinion.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.02
@@ -202,10 +220,13 @@
     "barrel_2_spring": {
       "src": "Slava-2414/barrel_2_spring",
       "ru": "Заводная пружина 2",
+      "en": "Mainspring 2",
       "desc": "S-образная пружина внутри барабана. Наружный конец связан с барабаном, внутренний — с осью; деформация в демонстрации не моделируется.",
+      "descEn": "S-shaped mainspring inside the barrel. Its outer end hooks onto the barrel drum and its inner end onto the arbor; spring deformation is not simulated in the demo.",
       "material": "blued",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -230,10 +251,13 @@
     "barrel_2_arbor": {
       "src": "Slava-2414/barrel_2_arbor",
       "ru": "Ось барабана 2",
+      "en": "Barrel 2 arbor",
       "desc": "Ось удерживается платиной и мостом. В рабочем ходе корпус барабана вращается вокруг неё; ось показана неподвижной.",
+      "descEn": "The arbor is supported by the main plate and barrel bridge. In running operation the barrel drum turns around this arbor, which is modelled fixed here.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -258,10 +282,13 @@
     "barrel_2_gear": {
       "src": "Slava-2414/barrel_2_gear",
       "ru": "Колесо барабана 2",
+      "en": "Barrel 2 gear",
       "desc": "Зубчатый венец передаёт усилие пружины на общий суммирующий триб. Оба венца демонстрационно вращаются согласованно.",
+      "descEn": "The toothed barrel rim transfers spring torque to the common summing pinion. For demonstration, both barrel gears turn in synchronisation.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.02
@@ -287,10 +314,13 @@
     "barrel_bridge": {
       "src": "Slava-2414/barrel_bridge",
       "ru": "Мост двух барабанов",
+      "en": "Twin-barrel bridge",
       "desc": "Мост расположен над барабанными венцами и удерживает верхние концы двух осей и ось заводного передаточного колеса, не пересекая корпуса и пружины.",
+      "descEn": "The bridge sits above the barrel gear rims and supports the upper ends of both barrel arbors plus the winding transfer wheel arbor, without intersecting the drums or mainsprings.",
       "material": "plate",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -315,10 +345,13 @@
     "winding_transfer": {
       "src": "Slava-2414/winding_transfer",
       "ru": "Заводное передаточное колесо",
+      "en": "Winding transfer wheel",
       "desc": "Передаёт движение между двумя барабанами при заводе и в рабочей кинематической цепи.",
+      "descEn": "Transfers motion between the two barrels during winding and in the running kinematic chain.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": -0.12
@@ -344,10 +377,13 @@
     "winding_transfer_staff": {
       "src": "Slava-2414/winding_transfer_staff",
       "ru": "Ось заводного передаточного колеса",
+      "en": "Winding transfer wheel arbor",
       "desc": "Ось вращается в нижней опоре платины и верхнем отверстии моста барабанов; колесо закреплено на оси.",
+      "descEn": "The arbor turns in a lower main plate bearing and an upper hole in the barrel bridge; the wheel is mounted on it.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": -0.12
@@ -373,10 +409,13 @@
     "summing_pinion": {
       "src": "Slava-2414/summing_pinion",
       "ru": "Суммирующий триб",
+      "en": "Summing pinion (суммирующий триб)",
       "desc": "Характерный для 2414 элемент, объединяющий усилия двух барабанов и передающий их в колёсную систему. Установлен на рубиновых камнях.",
+      "descEn": "Signature 2414 element combining torque from both barrels and feeding it into the gear train. It is mounted on ruby jewel bearings.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.18
@@ -402,10 +441,13 @@
     "transfer_wheel": {
       "src": "Slava-2414/transfer_wheel",
       "ru": "Передаточное колесо",
+      "en": "Transmission wheel",
       "desc": "Передаёт движение от барабанной группы к трибу центрального колеса.",
+      "descEn": "Transfers motion from the barrel assembly to the centre drive wheel pinion.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": -0.3
@@ -431,10 +473,13 @@
     "winding_pinion_right": {
       "src": "Slava-2414/winding_pinion_right",
       "ru": "Заводной триб",
+      "en": "Winding pinion",
       "desc": "Элемент механизма завода пружины и перевода стрелок.",
+      "descEn": "Component of the mainspring winding and hand-setting mechanism.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.4
@@ -460,10 +505,13 @@
     "winding_pinion_right_staff": {
       "src": "Slava-2414/winding_pinion_right_staff",
       "ru": "Ось-штифт заводного триба",
+      "en": "Winding pinion fixed pin",
       "desc": "Неподвижная ось запрессована в платину; заводной триб вращается на ней. Верхний выступ служит заплечиком, отдельного моста этот узел не имеет.",
+      "descEn": "A fixed pin pressed into the main plate on which the winding pinion turns. Its upper shoulder acts as a collar; this assembly has no separate bridge.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -488,10 +536,13 @@
     "center_wheel": {
       "src": "Slava-2414/center_wheel",
       "ru": "Ведущее колесо ангренажа с трибом",
+      "en": "Drive wheel with pinion",
       "desc": "Передаёт движение на триб промежуточного колеса. Положение и размер реконструированы по компоновке быстрой стороны 2414.",
+      "descEn": "Drives the intermediate wheel pinion. Position and size are reconstructed from the train layout of the Slava 2414.",
       "material": "brass",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 0.2
@@ -517,10 +568,13 @@
     "intermediate_wheel": {
       "src": "Slava-2414/intermediate_wheel",
       "ru": "Промежуточное колесо с двумя трибами",
+      "en": "Intermediate wheel with two pinions",
       "desc": "Колесо ведёт триб центральной секундной оси; собственный триб принимает движение от ведущего колеса.",
+      "descEn": "The wheel drives the centre seconds pinion while its own pinion receives motion from the drive wheel.",
       "material": "brass",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": -1.2
@@ -546,10 +600,13 @@
     "seconds_wheel": {
       "src": "Slava-2414/seconds_wheel",
       "ru": "Центральное секундное колесо",
+      "en": "Centre seconds wheel",
       "desc": "Колесо на 60 зубьев расположено соосно стрелкам. Оно ведёт шестизубый триб анкерного колеса и вращается со скоростью 6°/с.",
+      "descEn": "60-tooth wheel mounted coaxially with the hands. It drives the six-leaf escape pinion and turns at 6°/s.",
       "material": "brass",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 6.0
@@ -575,10 +632,13 @@
     "seconds_staff": {
       "src": "Slava-2414/seconds_staff",
       "ru": "Длинная секундная ось",
+      "en": "Long centre seconds arbor",
       "desc": "Непрерывная ось соединяет центральное секундное колесо с секундной стрелкой и проходит через отверстия платины и полого минутного триба.",
+      "descEn": "A continuous arbor connecting the centre seconds wheel to the seconds hand and passing through bores in the main plate and the hollow minute pinion.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 6.0
@@ -604,10 +664,13 @@
     "escape_wheel": {
       "src": "Slava-2414/escape_wheel",
       "ru": "Анкерное колесо — 15 зубьев",
+      "en": "Escape wheel, 15 teeth",
       "desc": "Стальное колесо с 15 зубьями и шестизубым трибом. Делает полушаг 12° на каждом из пяти полуколебаний в секунду.",
+      "descEn": "Steel wheel with 15 teeth and a six-leaf pinion. Advances by a 12° half-step on each of the five beats per second.",
       "material": "steel",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "step",
         "stepDeg": -12.0,
@@ -634,10 +697,13 @@
     "escape_staff": {
       "src": "Slava-2414/escape_staff",
       "ru": "Ось анкерного колеса",
+      "en": "Escape wheel arbor",
       "desc": "Ось объединяет анкерное колесо и его триб; нижняя цапфа стоит в платине, верхняя — в малом мосте ангренажа.",
+      "descEn": "Connects the escape wheel to its pinion; the lower pivot sits in the main plate and the upper pivot in the small train bridge.",
       "material": "steel",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "step",
         "stepDeg": -12.0,
@@ -664,10 +730,13 @@
     "center_staff": {
       "src": "Slava-2414/center_staff",
       "ru": "Ось ведущего колеса",
+      "en": "Drive wheel arbor",
       "desc": "Цапфы оси находятся в нижнем камне платины и верхнем камне большого моста ангренажа.",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 0.2
@@ -693,10 +762,13 @@
     "intermediate_staff": {
       "src": "Slava-2414/intermediate_staff",
       "ru": "Ось промежуточного колеса",
+      "en": "Intermediate wheel arbor",
       "desc": "Цапфы оси находятся в нижнем камне платины и верхнем камне большого моста ангренажа.",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": -1.2
@@ -722,10 +794,13 @@
     "summing_staff": {
       "src": "Slava-2414/summing_staff",
       "ru": "Ось суммирующего триба",
+      "en": "Summing pinion arbor",
       "desc": "Цапфы оси находятся в нижнем камне платины и верхнем камне большого моста ангренажа.",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 0.18
@@ -751,10 +826,13 @@
     "transfer_staff": {
       "src": "Slava-2414/transfer_staff",
       "ru": "Ось передаточного колеса",
+      "en": "Transmission wheel arbor",
       "desc": "Цапфы оси находятся в нижнем камне платины и верхнем камне большого моста ангренажа.",
+      "descEn": "The pivots sit in the lower jewel in the main plate and the upper jewel in the large train bridge.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": -0.3
@@ -780,10 +858,13 @@
     "train_bridge": {
       "src": "Slava-2414/train_bridge",
       "ru": "Большой мост ангренажа",
+      "en": "Large train bridge",
       "desc": "Фигурный мост удерживает верхние опоры ведущего и промежуточного колёс, суммирующего триба и передаточного колеса. Заводной триб расположен вне этого моста и вращается на отдельном штифте платины.",
+      "descEn": "Sculpted bridge supporting the upper pivots of the drive and intermediate wheels, the summing pinion and the transmission wheel. The winding pinion sits outside this bridge and turns on a separate main plate pin.",
       "material": "plate",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -808,10 +889,13 @@
     "central_bridge": {
       "src": "Slava-2414/central_bridge",
       "ru": "Малый мост ангренажа",
+      "en": "Small train bridge",
       "desc": "Отдельный мост верхних опор центрального секундного и анкерного колёс. Ось анкерной вилки в этот мост не входит.",
+      "descEn": "Separate bridge for the upper bearings of the centre seconds and escape wheels. The pallet fork arbor is not supported by this bridge.",
       "material": "plate",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -836,10 +920,13 @@
     "fast_bridge_screw_1": {
       "src": "Slava-2414/fast_bridge_screw_1",
       "ru": "Винт малого моста 1",
+      "en": "Small bridge screw 1",
       "desc": "Крепит малый мост секундного и анкерного колёс к платине.",
+      "descEn": "Secures the small seconds-and-escape bridge to the main plate.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -864,10 +951,13 @@
     "fast_bridge_screw_2": {
       "src": "Slava-2414/fast_bridge_screw_2",
       "ru": "Винт малого моста 2",
+      "en": "Small bridge screw 2",
       "desc": "Крепит малый мост секундного и анкерного колёс к платине.",
+      "descEn": "Secures the small seconds-and-escape bridge to the main plate.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -892,10 +982,13 @@
     "pallet_fork": {
       "src": "Slava-2414/pallet_fork",
       "ru": "Анкерная вилка с рожками",
+      "en": "Pallet fork (анкерная вилка)",
       "desc": "Стальная Т-образная вилка качается на собственной оси. Две паллеты работают с анкерным колесом, рожки — с эллипсом двойного ролика, предохранительный штифт — с малым роликом.",
+      "descEn": "T-shaped steel lever oscillating about its own arbor. The two pallet stones engage the escape wheel, the horns work with the ellipse of the double roller, and the guard pin interacts with the safety roller.",
       "material": "steel",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "osc",
         "ampDeg": -5.0,
@@ -923,10 +1016,13 @@
     "entry_pallet": {
       "src": "Slava-2414/entry_pallet",
       "ru": "Входная паллета",
+      "en": "Entry pallet",
       "desc": "Рубиновая паллета запрессована в плечо вилки. Рабочая грань расположена на окружности зубьев анкерного колеса; размер и угол реконструированы.",
+      "descEn": "Ruby pallet stone set into a fork arm. Its working face lies on the pitch circle of the escape wheel teeth; size and angle are reconstructed.",
       "material": "ruby",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "osc",
         "ampDeg": -5.0,
@@ -954,10 +1050,13 @@
     "exit_pallet": {
       "src": "Slava-2414/exit_pallet",
       "ru": "Выходная паллета",
+      "en": "Exit pallet",
       "desc": "Рубиновая паллета запрессована в плечо вилки. Рабочая грань расположена на окружности зубьев анкерного колеса; размер и угол реконструированы.",
+      "descEn": "Ruby pallet stone set into a fork arm. Its working face lies on the pitch circle of the escape wheel teeth; size and angle are reconstructed.",
       "material": "ruby",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "osc",
         "ampDeg": -5.0,
@@ -985,10 +1084,13 @@
     "pallet_staff": {
       "src": "Slava-2414/pallet_staff",
       "ru": "Ось анкерной вилки",
+      "en": "Pallet fork arbor",
       "desc": "Ось запрессована в ступицу вилки. Нижняя цапфа вращается в камне платины, верхняя — в камне отдельного анкерного моста.",
+      "descEn": "Pressed into the fork hub. Its lower pivot turns in a main plate jewel and its upper pivot in the jewel of a separate pallet bridge.",
       "material": "steel",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "osc",
         "ampDeg": -5.0,
@@ -1016,10 +1118,13 @@
     "pallet_limit_pins": {
       "src": "Slava-2414/pallet_limit_pins",
       "ru": "Ограничители качания вилки",
+      "en": "Banking pins (банкинговые штифты)",
       "desc": "Два неподвижных банкинговых штифта в платине ограничивают поворот вилки примерно до ±5° и не дают паллетам уйти из рабочей зоны.",
+      "descEn": "Two fixed banking pins in the main plate limit fork rotation to approximately ±5° and prevent the pallet stones from leaving their working zone.",
       "material": "steel",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "static"
       },
@@ -1044,10 +1149,13 @@
     "pallet_bridge": {
       "src": "Slava-2414/pallet_bridge",
       "ru": "Анкерный мост",
+      "en": "Pallet bridge",
       "desc": "Отдельный мост с центральным отверстием и верхним рубиновым камнем оси вилки. Два винта крепят его к платине; анкерное колесо он не поддерживает.",
+      "descEn": "Separate bridge with a centre bore and an upper ruby bearing for the pallet arbor. Two screws fasten it to the main plate; it does not support the escape wheel.",
       "material": "plate",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -1072,10 +1180,13 @@
     "pallet_bridge_screw_1": {
       "src": "Slava-2414/pallet_bridge_screw_1",
       "ru": "Винт анкерного моста 1",
+      "en": "Pallet bridge screw 1",
       "desc": "Один из двух винтов, фиксирующих анкерный мост на платине.",
+      "descEn": "One of the two screws fixing the pallet bridge to the main plate.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -1100,10 +1211,13 @@
     "pallet_bridge_screw_2": {
       "src": "Slava-2414/pallet_bridge_screw_2",
       "ru": "Винт анкерного моста 2",
+      "en": "Pallet bridge screw 2",
       "desc": "Один из двух винтов, фиксирующих анкерный мост на платине.",
+      "descEn": "One of the two screws fixing the pallet bridge to the main plate.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -1128,10 +1242,13 @@
     "balance_wheel": {
       "src": "Slava-2414/balance_wheel",
       "ru": "Баланс без винтов",
+      "en": "Screwless balance wheel (баланс)",
       "desc": "Трёхспицевой баланс позднего варианта 2414. Полная частота 2,5 Гц соответствует 18 000 полуколебаниям в час; амплитуда демонстрации ±240°.",
+      "descEn": "Three-arm balance of the later 2414 variant. A full frequency of 2.5 Hz corresponds to 18,000 beats per hour; demo amplitude is ±240°.",
       "material": "steel",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "osc",
         "ampDeg": -240.0,
@@ -1159,10 +1276,13 @@
     "balance_staff": {
       "src": "Slava-2414/balance_staff",
       "ru": "Ось баланса",
+      "en": "Balance staff",
       "desc": "Ось стоит между нижней и верхней противоударными опорами. Двойной ролик и колесо баланса закреплены на ней.",
+      "descEn": "Runs between the lower and upper shock settings. The double roller and balance wheel are mounted on it.",
       "material": "steel",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "osc",
         "ampDeg": -240.0,
@@ -1190,10 +1310,13 @@
     "double_roller": {
       "src": "Slava-2414/double_roller",
       "ru": "Двойной ролик баланса",
+      "en": "Double roller",
       "desc": "Большой ролик несёт эллипс и расположен выше рожков; малый предохранительный ролик ниже вилки имеет вырез для прохода её предохранительного штифта.",
+      "descEn": "The large roller carries the impulse jewel above the fork horns; the smaller safety roller below the fork has a notch for the guard pin.",
       "material": "steel",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "osc",
         "ampDeg": -240.0,
@@ -1221,10 +1344,13 @@
     "impulse_jewel": {
       "src": "Slava-2414/impulse_jewel",
       "ru": "Эллипс — импульсный камень",
+      "en": "Impulse jewel (эллипс)",
       "desc": "Рубиновый эллипс соединён с большим роликом и входит между рожками вилки около положения равновесия, получает импульс и переводит спуск на следующий полушаг.",
+      "descEn": "Ruby roller jewel attached to the large roller. Near equilibrium it enters between the fork horns, receives an impulse and advances the escapement to the next half-step.",
       "material": "ruby",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "osc",
         "ampDeg": -240.0,
@@ -1252,10 +1378,13 @@
     "hairspring": {
       "src": "Slava-2414/hairspring",
       "ru": "Спираль баланса",
+      "en": "Hairspring",
       "desc": "Тонкая спираль возвращает баланс к положению равновесия. Дыхание спирали синхронизировано с частотой 2,5 Гц.",
+      "descEn": "Fine spiral spring returning the balance to equilibrium. Its breathing motion is synchronised with the 2.5 Hz balance frequency.",
       "material": "blued",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "breathe",
         "amp": 0.028,
@@ -1282,10 +1411,13 @@
     "balance_bridge": {
       "src": "Slava-2414/balance_bridge",
       "ru": "Мост баланса",
+      "en": "Balance cock",
       "desc": "Мост верхней опоры баланса с регулировочным градусником и противоударным устройством.",
+      "descEn": "Upper balance bridge carrying the regulator index and the shock-protected bearing.",
       "material": "plate",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "static"
       },
@@ -1310,10 +1442,13 @@
     "shock_setting": {
       "src": "Slava-2414/shock_setting",
       "ru": "Противоударная опора баланса",
+      "en": "Shock-protected balance setting",
       "desc": "Накладной камень и пружинная опора защищают тонкие цапфы оси баланса от ударных нагрузок.",
+      "descEn": "A cap jewel and spring setting protect the thin balance staff pivots against shock.",
       "material": "steel",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "static"
       },
@@ -1338,10 +1473,13 @@
     "regulator": {
       "src": "Slava-2414/regulator",
       "ru": "Градусник регулировки",
+      "en": "Regulator index (градусник)",
       "desc": "Рычаг регулировки эффективной длины спирали и среднего хода часов.",
+      "descEn": "Lever adjusting the effective length of the hairspring and the rate of the watch.",
       "material": "steel",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "static"
       },
@@ -1366,10 +1504,13 @@
     "regulator_pivot": {
       "src": "Slava-2414/regulator_pivot",
       "ru": "Ось градусника",
+      "en": "Regulator pivot",
       "desc": "Неподвижный штифт в мосте баланса задаёт ось поворота регулировочного рычага.",
+      "descEn": "Fixed pin in the balance cock defining the pivot axis of the rate-adjusting lever.",
       "material": "steel",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "static"
       },
@@ -1394,10 +1535,13 @@
     "clutch_wheel": {
       "src": "Slava-2414/clutch_wheel",
       "ru": "Кулачковая муфта",
+      "en": "Clutch wheel (кулачковая муфта)",
       "desc": "Муфта соосна заводному валу и коронке. Рычажная система переводит её между режимами завода и установки стрелок; переключение в демонстрации не анимировано.",
+      "descEn": "Coaxial with the winding stem and crown. A lever system shifts it between winding and hand-setting modes; mode switching is not animated in the demo.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -1422,10 +1566,13 @@
     "setting_lever": {
       "src": "Slava-2414/setting_lever",
       "ru": "Переводной рычаг ремонтуара",
+      "en": "Setting lever",
       "desc": "Рычажная система переводит кулачковую муфту между режимами завода и установки времени.",
+      "descEn": "Lever system that shifts the clutch wheel between winding and hand-setting positions.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -1450,10 +1597,13 @@
     "setting_lever_pivot": {
       "src": "Slava-2414/setting_lever_pivot",
       "ru": "Ось переводного рычага",
+      "en": "Setting lever pivot",
       "desc": "Неподвижный штифт крепит переводной рычаг к платине и задаёт центр его поворота при выборе режима ремонтуара.",
+      "descEn": "Fixed pin fastening the setting lever to the main plate and defining its pivot centre when changing winding modes.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -1478,10 +1628,13 @@
     "setting_spring": {
       "src": "Slava-2414/setting_spring",
       "ru": "Пружина фиксатора ремонтуара",
+      "en": "Setting lever spring",
       "desc": "Фиксирует положения переводного рычага и возвращает элементы ремонтуара.",
+      "descEn": "Detents the positions of the setting lever and returns the keyless-work components.",
       "material": "blued",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -1506,10 +1659,13 @@
     "winding_stem": {
       "src": "Slava-2414/winding_stem",
       "ru": "Заводной вал",
+      "en": "Winding stem",
       "desc": "Вал связывает коронку с кулачковой муфтой и механизмом перевода стрелок.",
+      "descEn": "Connects the crown to the clutch wheel and the hand-setting mechanism.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -1534,10 +1690,13 @@
     "crown": {
       "src": "Slava-2414/crown",
       "ru": "Заводная коронка",
+      "en": "Winding crown",
       "desc": "Рифлёная коронка ручного завода и перевода стрелок калибра 2414.",
+      "descEn": "Knurled crown for manual winding and hand setting on the 2414 calibre.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "static"
       },
@@ -1562,10 +1721,13 @@
     "cannon_pinion": {
       "src": "Slava-2414/cannon_pinion",
       "ru": "Полый минутный триб с фрикционным колесом",
+      "en": "Hollow cannon pinion (минутный триб)",
       "desc": "Кольцевая ступица и спицы оставляют свободным центральное отверстие для независимой секундной оси. Фрикционное соединение позволяет переводить стрелки.",
+      "descEn": "A ring hub and spokes leave the central bore clear for the independent seconds arbor. The friction coupling allows the hands to be set.",
       "material": "brass",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 0.1
@@ -1591,10 +1753,13 @@
     "hour_wheel": {
       "src": "Slava-2414/hour_wheel",
       "ru": "Двухъярусное часовое колесо",
+      "en": "Two-tier hour wheel",
       "desc": "Нижний ярус работает с вексельным колесом, верхний — с командным колесом календаря. Полая ступица соосна минутному трибу и не касается секундной оси.",
+      "descEn": "The lower tier meshes with the minute wheel and the upper tier with the calendar drive wheel. The hollow hub is coaxial with the cannon pinion and clears the seconds arbor.",
       "material": "brass",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": 0.0083333333
@@ -1620,10 +1785,13 @@
     "minute_wheel": {
       "src": "Slava-2414/minute_wheel",
       "ru": "Вексельное колесо",
+      "en": "Minute wheel (вексельное колесо)",
       "desc": "Связывает минутный триб с часовым колесом и обеспечивает передаточное отношение стрелочного механизма.",
+      "descEn": "Connects the cannon pinion to the hour wheel and provides the hand gear train ratio.",
       "material": "brass",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": -0.0333333333
@@ -1649,10 +1817,13 @@
     "minute_staff": {
       "src": "Slava-2414/minute_staff",
       "ru": "Ось вексельного колеса",
+      "en": "Minute wheel arbor",
       "desc": "Ось проходит от опоры платины до отверстия в мосте календаря и вращается вместе с вексельным колесом.",
+      "descEn": "Runs from the main plate bearing to a bore in the calendar bridge and turns with the minute wheel.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "spin",
         "rate": -0.0333333333
@@ -1678,10 +1849,13 @@
     "setting_wheel": {
       "src": "Slava-2414/setting_wheel",
       "ru": "Переводное колесо",
+      "en": "Setting wheel",
       "desc": "Передаёт движение от ремонтуара к минутному трибу при установке времени.",
+      "descEn": "Transmits motion from the keyless works to the cannon pinion during hand setting.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.05
@@ -1707,10 +1881,13 @@
     "setting_wheel_staff": {
       "src": "Slava-2414/setting_wheel_staff",
       "ru": "Ось переводного колеса",
+      "en": "Setting wheel arbor",
       "desc": "Ось установлена между платиной и мостом календаря; переводное колесо закреплено на ней.",
+      "descEn": "Mounted between the main plate and the calendar bridge; the setting wheel is fixed to it.",
       "material": "steel",
       "group": "winding",
       "groupRu": "Завод и барабаны",
+      "groupEn": "Winding and barrels",
       "motion": {
         "type": "spin",
         "rate": 0.05
@@ -1736,10 +1913,13 @@
     "hour_spring": {
       "src": "Slava-2414/hour_spring",
       "ru": "Пружинная шайба часового колеса",
+      "en": "Hour wheel spring washer",
       "desc": "Создаёт осевое усилие, исключая свободное вращение стрелок и потерю зацепления вексельного колеса.",
+      "descEn": "Applies axial friction to prevent free hand rotation and loss of mesh with the minute wheel.",
       "material": "steel",
       "group": "train",
       "groupRu": "Колёсная система",
+      "groupEn": "Gear train",
       "motion": {
         "type": "static"
       },
@@ -1764,10 +1944,13 @@
     "daily_wheel": {
       "src": "Slava-2414/daily_wheel",
       "ru": "Командное колесо календаря",
+      "en": "Calendar drive wheel",
       "desc": "Верхний ярус часового колеса ведёт командное колесо с отношением 2:1: один оборот за сутки в направлении, противоположном часовому колесу.",
+      "descEn": "The upper tier of the hour wheel drives this wheel at a 2:1 ratio: one revolution per day, turning opposite to the hour wheel.",
       "material": "brass",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "spin",
         "rate": -0.0041666667
@@ -1793,10 +1976,13 @@
     "calendar_cam": {
       "src": "Slava-2414/calendar_cam",
       "ru": "Переводной кулачок календаря",
+      "en": "Calendar change cam",
       "desc": "Кулачок командного колеса поворачивает переключатель и срывается с него в момент мгновенной смены даты.",
+      "descEn": "Cam on the calendar drive wheel that lifts the advancing lever and releases it to trigger the instant date change.",
       "material": "steel",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "spin",
         "rate": -0.0041666667
@@ -1822,10 +2008,13 @@
     "daily_staff": {
       "src": "Slava-2414/daily_staff",
       "ru": "Общая ось командного колеса и кулачка",
+      "en": "Shared calendar drive and cam arbor",
       "desc": "Одна ось соединяет командное колесо и переводной кулачок календаря; концы оси входят в платину и мост календаря.",
+      "descEn": "One arbor joins the calendar drive wheel and change cam; its ends fit into the main plate and the calendar bridge.",
       "material": "steel",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "spin",
         "rate": -0.0041666667
@@ -1851,10 +2040,13 @@
     "date_switch": {
       "src": "Slava-2414/date_switch",
       "ru": "Переключатель даты с собачкой",
+      "en": "Date advancing lever with pawl",
       "desc": "При срыве с кулачка переключатель под действием пружины продвигает числовое кольцо ровно на один зуб.",
+      "descEn": "When released from the cam, the spring-loaded lever advances the date ring by exactly one tooth.",
       "material": "steel",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -1879,10 +2071,13 @@
     "date_switch_pivot": {
       "src": "Slava-2414/date_switch_pivot",
       "ru": "Ось переключателя даты",
+      "en": "Date lever pivot",
       "desc": "Неподвижный штифт между платиной и мостом календаря задаёт центр качания переключателя.",
+      "descEn": "Fixed pin between the main plate and calendar bridge defining the oscillation centre of the advancing lever.",
       "material": "steel",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -1907,10 +2102,13 @@
     "date_switch_spring": {
       "src": "Slava-2414/date_switch_spring",
       "ru": "Пружина переключателя",
+      "en": "Advancing lever spring",
       "desc": "Возвращает переключатель в исходное положение и обеспечивает мгновенное переключение числового кольца.",
+      "descEn": "Returns the advancing lever to its rest position and powers the instant date-ring change.",
       "material": "blued",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -1935,10 +2133,13 @@
     "date_disc": {
       "src": "Slava-2414/date_disc",
       "ru": "Числовое кольцо календаря",
+      "en": "Date ring",
       "desc": "Диск с 31 внутренним зубом и числами месяца. Отдельной оси нет: кольцо центрируется по окружности платины и поворачивается на одно деление при срабатывании календаря.",
+      "descEn": "Ring with 31 internal teeth and month dates. It has no separate arbor: the ring is centred on the main plate circumference and rotates by one division on each calendar actuation.",
       "material": "date",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "date"
       },
@@ -1963,10 +2164,13 @@
     "date_jumper": {
       "src": "Slava-2414/date_jumper",
       "ru": "Фиксатор числового кольца",
+      "en": "Date jumper",
       "desc": "Фиксатор удерживает каждое из 31 положений календарного диска и не даёт ему самопроизвольно поворачиваться.",
+      "descEn": "Retains each of the 31 positions of the date disc and prevents it from rotating on its own.",
       "material": "steel",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -1991,10 +2195,13 @@
     "date_jumper_pivot": {
       "src": "Slava-2414/date_jumper_pivot",
       "ru": "Ось фиксатора дат",
+      "en": "Date jumper pivot",
       "desc": "Неподвижный штифт между платиной и мостом календаря задаёт центр поворота фиксатора числового кольца.",
+      "descEn": "Fixed pin between the main plate and calendar bridge defining the pivot centre of the date-ring jumper.",
       "material": "steel",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -2019,10 +2226,13 @@
     "jumper_spring": {
       "src": "Slava-2414/jumper_spring",
       "ru": "Пружина фиксатора дат",
+      "en": "Date jumper spring",
       "desc": "Прижимает фиксатор к внутренним зубьям числового кольца.",
+      "descEn": "Presses the jumper against the internal teeth of the date ring.",
       "material": "blued",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -2047,10 +2257,13 @@
     "calendar_bridge": {
       "src": "Slava-2414/calendar_bridge",
       "ru": "Мост календаря",
+      "en": "Calendar bridge",
       "desc": "Фигурный мост на стороне циферблата. Удерживает оси вексельного, переводного и командного колёс, а также неподвижные оси переключателя и фиксатора дат.",
+      "descEn": "Sculpted bridge on the dial side. Supports the arbors of the minute, setting and calendar drive wheels, as well as the fixed pivots of the advancing lever and date jumper.",
       "material": "plate",
       "group": "calendar",
       "groupRu": "Мгновенный календарь",
+      "groupEn": "Instant calendar",
       "motion": {
         "type": "static"
       },
@@ -2075,10 +2288,13 @@
     "dial": {
       "src": "Slava-2414/dial",
       "ru": "Циферблат с окном даты",
+      "en": "Dial with date window",
       "desc": "Белый циферблат с центральными стрелками и окном числа месяца на отметке «3». Вариант оформления взят из фоторепортажа разборки 2414.",
+      "descEn": "White dial with central hands and a date aperture at the 3 o'clock position. This layout variant comes from a 2414 photo disassembly report.",
       "material": "dial",
       "group": "hands",
       "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
       "motion": {
         "type": "static"
       },
@@ -2103,10 +2319,13 @@
     "hour_hand": {
       "src": "Slava-2414/hour_hand",
       "ru": "Часовая стрелка",
+      "en": "Hour hand",
       "desc": "Центральная часовая стрелка на втулке часового колеса.",
+      "descEn": "Central hour hand mounted on the hour wheel sleeve.",
       "material": "hands",
       "group": "hands",
       "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
       "motion": {
         "type": "spin",
         "rate": 0.0083333333
@@ -2132,10 +2351,13 @@
     "minute_hand": {
       "src": "Slava-2414/minute_hand",
       "ru": "Минутная стрелка",
+      "en": "Minute hand",
       "desc": "Центральная минутная стрелка на пружинном минутном трибе.",
+      "descEn": "Central minute hand mounted on the friction-fitted cannon pinion.",
       "material": "hands",
       "group": "hands",
       "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
       "motion": {
         "type": "spin",
         "rate": 0.1
@@ -2161,10 +2383,13 @@
     "second_hand": {
       "src": "Slava-2414/second_hand",
       "ru": "Центральная секундная стрелка",
+      "en": "Centre seconds hand",
       "desc": "Закреплена на длинной оси секундного колеса, проходящей через футор минутного триба.",
+      "descEn": "Mounted on the long centre seconds arbor that passes through the cannon pinion tube.",
       "material": "hands",
       "group": "hands",
       "groupRu": "Циферблат и стрелки",
+      "groupEn": "Dial and hands",
       "motion": {
         "type": "spin",
         "rate": 6.0
@@ -2190,10 +2415,13 @@
     "screw_01": {
       "src": "Slava-2414/screw_01",
       "ru": "Винт моста 01",
+      "en": "Bridge screw 01",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2218,10 +2446,13 @@
     "screw_02": {
       "src": "Slava-2414/screw_02",
       "ru": "Винт моста 02",
+      "en": "Bridge screw 02",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2246,10 +2477,13 @@
     "screw_03": {
       "src": "Slava-2414/screw_03",
       "ru": "Винт моста 03",
+      "en": "Bridge screw 03",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2274,10 +2508,13 @@
     "screw_04": {
       "src": "Slava-2414/screw_04",
       "ru": "Винт моста 04",
+      "en": "Bridge screw 04",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2302,10 +2539,13 @@
     "screw_05": {
       "src": "Slava-2414/screw_05",
       "ru": "Винт моста 05",
+      "en": "Bridge screw 05",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2330,10 +2570,13 @@
     "screw_06": {
       "src": "Slava-2414/screw_06",
       "ru": "Винт моста 06",
+      "en": "Bridge screw 06",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2358,10 +2601,13 @@
     "screw_07": {
       "src": "Slava-2414/screw_07",
       "ru": "Винт моста 07",
+      "en": "Bridge screw 07",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2386,10 +2632,13 @@
     "screw_08": {
       "src": "Slava-2414/screw_08",
       "ru": "Винт моста 08",
+      "en": "Bridge screw 08",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2414,10 +2663,13 @@
     "screw_09": {
       "src": "Slava-2414/screw_09",
       "ru": "Винт моста 09",
+      "en": "Bridge screw 09",
       "desc": "Синий стальной крепёжный винт с прямым шлицем; положение соответствует характерной компоновке мостов 2414.",
+      "descEn": "Blued steel slotted fastening screw; its position matches the characteristic 2414 bridge layout.",
       "material": "blued",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2442,10 +2694,13 @@
     "ruby_bearings": {
       "src": "Slava-2414/ruby_bearings",
       "ru": "12 камней колёсной системы",
+      "en": "12 gear train jewels",
       "desc": "Шесть пар опорных камней: секундная и анкерная оси, промежуточное и ведущее колёса, суммирующий триб и передаточное колесо. Вместе с камнями вилки и баланса это 18 опорных камней.",
+      "descEn": "Six pairs of bearing jewels for the seconds and escape arbors, the intermediate and drive wheels, and the summing pinion and transmission wheel. Together with the pallet and balance jewels these bring the count to 18 bearing jewels.",
       "material": "ruby",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },
@@ -2470,10 +2725,13 @@
     "pallet_jewels": {
       "src": "Slava-2414/pallet_jewels",
       "ru": "Два камня оси анкерной вилки",
+      "en": "Two pallet arbor jewels",
       "desc": "Нижний сквозной камень запрессован в платину, верхний — в анкерный мост. Внутренние отверстия соосны цапфам вилки.",
+      "descEn": "A lower through-hole jewel set into the main plate and an upper jewel in the pallet bridge. Their bores are coaxial with the pallet staff pivots.",
       "material": "ruby",
       "group": "escapement",
       "groupRu": "Анкерный узел",
+      "groupEn": "Escapement",
       "motion": {
         "type": "static"
       },
@@ -2498,10 +2756,13 @@
     "balance_jewels": {
       "src": "Slava-2414/balance_jewels",
       "ru": "Четыре камня опор баланса",
+      "en": "Four balance jewels",
       "desc": "Два сквозных и два накладных камня образуют нижнюю и верхнюю противоударные опоры оси баланса.",
+      "descEn": "Two through-hole and two cap jewels forming the lower and upper shock-protected bearings of the balance staff.",
       "material": "ruby",
       "group": "balance",
       "groupRu": "Баланс и спираль",
+      "groupEn": "Balance and hairspring",
       "motion": {
         "type": "static"
       },
@@ -2526,10 +2787,13 @@
     "plate_recesses": {
       "src": "Slava-2414/plate_recesses",
       "ru": "Технологические углубления платины",
+      "en": "Main plate recesses",
       "desc": "Гнёзда и технологические углубления платины под оси, крепления и элементы механизма.",
+      "descEn": "Counterbores and recesses in the main plate for pivots, fastenings and movement components.",
       "material": "dark",
       "group": "case",
       "groupRu": "Платины и мосты",
+      "groupEn": "Plates and bridges",
       "motion": {
         "type": "static"
       },

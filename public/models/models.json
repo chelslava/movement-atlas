@@ -13,14 +13,28 @@
       "parts": "models/slava-2414/parts.json",
       "preview": "models/slava-2414/preview.webp",
       "partsCount": 88,
-      "tags": ["24 мм", "21 камень", "2,5 Гц", "Мгновенный календарь"],
+      "tags": [
+        "24 мм",
+        "21 камень",
+        "2,5 Гц",
+        "Мгновенный календарь"
+      ],
       "about": {
         "heading": "Слава 2414 — визуальная реконструкция",
         "summary": "Оригинальная параметрическая модель воспроизводит характерную компоновку калибра: два заводных барабана, совместно передающих усилие на суммирующий триб, центральную секундную стрелку, швейцарский анкерный спуск и мгновенный календарь с 31 положением. Ручной завод и ремонтуар показаны отдельными деталями.",
         "facts": [
-          { "value": "24 мм", "label": "диаметр платины" },
-          { "value": "21", "label": "рубиновый камень" },
-          { "value": "18 000", "label": "полуколебаний в час" }
+          {
+            "value": "24 мм",
+            "label": "диаметр платины"
+          },
+          {
+            "value": "21",
+            "label": "рубиновый камень"
+          },
+          {
+            "value": "18 000",
+            "label": "полуколебаний в час"
+          }
         ],
         "sections": [
           {
@@ -41,12 +55,100 @@
           }
         ],
         "links": [
-          { "label": "Архив 17jewels", "url": "https://17jewels.info/movements/s/slava/slava-2414/" },
-          { "label": "Фоторазбор 2414", "url": "https://mysku.club/blog/diy/81961.html" },
-          { "label": "Кинематическая схема", "url": "http://book-online.com.ua/read.php?book=1096&page=12" },
-          { "label": "Описание калибра", "url": "https://chasogolik.ru/slava-2414/" },
-          { "label": "Устройство календаря", "url": "https://www.elremont.ru/clock/clock_rem6.php" }
+          {
+            "label": "Архив 17jewels",
+            "url": "https://17jewels.info/movements/s/slava/slava-2414/"
+          },
+          {
+            "label": "Фоторазбор 2414",
+            "url": "https://mysku.club/blog/diy/81961.html"
+          },
+          {
+            "label": "Кинематическая схема",
+            "url": "http://book-online.com.ua/read.php?book=1096&page=12"
+          },
+          {
+            "label": "Описание калибра",
+            "url": "https://chasogolik.ru/slava-2414/"
+          },
+          {
+            "label": "Устройство календаря",
+            "url": "https://www.elremont.ru/clock/clock_rem6.php"
+          }
         ]
+      },
+      "i18n": {
+        "en": {
+          "title": "Slava 2414",
+          "shortTitle": "2414",
+          "overline": "SLAVA · MECHANICS IN DETAIL",
+          "subtitle": "Interactive movement breakdown",
+          "description": "A Soviet movement with twin barrels feeding a common summing pinion, a centre seconds hand, a Swiss lever escapement and an instant-change 31-position calendar.",
+          "tags": [
+            "24 mm",
+            "21 jewels",
+            "2.5 Hz",
+            "Instant calendar"
+          ],
+          "about": {
+            "heading": "Slava 2414 — visual reconstruction",
+            "summary": "Original parametric model reproducing the characteristic layout of the calibre: two barrels jointly transmitting torque to a summing pinion, a centre seconds hand, a Swiss lever escapement and a 31-position instant calendar. Manual winding and keyless works are modelled as separate parts.",
+            "facts": [
+              {
+                "value": "24 mm",
+                "label": "main plate diameter"
+              },
+              {
+                "value": "21",
+                "label": "ruby jewels"
+              },
+              {
+                "value": "18,000",
+                "label": "beats per hour"
+              }
+            ],
+            "sections": [
+              {
+                "title": "Kinematics",
+                "text": "The balance and pallet fork oscillate at 2.5 Hz; the escape wheel advances in 12° half-steps five times a second and the centre seconds arbor turns at 6°/s. “Date +1” demonstrates the instant jump by 1/31 of a turn. Other rotation speeds are chosen for visual clarity rather than exact gear ratios."
+              },
+              {
+                "title": "What is verified in the escapement",
+                "text": "The pallet fork oscillates about its own arbor between the main plate jewel and the jewel of a separate two-screw bridge. Entry and exit pallets alternately lock the escape wheel and are allowed to touch it simultaneously only during a short transition phase. The horns work with the ellipse of the double roller, the guard pin with the safety roller, and banking pins limit the swing. A full-cycle calculation confirmed alternating pallet engagement and ellipse contact during unlocking, with no impermissible intersections between pivots and rollers. The seconds arbor is coaxial with the hand and passes freely through the hollow hand wheels."
+              },
+              {
+                "title": "Arbor and bearing checks",
+                "text": "The scene models 16 rotation axes and four fixed lever pivots. The model includes arbors for the winding transfer wheel, winding pinion, minute and setting wheels, a shared arbor for the calendar drive wheel and cam, and pivots for the setting lever, regulator, advancing lever and date jumper. Axis centres coincide with their wheel centres, and passage through the plates and bridges was checked for intersections. The cannon pinion and hour wheel use central tubes; the date ring has no separate arbor."
+              },
+              {
+                "title": "Accuracy and sources",
+                "text": "Dimensions, assemblies and layout are reconstructed from disassembly photographs, a kinematic diagram and technical descriptions. Tooth counts of some wheels, small dimensions and working pallet angles were chosen for a mechanically coherent demonstration. This is not factory CAD, a production model or a repair dimension chain."
+              }
+            ],
+            "links": [
+              {
+                "label": "17jewels archive",
+                "url": "https://17jewels.info/movements/s/slava/slava-2414/"
+              },
+              {
+                "label": "2414 photo teardown",
+                "url": "https://mysku.club/blog/diy/81961.html"
+              },
+              {
+                "label": "Kinematic diagram (RU)",
+                "url": "http://book-online.com.ua/read.php?book=1096&page=12"
+              },
+              {
+                "label": "Calibre overview (RU)",
+                "url": "https://chasogolik.ru/slava-2414/"
+              },
+              {
+                "label": "Calendar mechanism (RU)",
+                "url": "https://www.elremont.ru/clock/clock_rem6.php"
+              }
+            ]
+          }
+        }
       }
     }
   ]

@@ -11,7 +11,7 @@ The atlas grows in phases: first the shared infrastructure, then new calibers in
 ## Phase 1 — Foundation (unlocks everything else)
 
 - [x] [#7 Catalog infrastructure](https://github.com/chelslava/movement-atlas/issues/7) — `public/models/` layout, `models.json` manifest, model switcher, start page with previews, per-model deep links
-- [ ] [#8 i18n](https://github.com/chelslava/movement-atlas/issues/8) — English UI next to the Russian one, `?lang=` parameter, bilingual catalog descriptions, no external i18n dependencies
+- [x] [#8 i18n](https://github.com/chelslava/movement-atlas/issues/8) — English UI next to the Russian one, `?lang=` parameter, bilingual catalog descriptions, no external i18n dependencies
 
 ## Phase 2 — First new calibers, CAD-first
 
@@ -59,7 +59,7 @@ The atlas grows in phases: first the shared infrastructure, then new calibers in
 ### Фаза 1 — Фундамент (от него зависит всё остальное)
 
 - [x] [#7 Инфраструктура каталога](https://github.com/chelslava/movement-atlas/issues/7) — схема `public/models/`, манифест `models.json`, переключатель моделей, стартовая страница с превью, постоянные ссылки на каждую модель
-- [ ] [#8 i18n](https://github.com/chelslava/movement-atlas/issues/8) — английский интерфейс рядом с русским, параметр `?lang=`, двуязычные описания деталей, без сторонних i18n-библиотек
+- [x] [#8 i18n](https://github.com/chelslava/movement-atlas/issues/8) — английский интерфейс рядом с русским, параметр `?lang=`, двуязычные описания деталей, без сторонних i18n-библиотек
 
 ### Фаза 2 — Первые новые калибры, сначала те, у которых есть CAD
 
