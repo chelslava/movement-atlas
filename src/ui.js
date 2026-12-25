@@ -43,6 +43,8 @@ export class UI {
     this.configureModel();
     const hasDate = [...this.nodes.values()].some(node => node.meta.motion?.type === 'date');
     document.getElementById('date-step').hidden = !hasDate;
+    const hasDay = [...this.nodes.values()].some(node => node.meta.motion?.type === 'day');
+    document.getElementById('day-step').hidden = !hasDay;
     this.bindTransport();
     this.bindInspector();
     this.bindDialog();
@@ -260,6 +262,11 @@ export class UI {
       this.toast(t('toast.date'));
     });
 
+    document.getElementById('day-step').addEventListener('click', () => {
+      this.movement.advanceDay();
+      this.toast(t('toast.day'));
+    });
+
     document.getElementById('speed').addEventListener('change', event => {
       this.movement.setSpeed(Number(event.target.value));
       this.toast(t('toast.speed', { speed: event.target.selectedOptions[0].textContent }));
@@ -276,8 +283,7 @@ export class UI {
 
     document.getElementById('reset').addEventListener('click', () => {
       this.explode.setTarget(0);
-      this.movement.dateIndex = 0;
-      this.movement.apply();
+      this.movement.resetCalendar();
       this.search.value = '';
       this.filter('all');
       this.cameraAPI.setView('iso');

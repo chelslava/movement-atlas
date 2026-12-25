@@ -150,6 +150,163 @@
           }
         }
       }
+    },
+    {
+      "id": "slava-2428",
+      "title": "Слава 2428",
+      "shortTitle": "2428",
+      "overline": "СЛАВА · ДВОЙНОЙ КАЛЕНДАРЬ",
+      "subtitle": "Интерактивный разбор калибра",
+      "description": "Родственный 2414 калибр с двумя барабанами, датой и днём недели, внешним пушером мгновенной смены числа и смещённой анкерной вилкой.",
+      "model": "models/slava-2428/model.glb",
+      "parts": "models/slava-2428/parts.json",
+      "preview": "models/slava-2428/preview.webp",
+      "partsCount": 110,
+      "tags": [
+        "24,9 / 32 мм",
+        "21 камень",
+        "2,5 Гц",
+        "Дата и день недели"
+      ],
+      "about": {
+        "heading": "Слава 2428 — визуальная реконструкция",
+        "summary": "Калибр с ручным заводом, центральной секундной стрелкой, двумя заводными барабанами и двойным календарём. Модель выделяет отличия от Слава 2414: базовую платину около 24,9 мм в съёмном кольце ручного перевода числа Ø32 мм, отдельный диск дней недели с семизубым колесом и палец командного колеса, мост барабанов без камней, вилку со смещёнными рожками и съёмный бушон баланса на U-образной пружине.",
+        "facts": [
+          {
+            "value": "24,9 / 32 мм",
+            "label": "платина / кольцо пушера"
+          },
+          {
+            "value": "21",
+            "label": "камень в выбранном варианте"
+          },
+          {
+            "value": "18 000",
+            "label": "полуколебаний в час"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Два разных режима календаря",
+            "text": "Число месяца переключается мгновенно: эксцентрик на командном колесе заводит накопительную пружину через рычаг перевода, и при срыве собачка продвигает внутренние 31 зуб диска на одно деление. Кнопка «Дата +1» показывает этот скачок. День недели устроен иначе: палец на командном колесе плавно поворачивает семизубое колесо на обороте диска недели. В реальном механизме смена дня занимает около 40 минут; кнопка «День +1» сжимает переход до 1,4 с, чтобы было видно плавность."
+          },
+          {
+            "title": "Почему в названии «24», а габарит около 32 мм",
+            "text": "Базовая платина калибра имеет диаметр около 24,8–24,9 мм. Механизм ручного ускоренного перевода числа выполнен отдельным корпусом-кольцом с двумя рычагами и пружиной — с ним внешний диаметр часового механизма без короны и кнопки достигает примерно 31,8–32,2 мм. Поэтому в справочниках встречаются разные размеры калибра."
+          },
+          {
+            "title": "Камни, исполнения и мосты",
+            "text": "Выпускались версии с 17, 21, 25 и 26 указанными камнями; здесь показан вариант на 21 рабочий камень. В мосте барабанов камней нет — оси барабанов сидят прямо в металле моста. Отдельный мост накрывает секундное и анкерное колёса, а мост на четыре камня держит три колеса передачи и суммирующий триб. Ранние калибры имели дополнительные нефункциональные камни направления числового диска (пять колец с камнями и четыре опорные чечевицы), позже заменённые фрезерованными проточками."
+          },
+          {
+            "title": "Точность и источники",
+            "text": "Параметрическая модель построена по фоторазборам MYSKU и Chronometrica, разбору Watchuseek, паспорту Славы и справочнику Ranfft. Это не заводской CAD: контуры мостов, углы паллет, часть чисел зубьев и расположение некоторых рычагов упрощены или подобраны для согласованной демонстрации, осевые зазоры увеличены. В источниках запас хода указан от 36 до 46 ч, а период баланса — 0,4 с (18 000 колебаний в час)."
+          }
+        ],
+        "links": [
+          {
+            "label": "Разбор 2428 (MYSKU)",
+            "url": "https://mysku.club/blog/diy/80035.html"
+          },
+          {
+            "label": "Ранний и поздний 2428",
+            "url": "https://mysku.club/blog/diy/83690.html"
+          },
+          {
+            "label": "Обзор 26 камней (Chronometrica)",
+            "url": "https://chronometrica.ru/movement-slava-2428-26/"
+          },
+          {
+            "label": "Фото-разбор 2428 (Watchuseek)",
+            "url": "https://www.watchuseek.com/threads/slava-2428-pictorial-tear-down-heavy-pic-content.225636/"
+          },
+          {
+            "label": "Паспорт Славы (PDF)",
+            "url": "https://slava.su/image/instructions/Passport-Slava-all.pdf"
+          },
+          {
+            "label": "Ranfft 2428",
+            "url": "https://ranfft.org/caliber/9690-Slava-2428"
+          }
+        ]
+      },
+      "i18n": {
+        "en": {
+          "title": "Slava 2428",
+          "shortTitle": "2428",
+          "overline": "SLAVA · DAY-DATE CALENDAR",
+          "subtitle": "Interactive movement breakdown",
+          "description": "A relative of the 2414 with twin barrels, date and weekday displays, an external date quick-set pusher and an offset-horn pallet fork.",
+          "tags": [
+            "24.9 / 32 mm",
+            "21 jewels",
+            "2.5 Hz",
+            "Day-date calendar"
+          ],
+          "about": {
+            "heading": "Slava 2428 — visual reconstruction",
+            "summary": "A manual-wind calibre with a centre seconds hand, twin barrels and a day-date calendar. The model highlights its differences from the Slava 2414: a ~24.9 mm base plate inside a separate Ø32 mm date-setting housing ring, a separate weekday disc with a seven-tooth wheel and command-wheel finger, an unjeweled barrel bridge, an offset-horn pallet fork and a removable shock bushing held by a U-shaped spring.",
+            "facts": [
+              {
+                "value": "24.9 / 32 mm",
+                "label": "base plate / housing ring"
+              },
+              {
+                "value": "21",
+                "label": "jewels in selected variant"
+              },
+              {
+                "value": "18,000",
+                "label": "beats per hour"
+              }
+            ],
+            "sections": [
+              {
+                "title": "Two different calendar modes",
+                "text": "The date jumps instantaneously: an eccentric on the command wheel tensions the storage spring through the advancing lever, and on release the pawl moves the 31-tooth ring by one position. The “Date +1” button demonstrates this snap. The weekday works differently: a finger on the command wheel turns the seven-tooth wheel on the back of the day disc gradually. In the real watch the weekday takes about 40 minutes to change; the “Day +1” button compresses that transition to 1.4 seconds so you can see it is smooth."
+              },
+              {
+                "title": "Why “24” in the name but ~32 mm overall",
+                "text": "The bare main plate is about 24.8–24.9 mm in diameter. The manual quick-set mechanism is a separate housing ring with two levers and a spring; with it fitted, the movement measures roughly 31.8–32.2 mm across (excluding crown and pusher). This is why references quote different diameters."
+              },
+              {
+                "title": "Jewels, variants and bridges",
+                "text": "Production versions carried 17, 21, 25 or 26 stated jewels; this model shows a 21-jewel execution. The barrel bridge has no jewels — barrel arbors run directly in the bridge metal. A separate bridge covers the seconds and escape wheels, while a four-jewel bridge supports three train wheels and the summing pinion. Early calibres also had non-functional date-ring guide jewels (five guide posts and four lentil-shaped supports) later replaced by milled tracks."
+              },
+              {
+                "title": "Accuracy and sources",
+                "text": "The parametric reconstruction is based on MYSKU and Chronometrica photo teardowns, the Watchuseek teardown, the Slava factory passport and Ranfft data. It is not factory CAD: bridge outlines, pallet angles, some tooth counts and lever positions are simplified or chosen for a coherent demonstration, and axial clearances are exaggerated. Sources quote power reserves from 36 to 46 hours and a 0.4 s balance period (18,000 beats per hour)."
+              }
+            ],
+            "links": [
+              {
+                "label": "2428 teardown (MYSKU, RU)",
+                "url": "https://mysku.club/blog/diy/80035.html"
+              },
+              {
+                "label": "Early vs late 2428 (RU)",
+                "url": "https://mysku.club/blog/diy/83690.html"
+              },
+              {
+                "label": "26-jewel review (RU)",
+                "url": "https://chronometrica.ru/movement-slava-2428-26/"
+              },
+              {
+                "label": "Photo teardown (Watchuseek)",
+                "url": "https://www.watchuseek.com/threads/slava-2428-pictorial-tear-down-heavy-pic-content.225636/"
+              },
+              {
+                "label": "Slava passport (PDF, RU)",
+                "url": "https://slava.su/image/instructions/Passport-Slava-all.pdf"
+              },
+              {
+                "label": "Ranfft 2428",
+                "url": "https://ranfft.org/caliber/9690-Slava-2428"
+              }
+            ]
+          }
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,453 @@
+{
+  "groups": {
+    "case": "Plates and bridges",
+    "winding": "Winding and barrels",
+    "train": "Gear train",
+    "escapement": "Escapement",
+    "balance": "Balance and hairspring",
+    "calendar": "Day-date calendar",
+    "hands": "Dial and hands"
+  },
+  "parts": {
+    "main_plate": {
+      "en": "Main plate, 24.9 mm",
+      "descEn": "Supporting movement plate with a thick machined perimeter flange, arbor bores and banking recesses. The bare plate is about 24.9 mm in diameter; the separate date-setting housing ring expands the outer envelope."
+    },
+    "quickset_ring": {
+      "en": "Quick-set housing ring",
+      "descEn": "Removable outer ring of the manual date quick-set mechanism, about 32 mm in diameter. Together with this ring the 24.9 mm base movement occupies an outer case envelope of roughly 32 mm, explaining the differing diameters quoted for 2428."
+    },
+    "quickset_screw_1": {
+      "en": "Housing ring screw 1",
+      "descEn": "Fastens the outer manual date-setting housing ring to the movement main plate."
+    },
+    "quickset_screw_2": {
+      "en": "Housing ring screw 2",
+      "descEn": "Second fastening screw of the outer manual date-setting housing ring."
+    },
+    "barrel_1_drum": {
+      "en": "Barrel 1 drum",
+      "descEn": "Hollow barrel drum with a bottom and an internal S-shaped mainspring. Two identical barrels wind in parallel and feed the common gearing of the movement."
+    },
+    "barrel_1_spring": {
+      "en": "Mainspring 1",
+      "descEn": "Short S-shaped mainspring inside the barrel. Its outer end attaches to the drum and its inner end to the arbor; elastic deformation is not simulated."
+    },
+    "barrel_1_arbor": {
+      "en": "Barrel 1 arbor",
+      "descEn": "Steel barrel arbor. Its barrel supports run directly in the plate and barrel bridge without ruby rings — a well-known wear point of the 2428."
+    },
+    "barrel_1_gear": {
+      "en": "Barrel 1 gear",
+      "descEn": "Toothed barrel rim transmitting torque into the winding gear train; in the demo both barrel gears turn in unison."
+    },
+    "barrel_2_drum": {
+      "en": "Barrel 2 drum",
+      "descEn": "Second identical hollow barrel drum with bottom and internal mainspring, paired with the first barrel."
+    },
+    "barrel_2_spring": {
+      "en": "Mainspring 2",
+      "descEn": "Second S-shaped mainspring inside barrel 2. Both mainsprings are short and of the same type."
+    },
+    "barrel_2_arbor": {
+      "en": "Barrel 2 arbor",
+      "descEn": "Steel arbor of barrel 2 supported by unjeweled bores in the plate and barrel bridge."
+    },
+    "barrel_2_gear": {
+      "en": "Barrel 2 gear",
+      "descEn": "Gear rim of barrel 2 transferring spring torque into the shared barrel gearing."
+    },
+    "barrel_bridge": {
+      "en": "Unjeweled barrel bridge",
+      "descEn": "Common bridge over both barrels secured by three screws. Unlike the train bridges, it has neither ruby jewels nor hard-metal inserts: the barrel arbor bearings are machined directly into the bridge metal."
+    },
+    "barrel_bridge_screw_1": {
+      "en": "Barrel bridge screw 1",
+      "descEn": "One of the three fastening screws of the common twin-barrel bridge."
+    },
+    "barrel_bridge_screw_2": {
+      "en": "Barrel bridge screw 2",
+      "descEn": "Second of the three fastening screws of the common twin-barrel bridge."
+    },
+    "barrel_bridge_screw_3": {
+      "en": "Barrel bridge screw 3",
+      "descEn": "Third of the three fastening screws of the common twin-barrel bridge."
+    },
+    "winding_transfer": {
+      "en": "Winding transfer wheel",
+      "descEn": "Transfers rotation between the two barrels when winding the mainsprings from the crown."
+    },
+    "winding_transfer_staff": {
+      "en": "Winding transfer wheel arbor",
+      "descEn": "Steel arbor of the winding transfer wheel between the main plate and the barrel bridge."
+    },
+    "summing_pinion": {
+      "en": "Summing pinion (суммирующий триб)",
+      "descEn": "Sitting between the barrel seats under the main train bridge, the summing pinion combines the output of the two mainspring barrels."
+    },
+    "summing_staff": {
+      "en": "Summing pinion arbor",
+      "descEn": "Arbor of the summing pinion supported in jewels in the plate and main train bridge."
+    },
+    "transfer_wheel": {
+      "en": "Engine transmission wheel",
+      "descEn": "Connects the barrel engine gear train with the winding and driving transmission."
+    },
+    "transfer_staff": {
+      "en": "Transmission wheel arbor",
+      "descEn": "Arbor of the engine transmission wheel in lower and upper train jewels."
+    },
+    "crown_wheel": {
+      "en": "Crown wheel",
+      "descEn": "Large crown wheel above the barrel bridge receiving drive from the winding pinion of the crown."
+    },
+    "crown_wheel_bushing": {
+      "en": "Crown wheel bushing",
+      "descEn": "Separate bushing between the crown wheel and its screw/arbor, reducing wear of the rubbing surfaces."
+    },
+    "crown_wheel_screw": {
+      "en": "Left-thread crown wheel screw",
+      "descEn": "Left-hand-thread retaining screw marked by three slots in its head — a characteristic detail of the Slava winding train."
+    },
+    "winding_pinion": {
+      "en": "Winding pinion",
+      "descEn": "Transmits torque from the crown and winding stem into the barrel winding gear train."
+    },
+    "winding_pinion_staff": {
+      "en": "Winding pinion staff pin",
+      "descEn": "Pin arbor of the winding pinion with a shoulder, supported by the plate."
+    },
+    "center_wheel": {
+      "en": "Displaced centre wheel",
+      "descEn": "Centre wheel displaced away from the hand axis, fitted with a pinion. The 2428 uses an indirect transmission to drive the centre seconds hand."
+    },
+    "third_wheel": {
+      "en": "Third wheel",
+      "descEn": "Intermediate third wheel of the going train: takes drive from the displaced centre wheel and passes it to the next stage."
+    },
+    "fourth_wheel": {
+      "en": "Fourth wheel",
+      "descEn": "Fourth transmission wheel driving the seconds gearing and leading toward the escape wheel."
+    },
+    "seconds_wheel": {
+      "en": "Centre seconds wheel",
+      "descEn": "Hollow centre seconds wheel coaxial with the hands, turning at 6°/s while leaving the long seconds arbor clear."
+    },
+    "seconds_staff": {
+      "en": "Long centre seconds arbor",
+      "descEn": "Continuous arbor linking the seconds gearing to the centre seconds hand and passing through the main plate and hollow cannon pinion."
+    },
+    "center_staff": {
+      "en": "Centre wheel arbor",
+      "descEn": "Arbor of the displaced centre wheel with pivots in the main plate and train bridge."
+    },
+    "third_staff": {
+      "en": "Third wheel arbor",
+      "descEn": "Arbor of the third wheel supported by the plate and train bridge bearings."
+    },
+    "fourth_staff": {
+      "en": "Fourth wheel arbor",
+      "descEn": "Arbor of the fourth wheel supported by the plate and train bridge bearings."
+    },
+    "escape_wheel": {
+      "en": "Escape wheel, 15 teeth",
+      "descEn": "Steel escape wheel with 15 teeth and a pinion. Advances in 12° half-steps five times per second."
+    },
+    "escape_staff": {
+      "en": "Escape wheel arbor",
+      "descEn": "Escape wheel arbor running between the main plate and the separate seconds-and-escape bridge."
+    },
+    "train_bridge": {
+      "en": "Main train bridge, 4 jewels",
+      "descEn": "Second train bridge carrying four ruby jewels for the upper bearings of three transmission wheels and the summing pinion. Secured by two screws."
+    },
+    "train_bridge_screw_1": {
+      "en": "Main train bridge screw 1",
+      "descEn": "Fastens the four-jewel main train bridge to the main plate."
+    },
+    "train_bridge_screw_2": {
+      "en": "Main train bridge screw 2",
+      "descEn": "Second fastening screw of the main train bridge."
+    },
+    "central_bridge": {
+      "en": "Seconds and escape bridge",
+      "descEn": "Separate compact bridge covering the escape and seconds wheels. The pallet fork arbor is not supported by this bridge — the fork has its own bridge."
+    },
+    "fast_bridge_screw_1": {
+      "en": "Seconds bridge screw 1",
+      "descEn": "One of the two screws securing the separate seconds-and-escape bridge."
+    },
+    "fast_bridge_screw_2": {
+      "en": "Seconds bridge screw 2",
+      "descEn": "Second screw securing the separate seconds-and-escape bridge."
+    },
+    "pallet_fork": {
+      "en": "Offset-horn pallet fork (анкерная вилка)",
+      "descEn": "Asymmetrical pallet fork of the 2428: its horns and spear are displaced sideways relative to the classic straight axis to compact the layout. Two ruby pallets lock the escape wheel alternately while the horns engage the roller jewel."
+    },
+    "entry_pallet": {
+      "en": "Entry pallet",
+      "descEn": "Ruby entry pallet stone set in the fork arm, engaging the teeth of the escape wheel."
+    },
+    "exit_pallet": {
+      "en": "Exit pallet",
+      "descEn": "Ruby exit pallet stone set in the opposite fork arm."
+    },
+    "pallet_staff": {
+      "en": "Pallet fork arbor",
+      "descEn": "Pallet arbor rotating in a main plate jewel and in the jewel of its own separate fork bridge."
+    },
+    "pallet_limit_pins": {
+      "en": "Fork banking pins",
+      "descEn": "Two steel banking pins in the main plate limiting the angular travel of the pallet fork."
+    },
+    "pallet_bridge": {
+      "en": "Pallet fork bridge",
+      "descEn": "Separate sculpted bridge with a ruby jewel for the upper fork arbor bearing, secured by two screws; it does not support the escape wheel."
+    },
+    "pallet_bridge_screw_1": {
+      "en": "Pallet bridge screw 1",
+      "descEn": "Fastening screw of the separate pallet fork bridge."
+    },
+    "pallet_bridge_screw_2": {
+      "en": "Pallet bridge screw 2",
+      "descEn": "Second fastening screw of the separate pallet fork bridge."
+    },
+    "balance_wheel": {
+      "en": "Screwless balance wheel",
+      "descEn": "Three-arm balance of large diameter. Full frequency 2.5 Hz equals 18,000 beats per hour (0.4 s period); demo amplitude is ±240°."
+    },
+    "balance_staff": {
+      "en": "Balance staff",
+      "descEn": "Balance staff between the lower and upper shock settings. Its thin pivots are a known vulnerability under side impacts."
+    },
+    "double_roller": {
+      "en": "Double roller",
+      "descEn": "Impulse and safety rollers mounted on the balance staff; the crescent notch in the small roller works with the fork guard pin."
+    },
+    "impulse_jewel": {
+      "en": "Roller jewel (эллипс)",
+      "descEn": "Ruby impulse jewel on the large roller entering between the offset horns of the fork."
+    },
+    "hairspring": {
+      "en": "Hairspring",
+      "descEn": "Fine spiral spring returning the balance to equilibrium; its breathing motion is synchronised with 2.5 Hz."
+    },
+    "balance_bridge": {
+      "en": "Balance cock",
+      "descEn": "Elongated wing-shaped upper balance bridge carrying the removable shock setting, regulator index and regulator lock."
+    },
+    "shock_setting": {
+      "en": "Removable shock bushing (бушон)",
+      "descEn": "Removable shock-protection bushing. On the 2428 it is held by a separate U-shaped retaining spring for quick replacement."
+    },
+    "shock_star_spring": {
+      "en": "Shock star spring",
+      "descEn": "Three-point star spring and cap jewel inside the bushing. The short rays of the star make the shock spring relatively stiff."
+    },
+    "shock_retainer": {
+      "en": "U-shaped bushing spring",
+      "descEn": "Characteristic U-shaped spring clip of the 2428 retaining the shock bushing on the balance cock and allowing rapid removal."
+    },
+    "regulator": {
+      "en": "Regulator index (градусник)",
+      "descEn": "Lever adjusting the effective length of the hairspring and the daily rate."
+    },
+    "regulator_lock": {
+      "en": "Regulator lock",
+      "descEn": "Rotary lock for the regulator index: after positioning the hairspring the lock is turned about 90° to secure it."
+    },
+    "regulator_pivot": {
+      "en": "Regulator pivot",
+      "descEn": "Fixed pivot pin of the regulator lever in the balance cock."
+    },
+    "clutch_wheel": {
+      "en": "Clutch wheel (бочонок)",
+      "descEn": "Cam clutch on the winding stem that shifts between winding and hand-setting positions."
+    },
+    "setting_lever": {
+      "en": "Setting lever",
+      "descEn": "Setting lever that slides the cam clutch when the crown is pulled out."
+    },
+    "setting_lever_pivot": {
+      "en": "Setting lever pivot",
+      "descEn": "Fixed pin securing the setting lever to the main plate."
+    },
+    "setting_spring": {
+      "en": "R-shaped setting spring",
+      "descEn": "Characteristic R-shaped keyless-works spring of the 2428, returning the levers and detenting the clutch position."
+    },
+    "setting_spring_cover": {
+      "en": "Keyless spring cover",
+      "descEn": "Removable spring cover plate holding the winding and hand-setting levers on the plate side."
+    },
+    "winding_stem": {
+      "en": "Winding stem",
+      "descEn": "Links the external crown to the cam clutch and the winding/hand-setting mechanism."
+    },
+    "crown": {
+      "en": "Winding crown",
+      "descEn": "Knurled manual-wind crown: first position winds the mainsprings, second position sets the time and advances the day of the week."
+    },
+    "cannon_pinion": {
+      "en": "Hollow cannon pinion",
+      "descEn": "Cannon pinion with a tubular hub. Instead of a simple friction press-fit, the 2428 fits a special spring friction ring on its groove for reliable repeated calendar setting."
+    },
+    "friction_spring_wheel": {
+      "en": "Friction spring wheel",
+      "descEn": "Dedicated spring friction wheel fitted on the cannon pinion groove, acting as the friction coupling when setting hands and calendar by hand."
+    },
+    "hour_wheel": {
+      "en": "Two-tier hour wheel",
+      "descEn": "Two-tier hour wheel converting the 12-hour hand motion into the 24-hour calendar cycle and driving the calendar command wheel."
+    },
+    "minute_wheel": {
+      "en": "Minute wheel (вексельное колесо)",
+      "descEn": "Minute wheel connecting the cannon pinion to the hour wheel and the hand-setting wheel."
+    },
+    "minute_staff": {
+      "en": "Minute wheel arbor",
+      "descEn": "Arbor of the minute wheel between the main plate and its own minute wheel bridge."
+    },
+    "setting_wheel": {
+      "en": "Setting wheel",
+      "descEn": "Dome-top setting wheel transmitting crown rotation to the minute wheel during hand setting."
+    },
+    "setting_wheel_staff": {
+      "en": "Setting wheel arbor",
+      "descEn": "Arbor of the small hand-setting transmission wheel."
+    },
+    "hour_spring": {
+      "en": "Hour wheel spring washer",
+      "descEn": "Spring washer applying axial friction so the hour wheel does not turn freely."
+    },
+    "minute_wheel_bridge": {
+      "en": "Minute wheel bridge",
+      "descEn": "Small separate bridge covering the minute wheel on the dial side, removed independently when stripping the calendar and motion works."
+    },
+    "minute_wheel_bridge_screw": {
+      "en": "Minute wheel bridge screw",
+      "descEn": "Fastening screw of the separate minute wheel bridge."
+    },
+    "calendar_command_wheel": {
+      "en": "Calendar command wheel",
+      "descEn": "24-hour command wheel. Its plate-facing side carries the eccentric for the date lever, and the side facing the discs carries the weekday finger."
+    },
+    "command_wheel_screw": {
+      "en": "Command wheel screw",
+      "descEn": "Screw fastening the calendar command wheel to its arbor."
+    },
+    "day_finger": {
+      "en": "Weekday drive finger",
+      "descEn": "Finger on the dial-facing side of the command wheel. It enters the slots of the seven-tooth wheel on the back of the day disc and turns it gradually rather than in a snap."
+    },
+    "date_advancing_lever": {
+      "en": "Date advancing lever",
+      "descEn": "Sculpted lever with a cam profile for the command-wheel eccentric, a notch for the storage spring beak and a driving arm. It is wound gradually and released for the instant date change."
+    },
+    "advancing_pawl": {
+      "en": "Date advancing pawl",
+      "descEn": "Spring pawl engaging the internal teeth of the date ring: it yields on the idle stroke and advances the disc by exactly one tooth on release."
+    },
+    "date_lever_pivot": {
+      "en": "Date lever pivot pin",
+      "descEn": "Fixed pin about which the date advancing lever swings while tensioning and releasing."
+    },
+    "storage_spring": {
+      "en": "Storage spring",
+      "descEn": "Accumulator (storage) spring of the date calendar. Its curved beak bears on the lever recess and supplies the energy for the instant date jump when the lever trips."
+    },
+    "storage_spring_screw": {
+      "en": "Storage spring screw",
+      "descEn": "Secures the tail of the storage spring to the calendar side of the plate; the beak geometry must not be bent during assembly."
+    },
+    "jumper_plate": {
+      "en": "Jumper retaining plate",
+      "descEn": "C-shaped retaining plate with a large centre opening and milled recesses for the jumper levers and spring. Fastened by three screws; its open sector is aligned with the double aperture on the dial."
+    },
+    "jumper_plate_screws": {
+      "en": "Jumper plate screws (3)",
+      "descEn": "Three screws securing the retaining plate to the movement plate."
+    },
+    "date_jumper_lever": {
+      "en": "Date ring jumper lever",
+      "descEn": "Jumper lever holding the date disc at its indicated position between changes. Easily drops out when the retaining plate is lifted."
+    },
+    "day_jumper_lever": {
+      "en": "Weekday disc jumper lever",
+      "descEn": "Spring-loaded jumper holding the weekday disc at each of the seven positions; lifted gently with a fine tool when removing the disc."
+    },
+    "jumper_spring": {
+      "en": "V-shaped jumper spring",
+      "descEn": "Separate bent spring in a groove of the retaining plate pressing the jumper levers against the calendar discs."
+    },
+    "date_disc": {
+      "en": "Date ring (31 teeth)",
+      "descEn": "Brass date ring with 31 internal teeth and Arabic dates on a white band. It advances instantaneously by exactly 1/31 of a turn."
+    },
+    "day_disc": {
+      "en": "Day-of-week disc",
+      "descEn": "Round disc with seven weekday abbreviations (Sunday «ВСК» in red) and two service holes. It sits coaxially above the date ring and below the dial; its display changes gradually, not instantaneously."
+    },
+    "day_star_wheel": {
+      "en": "Seven-tooth star wheel",
+      "descEn": "Small transmission wheel with exactly seven teeth on the reverse of the weekday disc, driven by the finger on the command wheel to give seven weekday positions."
+    },
+    "day_disc_washer": {
+      "en": "Day disc spring washer",
+      "descEn": "Brass spring washer retaining the day-of-week disc on the central hub."
+    },
+    "quickset_input_lever": {
+      "en": "Quick-set input lever",
+      "descEn": "First lever of the separate manual date-setting mechanism: receives pressure from the external pusher button."
+    },
+    "quickset_crescent_lever": {
+      "en": "Crescent pusher lever",
+      "descEn": "Crescent-shaped transfer lever of the external device. It engages a special channel in the plate and, on pusher press, drives the date advancing lever to wind the storage spring."
+    },
+    "quickset_spring": {
+      "en": "Quick-set return spring",
+      "descEn": "Return spring of the separate manual date-setting mechanism, returning its levers after the button is released."
+    },
+    "date_pusher": {
+      "en": "Date quick-set pusher",
+      "descEn": "External button on the side of the case, distinct from the winding crown. A short press tensions the storage spring and releasing the button snaps the date forward one step."
+    },
+    "ruby_bearings": {
+      "en": "12 gear train jewels",
+      "descEn": "Six pairs of ruby bearings for the transmission wheels and escape wheel. Together with the fork arbor jewels, balance jewels, two pallet stones and the roller jewel they make the 21 functional jewels of the selected variant."
+    },
+    "pallet_jewels": {
+      "en": "Two pallet arbor jewels",
+      "descEn": "Lower and upper jewel bearings of the pallet fork arbor (the ruby pallet stones and impulse jewel are modelled separately)."
+    },
+    "balance_jewels": {
+      "en": "Four balance jewels",
+      "descEn": "Two hole jewels and two cap jewels forming the shock-protected balance bearings. The 2428 exists with 17, 21 and 26 stated jewels; early versions also carried non-functional date-ring guide jewels outside that count."
+    },
+    "plate_recesses": {
+      "en": "Machined plate recesses",
+      "descEn": "Recessed pockets and counterbores in the main plate for pivots, fasteners and calendar components."
+    },
+    "dial": {
+      "en": "Dial with combined day-date aperture",
+      "descEn": "Cream dial with two side-by-side apertures near 3 o'clock: weekday abbreviation on the left and date numeral on the right. An outer 24-hour track surrounds the main Arabic hour numerals, matching the photographed 2428 dial."
+    },
+    "hour_hand": {
+      "en": "Hour hand",
+      "descEn": "Central hour hand mounted on the hour wheel tube."
+    },
+    "minute_hand": {
+      "en": "Minute hand",
+      "descEn": "Central minute hand mounted on the friction-sprung cannon pinion."
+    },
+    "second_hand": {
+      "en": "Centre seconds hand",
+      "descEn": "Slender centre seconds hand on the long seconds arbor passing through the hollow cannon pinion."
+    },
+    "balance_bridge_screw": {
+      "en": "Balance cock screw",
+      "descEn": "Secures the tail of the balance cock to the main plate while keeping the shock setting removable."
+    }
+  }
+}

@@ -7,6 +7,10 @@ export class Movement {
     this.speed = 1;
     this.playing = true;
     this.dateIndex = 0;
+    this.dayIndex = 0;
+    this.dayAngle = 0;
+    this.daySteps = 0;
+    this.dayTween = null;
   }
 
   setSpeed(value) { this.speed = value; }
@@ -21,8 +25,37 @@ export class Movement {
     this.apply();
     return this.dateIndex;
   }
+  advanceDay() {
+    this.dayIndex = (this.dayIndex + 1) % 7;
+    this.daySteps += 1;
+    this.dayTween = { from: this.dayAngle, to: -this.daySteps * (360 / 7), elapsed: 0, duration: 1.4 };
+    this.apply();
+    return this.dayIndex;
+  }
+  finishTransitions() {
+    if (!this.dayTween) return;
+    this.dayAngle = this.dayTween.to;
+    this.dayTween = null;
+    this.apply();
+  }
+  resetCalendar() {
+    this.dateIndex = 0;
+    this.dayIndex = 0;
+    this.dayAngle = 0;
+    this.daySteps = 0;
+    this.dayTween = null;
+    this.apply();
+  }
 
   update(dt) {
+    if (this.dayTween) {
+      this.dayTween.elapsed += dt;
+      const progress = Math.min(1, this.dayTween.elapsed / this.dayTween.duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      this.dayAngle = this.dayTween.from + (this.dayTween.to - this.dayTween.from) * eased;
+      this.apply();
+      if (progress >= 1) this.dayTween = null;
+    }
     if (!this.playing) return;
     this.t += dt * this.speed;
     this.apply();
@@ -57,6 +90,9 @@ export class Movement {
         }
         case 'date':
           pivot.rotation.y = THREE.MathUtils.degToRad(-this.dateIndex * (360 / 31));
+          break;
+        case 'day':
+          pivot.rotation.y = THREE.MathUtils.degToRad(this.dayAngle);
           break;
         default:
           break;
