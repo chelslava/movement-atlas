@@ -420,6 +420,12 @@ async function bootstrap() {
     draw();
     return index;
   };
+  window.__advanceDay = () => {
+    const index = movement.advanceDay();
+    movement.finishTransitions();
+    draw();
+    return index;
+  };
   window.__parts = partNodes;
   window.__movement = movement;
   window.__explode = explode;

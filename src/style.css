@@ -554,8 +554,8 @@ body.catalog-mode > #open-inspector { display: none !important; }
   .explode-control { gap: 11px; }
   .primary-button { flex-basis: 94px; min-height: 42px; padding: 6px 9px; font-size: 12px; }
   .transport-row { flex-wrap: wrap; gap: 6px; }
-  .transport-buttons { flex: 1; }
-  .transport-buttons button { flex: 1; }
+  .transport-buttons { flex: 1 0 100%; flex-wrap: wrap; }
+  .transport-buttons button { flex: 1 1 auto; min-width: 62px; padding: 4px 7px; white-space: nowrap; }
   .speed-field, .mobile-filter-field { font-size: 9px; }
   .mobile-filter-field { order: 3; flex: 1; }
   .mobile-filter-field select { max-width: 155px; }
