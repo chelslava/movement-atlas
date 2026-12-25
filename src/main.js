@@ -8,10 +8,25 @@ import { Movement } from './movement.js';
 import { Explode } from './explode.js';
 import { Picking } from './picking.js';
 import { UI } from './ui.js';
-import { assetUrl, fetchManifest, formatPartsCount, renderCatalog, resolveRoute } from './catalog.js';
+import { assetUrl, fetchManifest, localizeModel, renderCatalog, resolveRoute } from './catalog.js';
+import {
+  formatPartsCount,
+  getLanguage,
+  initI18n,
+  partName,
+  subscribeLanguage,
+  t,
+} from './i18n/index.js';
+
+initI18n();
 
 const query = new URLSearchParams(location.search);
 const captureMode = query.has('capture') || query.has('t');
+
+function applyCatalogChrome() {
+  document.title = t('meta.catalogTitle');
+  document.querySelector('meta[name="description"]').setAttribute('content', t('meta.catalogDescription'));
+}
 
 async function bootstrap() {
   const manifest = await fetchManifest();
@@ -19,8 +34,12 @@ async function bootstrap() {
   const loading = document.getElementById('loading');
 
   if (route.mode === 'catalog') {
+    applyCatalogChrome();
     renderCatalog(manifest, route.missingModel);
-    document.title = 'Атлас механизмов — интерактивные 3D-разборки калибров';
+    subscribeLanguage(() => {
+      applyCatalogChrome();
+      renderCatalog(manifest, route.missingModel);
+    });
     loading.remove();
     window.__manifest = manifest;
     window.__ready = true;
@@ -31,15 +50,26 @@ async function bootstrap() {
   const modelEntry = route.model;
   document.body.dataset.route = 'model';
   document.body.dataset.model = modelEntry.id;
-  document.title = `${modelEntry.title} — интерактивный разбор калибра`;
-  document.querySelector('meta[name="description"]').setAttribute('content', modelEntry.description || document.title);
-  document.getElementById('brand-overline').textContent = modelEntry.overline || 'МЕХАНИКА В ДЕТАЛЯХ';
-  document.getElementById('brand-title').textContent = modelEntry.shortTitle || modelEntry.title;
-  document.getElementById('brand-subtitle').textContent = modelEntry.subtitle || 'Интерактивный разбор калибра';
-  document.getElementById('loading-title').textContent = `Собираем ${modelEntry.title}`;
-  document.getElementById('loading-subtitle').textContent = modelEntry.partsCount
-    ? `${formatPartsCount(modelEntry.partsCount)} · локальная 3D-модель`
-    : 'Локальная 3D-модель';
+  let modelCanvas = null;
+  const updateModelChrome = () => {
+    const localized = localizeModel(modelEntry, getLanguage());
+    document.title = t('meta.modelTitle', { title: localized.title });
+    document.querySelector('meta[name="description"]').setAttribute('content', localized.description || document.title);
+    document.getElementById('brand-overline').textContent = localized.overline || t('brand.defaultOverline');
+    document.getElementById('brand-title').textContent = localized.shortTitle || localized.title;
+    document.getElementById('brand-subtitle').textContent = localized.subtitle || t('brand.defaultSubtitle');
+    const loadingTitle = document.getElementById('loading-title');
+    const loadingSubtitle = document.getElementById('loading-subtitle');
+    if (loadingTitle) loadingTitle.textContent = t('loading.model', { title: localized.title });
+    if (loadingSubtitle) {
+      loadingSubtitle.textContent = modelEntry.partsCount
+        ? t('loading.modelSubtitle', { parts: formatPartsCount(modelEntry.partsCount) })
+        : t('loading.catalogSubtitle');
+    }
+    modelCanvas?.setAttribute('aria-label', t('canvas.ariaLabel', { title: localized.title }));
+  };
+  updateModelChrome();
+  subscribeLanguage(updateModelChrome);
 
   const app = document.getElementById('app');
   const renderer = new THREE.WebGLRenderer({
@@ -53,7 +83,8 @@ async function bootstrap() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.82;
   app.appendChild(renderer.domElement);
-  renderer.domElement.setAttribute('aria-label', `3D-модель ${modelEntry.title}: перетаскивайте для вращения, нажимайте на детали для выбора`);
+  modelCanvas = renderer.domElement;
+  modelCanvas.setAttribute('aria-label', t('canvas.ariaLabel', { title: localizeModel(modelEntry).title }));
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b1211);
@@ -122,7 +153,7 @@ async function bootstrap() {
       }, undefined, reject);
     }),
   ]);
-  if (!partsResponse.ok) throw Error(`Каталог деталей: HTTP ${partsResponse.status}`);
+  if (!partsResponse.ok) throw Error(t('error.partsHttp', { status: partsResponse.status }));
   const partsMap = await partsResponse.json();
 
   function createBrushedTexture() {
@@ -198,7 +229,7 @@ async function bootstrap() {
     partNodes.set(canon, { pivot, mesh: partMeshes[0], meshes: partMeshes, meta });
   }
   if (partNodes.size !== Object.keys(partsMap.parts).length) {
-    throw Error(`Загружено ${partNodes.size} из ${Object.keys(partsMap.parts).length} деталей калибра`);
+    throw Error(t('error.partsCount', { loaded: partNodes.size, total: Object.keys(partsMap.parts).length }));
   }
 
   const axisGeometry = new THREE.BufferGeometry().setFromPoints([
@@ -259,7 +290,7 @@ async function bootstrap() {
       camera.position.copy(focus).addScaledVector(direction, Math.max(28, size * 2.2));
       controls.update();
       ui?.setViewActive('');
-      ui?.toast(`Фокус: ${node.meta.ru}`);
+      ui?.toast(t('toast.focus', { name: partName(node.meta) }));
       if (captureMode) draw();
     },
   };
@@ -285,20 +316,14 @@ async function bootstrap() {
   let fpsStart = performance.now();
   let drawing = false;
 
-  const groupMap = new Map();
-  for (const { meta } of partNodes.values()) {
-    if (!groupMap.has(meta.group)) groupMap.set(meta.group, meta.groupRu);
-  }
+  const groupIds = [...new Set([...partNodes.values()].map(node => node.meta.group))];
   const preferredGroupOrder = ['case', 'winding', 'train', 'escapement', 'balance', 'calendar', 'hands'];
-  const orderedGroups = [...groupMap].sort(([a], [b]) => {
+  const orderedGroupIds = groupIds.sort((a, b) => {
     const ai = preferredGroupOrder.indexOf(a);
     const bi = preferredGroupOrder.indexOf(b);
     return (ai === -1 ? preferredGroupOrder.length : ai) - (bi === -1 ? preferredGroupOrder.length : bi);
   });
-  const groups = [
-    { id: 'all', label: 'Весь механизм' },
-    ...orderedGroups.map(([id, label]) => ({ id, label })),
-  ];
+  const groups = [{ id: 'all' }, ...orderedGroupIds.map(id => ({ id }))];
 
   ui = new UI({
     movement,
@@ -430,6 +455,16 @@ bootstrap().catch(error => {
   console.error(error);
   const loading = document.getElementById('loading');
   loading.style.opacity = '1';
-  loading.innerHTML = '<p>Не удалось загрузить данные</p><div id="load-error">Проверьте соединение и попробуйте ещё раз.</div><button type="button" id="retry-load">Повторить</button>';
-  document.getElementById('retry-load').addEventListener('click', () => location.reload());
+  loading.replaceChildren();
+  const title = document.createElement('p');
+  title.textContent = t('error.data');
+  const detail = document.createElement('div');
+  detail.id = 'load-error';
+  detail.textContent = t('error.retryHint');
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.id = 'retry-load';
+  retry.textContent = t('error.retry');
+  retry.addEventListener('click', () => location.reload());
+  loading.append(title, detail, retry);
 });

@@ -37,7 +37,7 @@ npm run preview
 - Keep the site self-contained: no external CDNs, fonts or runtime requests.
 - Mind the repository size: check GLB and texture sizes before committing.
 - Files in `public/models/<id>/` (`model.glb`, `parts.json`) should be generated rather than edited by hand. For Slava 2414, regenerate them from `src/model_slava2414.py` and include the generator change in the same pull request. Add the model card and paths to `public/models/models.json` using relative paths.
-- If you change visible text, update both languages in the documentation (`README.md` and `README.ru.md`).
+- Put UI strings in both `src/i18n/ru.js` and `src/i18n/en.js` with identical keys; provide `en`/`descEn`/`groupEn` metadata alongside `ru`/`desc`/`groupRu` for model parts. Update both `README.md` and `README.ru.md` when user-facing text or workflows change.
 
 ---
 
@@ -74,4 +74,4 @@ npm run preview
 - Сайт должен оставаться автономным: без внешних CDN, шрифтов и сетевых запросов во время работы.
 - Следите за размером репозитория: проверяйте размер GLB и текстур до коммита.
 - Файлы в `public/models/<id>/` (`model.glb`, `parts.json`) должны создаваться генератором, а не правиться вручную. Для Слава 2414 их пересоздаёт `src/model_slava2414.py`, и изменение генератора должно быть в том же pull request. Карточку модели и пути добавляйте в `public/models/models.json`, используя относительные пути.
-- При изменении видимых текстов обновляйте документацию на обоих языках (`README.md` и `README.ru.md`).
+- Строки интерфейса добавляйте сразу в `src/i18n/ru.js` и `src/i18n/en.js` с одинаковыми ключами; для деталей модели заполняйте `en`/`descEn`/`groupEn` рядом с `ru`/`desc`/`groupRu`. При изменении видимых текстов или сценариев работы обновляйте `README.md` и `README.ru.md`.

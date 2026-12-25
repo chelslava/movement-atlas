@@ -4,147 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a18">
-  <meta name="description" content="Movement Atlas — интерактивные 3D-разборки механических часовых калибров в браузере.">
-  <title>Атлас механизмов — интерактивные 3D-разборки калибров</title>
+  <meta name="description" content="" data-i18n-attr="content:meta.catalogDescription">
+  <title data-i18n="meta.catalogTitle">Movement Atlas</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23c34a40' stroke-width='3'/%3E%3Cpath d='M32 17v15l10 7' fill='none' stroke='%23e8e4d8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div id="app" role="application" aria-label="Интерактивная трёхмерная реконструкция часового калибра"></div>
+  <div id="app" role="application" data-i18n-attr="aria-label:app.ariaLabel"></div>
 
   <div id="loading" aria-live="polite">
     <div class="loading-watch" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p id="loading-title">Загружаем атлас</p>
-    <small id="loading-subtitle">Локальные 3D-модели</small>
+    <p id="loading-title" data-i18n="loading.catalog"></p>
+    <small id="loading-subtitle" data-i18n="loading.catalogSubtitle"></small>
   </div>
 
   <main id="catalog-page" class="catalog-page" hidden>
+    <div class="catalog-topbar">
+      <label class="lang-switcher catalog-lang-switcher">
+        <span class="visually-hidden" data-i18n="lang.label"></span>
+        <select data-language-select data-i18n-attr="aria-label:lang.selectAria;title:lang.title"></select>
+      </label>
+    </div>
     <header class="catalog-hero">
-      <p class="catalog-eyebrow">MOVEMENT ATLAS · АТЛАС МЕХАНИЗМОВ</p>
-      <h1>Часовые механизмы <em>изнутри</em></h1>
-      <p class="catalog-lead">Интерактивные 3D-разборки калибров: вращайте модель, разбирайте её по слоям, выбирайте детали и наблюдайте работу механизма.</p>
+      <p class="catalog-eyebrow" data-i18n="catalog.eyebrow"></p>
+      <h1><span data-i18n="catalog.heroLead"></span> <em data-i18n="catalog.heroEm"></em></h1>
+      <p class="catalog-lead" data-i18n="catalog.lead"></p>
     </header>
     <p id="catalog-notice" class="catalog-notice" role="status" hidden></p>
-    <section class="catalog-section" aria-labelledby="catalog-models-title">
+    <section class="catalog-section" data-i18n-attr="aria-label:catalog.modelsAria">
       <div class="catalog-section-heading">
-        <h2 id="catalog-models-title">Доступные калибры</h2>
+        <h2 id="catalog-models-title" data-i18n="catalog.available"></h2>
         <span id="catalog-models-count"></span>
       </div>
       <div id="model-grid" class="model-grid"></div>
     </section>
     <footer class="catalog-footer">
-      <span>Локальные 3D-модели · работа без внешних сервисов</span>
-      <span>Визуальная и кинематическая реконструкция, не заводской CAD</span>
+      <span data-i18n="catalog.footerOffline"></span>
+      <span data-i18n="catalog.footerAccuracy"></span>
     </footer>
   </main>
 
   <header class="brand panel">
     <div class="brand-copy">
-      <p class="brand-overline" id="brand-overline">МЕХАНИКА В ДЕТАЛЯХ</p>
-      <h1 id="brand-title">Калибр</h1>
-      <p class="brand-subtitle" id="brand-subtitle">Интерактивный разбор калибра</p>
+      <p class="brand-overline" id="brand-overline" data-i18n="brand.defaultOverline"></p>
+      <h1 id="brand-title" data-i18n="brand.defaultTitle"></h1>
+      <p class="brand-subtitle" id="brand-subtitle" data-i18n="brand.defaultSubtitle"></p>
     </div>
-    <div class="live-state" title="Состояние анимации">
+    <div class="live-state" data-i18n-attr="title:brand.liveTitle">
       <span id="movement-dot"></span>
-      <span id="movement-state">Механизм работает</span>
+      <span id="movement-state" data-i18n="brand.running"></span>
     </div>
   </header>
 
-  <nav class="view-nav panel" aria-label="Ракурс модели и выбор калибра">
+  <nav class="view-nav panel" data-i18n-attr="aria-label:nav.ariaLabel">
     <label class="model-switcher">
-      <span class="visually-hidden">Калибр</span>
-      <select id="model-select" aria-label="Выбор калибра"></select>
+      <span class="visually-hidden" data-i18n="nav.caliber"></span>
+      <select id="model-select" data-i18n-attr="aria-label:nav.modelSelectAria"></select>
+    </label>
+    <label class="lang-switcher">
+      <span class="visually-hidden" data-i18n="lang.label"></span>
+      <select data-language-select data-i18n-attr="aria-label:lang.selectAria;title:lang.title"></select>
     </label>
     <div class="view-buttons">
-      <button type="button" data-view="iso" class="on" aria-pressed="true">Объём</button>
-      <button type="button" data-view="top" aria-pressed="false">Механизм</button>
-      <button type="button" data-view="dial" aria-pressed="false">Циферблат</button>
-      <button type="button" data-view="side" aria-pressed="false">Сбоку</button>
+      <button type="button" data-view="iso" class="on" aria-pressed="true" data-i18n="nav.iso"></button>
+      <button type="button" data-view="top" aria-pressed="false" data-i18n="nav.top"></button>
+      <button type="button" data-view="dial" aria-pressed="false" data-i18n="nav.dial"></button>
+      <button type="button" data-view="side" aria-pressed="false" data-i18n="nav.side"></button>
     </div>
-    <a id="catalog-link" class="catalog-link" href="./">Все калибры</a>
-    <button type="button" id="about-button" class="about-button">О модели</button>
+    <a id="catalog-link" class="catalog-link" href="./" data-i18n="nav.catalog"></a>
+    <button type="button" id="about-button" class="about-button" data-i18n="nav.about"></button>
   </nav>
 
-  <aside class="filter-panel panel" aria-label="Фильтр по узлам">
-    <p class="panel-label">УЗЛЫ МЕХАНИЗМА</p>
+  <aside class="filter-panel panel" data-i18n-attr="aria-label:filter.ariaLabel">
+    <p class="panel-label" data-i18n="filter.title"></p>
     <div class="filter-list" id="filter-list"></div>
-    <p class="filter-note">Остальные детали останутся полупрозрачными.</p>
+    <p class="filter-note" data-i18n="filter.note"></p>
   </aside>
 
-  <aside id="inspector" class="inspector panel" aria-label="Каталог и описание деталей">
+  <aside id="inspector" class="inspector panel" data-i18n-attr="aria-label:inspector.ariaLabel">
     <div class="inspector-heading">
       <div>
-        <p class="panel-label" id="catalog-count">КАТАЛОГ</p>
-        <h2>Устройство</h2>
+        <p class="panel-label" id="catalog-count"></p>
+        <h2 data-i18n="inspector.title"></h2>
       </div>
-      <button type="button" id="close-inspector" class="close-button" aria-label="Скрыть каталог">×</button>
+      <button type="button" id="close-inspector" class="close-button" data-i18n-attr="aria-label:inspector.closeAria">×</button>
     </div>
     <label class="search-field">
-      <span>Найти деталь</span>
-      <input id="part-search" type="search" autocomplete="off" placeholder="Например, баланс">
+      <span data-i18n="inspector.searchLabel"></span>
+      <input id="part-search" type="search" autocomplete="off" data-i18n-attr="placeholder:inspector.searchPlaceholder">
     </label>
     <section id="selected-card" class="selected-card" aria-live="polite">
       <div class="selection-line">
-        <span id="selected-group">Весь механизм</span>
-        <button type="button" id="clear-selection" hidden>Снять выбор</button>
+        <span id="selected-group" data-i18n="filter.all"></span>
+        <button type="button" id="clear-selection" hidden data-i18n="selected.clear"></button>
       </div>
-      <h3 id="selected-name">Выберите деталь</h3>
-      <p id="selected-desc">Нажмите на деталь модели или на её название в каталоге, чтобы увидеть описание и назначение.</p>
+      <h3 id="selected-name" data-i18n="selected.promptName"></h3>
+      <p id="selected-desc" data-i18n="selected.promptDesc"></p>
       <p id="selected-source" class="part-source" hidden></p>
-      <button type="button" id="focus-selected" class="focus-button" hidden>Приблизить деталь</button>
+      <button type="button" id="focus-selected" class="focus-button" hidden data-i18n="selected.focus"></button>
     </section>
-    <div id="parts-list" class="parts-list" aria-label="Список деталей"></div>
-    <p id="no-results" class="no-results" hidden>По вашему запросу ничего не найдено.</p>
+    <div id="parts-list" class="parts-list" data-i18n-attr="aria-label:inspector.listAria"></div>
+    <p id="no-results" class="no-results" hidden data-i18n="inspector.noResults"></p>
   </aside>
 
-  <button type="button" id="open-inspector" class="open-inspector panel">Детали <span></span></button>
+  <button type="button" id="open-inspector" class="open-inspector panel">
+    <span class="open-inspector-label" data-i18n="inspector.open"></span><span id="open-inspector-count" class="open-inspector-count"></span>
+  </button>
 
   <div class="scene-readout" aria-live="polite">
-    <span id="assembly-state">Собрано</span>
-    <small>визуальная реконструкция калибра</small>
+    <span id="assembly-state" data-i18n="readout.assembled"></span>
+    <small data-i18n="readout.caption"></small>
   </div>
 
-  <section class="control-deck panel" aria-label="Управление разборкой и ходом">
+  <section class="control-deck panel" data-i18n-attr="aria-label:deck.ariaLabel">
     <div class="explode-control">
-      <button type="button" id="toggle-explode" class="primary-button" aria-pressed="false">Разобрать</button>
+      <button type="button" id="toggle-explode" class="primary-button" aria-pressed="false" data-i18n="deck.explode"></button>
       <div class="range-wrap">
         <div class="range-labels">
-          <label for="explode">Сборка</label>
+          <label for="explode" data-i18n="deck.sliderLeft"></label>
           <output id="explode-value" for="explode">0%</output>
-          <span>Разборка</span>
+          <span data-i18n="deck.sliderRight"></span>
         </div>
-        <input id="explode" type="range" min="0" max="1" step="0.001" value="0" aria-label="Степень разнесения механизма">
+        <input id="explode" type="range" min="0" max="1" step="0.001" value="0" data-i18n-attr="aria-label:deck.sliderAria">
       </div>
     </div>
     <div class="transport-row">
       <div class="transport-buttons">
-        <button type="button" id="play" aria-pressed="false">Пауза</button>
-        <button type="button" id="step">Один такт</button>
-        <button type="button" id="date-step" title="Мгновенно переключить календарь на одно деление">Дата +1</button>
+        <button type="button" id="play" aria-pressed="false" data-i18n="transport.pause"></button>
+        <button type="button" id="step" data-i18n="transport.step"></button>
+        <button type="button" id="date-step" data-i18n="transport.date" data-i18n-attr="title:transport.dateTitle"></button>
       </div>
-      <label class="speed-field">Скорость
+      <label class="speed-field"><span data-i18n="transport.speed"></span>
         <select id="speed">
-          <option value="0.1">0,1×</option>
-          <option value="0.5">0,5×</option>
+          <option value="0.1" data-i18n="transport.speed01"></option>
+          <option value="0.5" data-i18n="transport.speed05"></option>
           <option value="1" selected>1×</option>
           <option value="4">4×</option>
           <option value="10">10×</option>
         </select>
       </label>
-      <label class="mobile-filter-field">Узел
+      <label class="mobile-filter-field"><span data-i18n="transport.group"></span>
         <select id="mobile-filter"></select>
       </label>
-      <button type="button" id="reset">Сбросить</button>
+      <button type="button" id="reset" data-i18n="transport.reset"></button>
     </div>
-    <p class="control-hint"><span>Вращение — перетаскивание</span><span>Масштаб — колесо или щипок</span><span>Выбор — нажатие на деталь</span></p>
+    <p class="control-hint"><span data-i18n="hint.rotate"></span><span data-i18n="hint.zoom"></span><span data-i18n="hint.select"></span></p>
   </section>
 
-  <dialog id="about-dialog" class="about-dialog">
+  <dialog id="about-dialog" class="about-dialog" data-i18n-attr="aria-label:about.ariaLabel">
     <div class="dialog-heading">
       <div>
-        <p class="panel-label">О 3D-МОДЕЛИ</p>
-        <h2 id="about-title">Модель калибра</h2>
+        <p class="panel-label" data-i18n="about.label"></p>
+        <h2 id="about-title"></h2>
       </div>
-      <button type="button" data-close-dialog class="close-button" aria-label="Закрыть">×</button>
+      <button type="button" data-close-dialog class="close-button" data-i18n-attr="aria-label:about.closeAria">×</button>
     </div>
     <p id="about-summary"></p>
     <div class="about-facts" id="about-facts"></div>
