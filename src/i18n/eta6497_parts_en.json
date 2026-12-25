@@ -1,0 +1,268 @@
+{
+  "groups": {
+    "case": "Plates and bridges",
+    "winding": "Winding and keyless works",
+    "train": "Going train",
+    "escapement": "Lever escapement",
+    "balance": "Balance and hairspring",
+    "hands": "Dial and hands"
+  },
+  "parts": {
+    "main_plate": {
+      "en": "Main plate, Ø36.6 mm (16½ lignes)",
+      "descEn": "Brass main plate of the ETA/Unitas 6497-1, 16½ lignes (36.6 mm) in diameter. It houses the lower bearing jewels of the going train, barrel and pallet staff as well as the lower balance shock setting, with a milled winding-stem channel on the crown side. Arbor coordinates are taken from the official ETA CT 6497-1 technical bulletin."
+    },
+    "case_clamps": {
+      "en": "Case clamps (pair)",
+      "descEn": "A pair of clamps on the plate perimeter that secure the movement inside the watch case."
+    },
+    "dial_fasteners": {
+      "en": "Dial fasteners (Pos 1-2)",
+      "descEn": "Screw-in dial fasteners (Pos 1-2 in the ETA parts list) clamping the dial feet to the main plate."
+    },
+    "barrel_bridge": {
+      "en": "Barrel bridge, jewelled (Pos 18)",
+      "descEn": "Barrel bridge (Pos 18) carrying the upper barrel bearing and the upper ruby jewel of the centre wheel on three cylindrical screws. It supports the ratchet and crown wheels and click; on the original its bevelled arm is engraved 'SEVENTEEN 17 JEWELS'."
+    },
+    "train_bridge": {
+      "en": "Train wheel bridge, three jewels (Pos 16)",
+      "descEn": "Separate train wheel bridge (Pos 16) covering the third, fourth (seconds) and escape wheels, fitted with three ruby bearings and held by two screws. Unlike some clones, on the 6497 the centre wheel is borne in the barrel bridge rather than the train bridge — a signature Unitas layout feature."
+    },
+    "pallet_bridge": {
+      "en": "Pallet bridge (Pos 26)",
+      "descEn": "Separate pallet bridge (Pos 26) with the upper pivot jewel of the fork and a characteristic window between its arms. Fixed by two screws (Pos 906) independently of the balance cock so the fork and balance can be removed separately."
+    },
+    "balance_cock": {
+      "en": "Balance bridge / cock (Pos 28-1)",
+      "descEn": "Balance cock (Pos 28-1) fixed by a single screw near the rim of the main plate, supporting the upper Incabloc shock setting, the ETACHRON stud holder and the regulator index. Its outline and hole positions follow the factory drawing, with the arm simplified parametrically."
+    },
+    "barrel_bridge_screws": {
+      "en": "Three barrel bridge screws",
+      "descEn": "Three cylindrical screws (Pos 902) fastening the barrel bridge to the main plate, placed at the exact hole coordinates from the factory drawing."
+    },
+    "train_bridge_screws": {
+      "en": "Two train bridge screws",
+      "descEn": "A pair of cylindrical screws fastening the train wheel bridge; the ETA specification assigns two Pos 902 screws to position 16."
+    },
+    "pallet_bridge_screws": {
+      "en": "Two pallet bridge screws (Pos 906)",
+      "descEn": "Two screws (Pos 906) securing the pallet bridge to the main plate."
+    },
+    "balance_cock_screw": {
+      "en": "Balance cock screw (Pos 902)",
+      "descEn": "Single screw fastening the balance cock to the main plate (the ETA schedule specifies one Pos 902 screw for position 28)."
+    },
+    "barrel_drum": {
+      "en": "Mainspring barrel with toothed drum (Pos 17)",
+      "descEn": "Hollow mainspring barrel (Pos 17) about 15.3 mm across its teeth. It rotates around its arbor and drives the centre pinion through its external teeth; the 6497-1 power reserve is about 46 hours."
+    },
+    "mainspring": {
+      "en": "Mainspring inside the barrel",
+      "descEn": "Coiled steel mainspring inside the barrel, anchored at one end to the barrel wall and at the other to the barrel arbor. Shown through an open centre window in the cover for legibility; its coil spacing is illustrative."
+    },
+    "barrel_arbor": {
+      "en": "Barrel arbor with ratchet square",
+      "descEn": "Barrel shaft running through bores in the main plate and barrel bridge, with a square top for the ratchet wheel. During unwinding the arbor is held by the click and ratchet while the drum turns around it."
+    },
+    "ratchet_wheel": {
+      "en": "Ratchet wheel (Pos 23)",
+      "descEn": "Large steel ratchet wheel seated on the square of the barrel arbor above the barrel bridge. When the crown is turned it winds the mainspring, while the click prevents it from unwinding backwards."
+    },
+    "ratchet_wheel_screw": {
+      "en": "Ratchet wheel screw (Pos 905)",
+      "descEn": "Large screw (Pos 905) on the barrel arbor retaining the ratchet wheel on its square."
+    },
+    "crown_wheel": {
+      "en": "Crown wheel (Pos 20)",
+      "descEn": "Crown wheel (Pos 20) transmitting winding torque from the stem pinion to the ratchet wheel. Mounted on its own boss on the barrel bridge under a dedicated left-hand-thread screw, as emphasized in ETA service documentation."
+    },
+    "crown_wheel_ring": {
+      "en": "Crown wheel ring (Pos 19)",
+      "descEn": "Bearing ring (Pos 19) beneath the crown wheel, acting as a spacer and thrust washer between the barrel bridge and the crown wheel hub."
+    },
+    "crown_wheel_screw": {
+      "en": "Left-hand crown wheel screw (Pos 903)",
+      "descEn": "Left-hand-thread screw (Pos 903): to remove the crown wheel it is unscrewed clockwise, as stated in 6497 disassembly guides."
+    },
+    "click": {
+      "en": "Click / ratchet pawl (Pos 22)",
+      "descEn": "Pawl engaging the ratchet wheel teeth so the mainspring can only be wound, not unwound through the crown. Lifting the click off the ratchet lets the mainspring down safely."
+    },
+    "click_spring": {
+      "en": "Click spring (Pos 21)",
+      "descEn": "Curved flat spring (Pos 21) pressing the click into mesh with the ratchet wheel and keeping it engaged."
+    },
+    "click_screw": {
+      "en": "Click screw (Pos 904)",
+      "descEn": "Screw (Pos 904) fastening the click on the barrel bridge."
+    },
+    "winding_stem": {
+      "en": "Winding stem (Pos 5)",
+      "descEn": "Steel winding stem (Pos 5) passing through the main-plate channel parallel to the movement plane at the 3 o'clock position. It has a winding position and a hand-setting position; it is modelled fixed because rotational motion in the viewer is around vertical Y axes."
+    },
+    "crown": {
+      "en": "Winding crown",
+      "descEn": "Knurled external crown on the outer end of the stem. In pendant (Lépine pocket) orientation the stem points toward 12; in wristwatch orientation shown here the crown is at 3 o'clock."
+    },
+    "winding_pinion": {
+      "en": "Winding pinion (Pos 3)",
+      "descEn": "Driving pinion on the stem inside the plate pocket. In crown position 1 it engages the winding train to drive the crown and ratchet wheels and tension the mainspring."
+    },
+    "sliding_pinion": {
+      "en": "Sliding pinion / clutch (Pos 4)",
+      "descEn": "Clutch pinion (Pos 4) that slides along the stem under the yoke. In the pushed-in position it drives winding; pulled out to position 2 it engages the hand-setting wheel train to set the hands."
+    },
+    "setting_lever": {
+      "en": "Setting lever / tirette (Pos 2)",
+      "descEn": "First lever of the hand-setting mechanism on the dial side of the main plate (Pos 2, listed by ETA immediately after the main plate). Transfers stem pull to the yoke and is held by special screw Pos 900."
+    },
+    "setting_lever_screw": {
+      "en": "Setting lever special screw (Pos 900)",
+      "descEn": "Special screw Pos 900 retaining the setting lever on the plate. Per ETA instructions, when extracting the stem this screw is loosened by at most two turns to release the lever pressure."
+    },
+    "yoke": {
+      "en": "Yoke (Pos 6)",
+      "descEn": "Pivoted yoke lever (Pos 6) with a U-shaped fork embracing the groove of the sliding pinion. Moved by the setting lever, it pivots on its post and slides the clutch along the stem."
+    },
+    "yoke_spring": {
+      "en": "Yoke spring (Pos 7)",
+      "descEn": "V-shaped wire spring (Pos 7) holding the yoke in one of its two stable positions: winding or hand setting."
+    },
+    "setting_wheel_1": {
+      "en": "Setting wheel (Pos 8)",
+      "descEn": "Small intermediate setting wheel on the dial side (Pos 8). According to the ETA catalogue positions 8 and 9 are identical interchangeable parts. Together they connect the sliding pinion to the minute wheel."
+    },
+    "setting_wheel_2": {
+      "en": "Intermediate setting wheel (Pos 9)",
+      "descEn": "Second setting wheel (Pos 9, identical to position 8). Completes the gear chain from the stem clutch to the minute wheel when the crown is pulled out to the hand-setting position."
+    },
+    "minute_wheel": {
+      "en": "Minute wheel, assembled (Pos 10)",
+      "descEn": "Compound minute wheel (Pos 10, supplied assembled) with four characteristic circular lightening holes. Meshes with the hour wheel on the centre arbor and with the setting wheels, providing the 12:1 reduction to the hour wheel."
+    },
+    "minute_wheel_post": {
+      "en": "Minute wheel post",
+      "descEn": "Fixed stud pressed into the main plate on which the minute wheel turns."
+    },
+    "setting_lever_jumper": {
+      "en": "Setting lever jumper (Pos 11)",
+      "descEn": "Spring-steel jumper plate (Pos 11, 'sautoir de tirette') with a long tail holding the setting lever and stem detent in position. Installed last in the hand-setting group under countersunk screw Pos 901."
+    },
+    "jumper_screw": {
+      "en": "Jumper screw (Pos 901)",
+      "descEn": "Countersunk screw Pos 901 fastening the setting lever jumper to the main plate."
+    },
+    "center_wheel": {
+      "en": "Centre wheel (80 teeth) with arbor (Pos 15)",
+      "descEn": "Centre wheel (Pos 15) with 80 teeth, driven by the barrel teeth through its pinion and turning once per hour (0.1°/s). Its upper bearing jewel sits in the barrel bridge and its lower jewel in the main plate."
+    },
+    "third_wheel": {
+      "en": "Third wheel (60 teeth) with 10-leaf pinion (Pos 13)",
+      "descEn": "Third wheel of the train (Pos 13): its 60-tooth wheel drives the 8-leaf pinion of the fourth (seconds) wheel, while its 10-leaf pinion is driven by the 80-tooth centre wheel (80/10 = 8). It makes one revolution every 7.5 minutes."
+    },
+    "fourth_wheel": {
+      "en": "Fourth / seconds wheel (70 teeth) with long pivot (Pos 14)",
+      "descEn": "Fourth wheel — the 'seconds wheel' (Pos 14, Roue de seconde) with an 8-leaf pinion and 70-tooth wheel. It turns once per minute (6°/s); its long pivot passes through the main plate to carry the small seconds hand on the 9 o'clock subdial of the 6497. On the sibling 6498 this wheel sits differently to place small seconds at 6."
+    },
+    "escape_wheel": {
+      "en": "Escape wheel (15 club teeth) with pinion (Pos 12)",
+      "descEn": "Steel escape wheel (Pos 12) with 15 club teeth and a 7-leaf pinion. At a balance frequency of 2.5 Hz (18,000 vph) it advances in five 12° half-steps per second and completes one revolution in exactly 6 seconds."
+    },
+    "pallet_fork": {
+      "en": "Pallet fork with horns and guard pin (Pos 25)",
+      "descEn": "Oscillating steel lever fork (Pos 25) of the Swiss straight-line lever escapement. Its horns engage the ruby impulse pin of the double roller and its guard pin works with the safety roller. It oscillates at 2.5 Hz in phase with the balance about its true pivot axis from the ETA drawing."
+    },
+    "entry_pallet": {
+      "en": "Entry pallet (ruby stone)",
+      "descEn": "Ruby entry stone on the pallet fork: locks the escape wheel teeth and receives unlocking impulse. Mounted on the fork arm and oscillating with it about the fork pivot."
+    },
+    "exit_pallet": {
+      "en": "Exit pallet (ruby stone)",
+      "descEn": "Ruby exit stone alternating with the entry stone to lock and release the escape wheel. Angular spacing corresponds to a ~60° pallet span (2.5 teeth of the 15-tooth escape wheel)."
+    },
+    "pallet_staff": {
+      "en": "Pallet fork staff",
+      "descEn": "Steel pivot staff of the fork, running in the lower jewel of the main plate and the upper jewel of the pallet bridge."
+    },
+    "pallet_banking_pins": {
+      "en": "Pallet banking pins",
+      "descEn": "Two brass pins flanking the fork arm, limiting its angular swing and setting the locking and unlocking positions of the pallet stones."
+    },
+    "balance_wheel": {
+      "en": "Balance wheel with timing screws (Pos 27)",
+      "descEn": "Large balance wheel (Pos 27), about 13.2 mm in diameter, with three arms and peripheral timing screws. Oscillates at 2.5 Hz (0.4 s period, 18,000 vph) with amplitude chosen for clear visual demonstration."
+    },
+    "balance_staff": {
+      "en": "Balance staff with hairspring collet seat",
+      "descEn": "Steel balance staff with pivots running in the two shock-protected jewel settings and a seat for the hairspring collet. Rotates with the balance wheel."
+    },
+    "double_roller": {
+      "en": "Double roller (impulse table and safety roller)",
+      "descEn": "Two-tier roller on the balance staff: the larger table carries the ruby impulse pin working with the fork horns, while the smaller safety roller works with the guard pin to prevent accidental fork release on impact."
+    },
+    "impulse_jewel": {
+      "en": "Ruby impulse pin (roller jewel)",
+      "descEn": "Cylindrical ruby impulse pin on the balance roller — one of the calibre's 17 jewels. Once per balance pass through its neutral position it enters between the fork horns to transmit the unlocking and impulse action. Shares the balance rotation axis."
+    },
+    "hairspring": {
+      "en": "Hairspring",
+      "descEn": "Fine flat spiral hairspring, anchored at its outer coil in the stud and at its inner coil on the staff collet. Coloured blued steel for legibility and animated with a gentle breathing deformation in time with the balance; its restoring torque sets the oscillation period."
+    },
+    "hairspring_stud": {
+      "en": "Hairspring stud",
+      "descEn": "Brass outer anchor of the hairspring, clamped in the ETACHRON stud carrier (Pos 28-2) on the balance cock."
+    },
+    "regulator_index": {
+      "en": "ETACHRON stud support and regulator index (Pos 28-2…28-4)",
+      "descEn": "Rate regulation assembly of the 6497-1: the ETACHRON stud support (Pos 28-2) allows shifting the hairspring pinning point without removing the balance, while the index arms (Pos 28-3 and 28-4) alter effective hairspring length for fine regulation."
+    },
+    "incabloc_top": {
+      "en": "Upper balance shock setting, Incabloc",
+      "descEn": "Upper shock-absorber jewel setting (Pos 28-5) with its lyre-shaped retaining spring and jewelled chaton: on impact the setting yields and springs back instead of letting the thin balance pivot snap."
+    },
+    "incabloc_bottom": {
+      "en": "Lower balance shock setting (Pos 1-1)",
+      "descEn": "Lower shock-absorbing jewel setting pressed into the main plate (Pos 1-1, shouldered Incabloc). Together with the upper setting it protects the balance pivots against drops."
+    },
+    "train_jewels_plate": {
+      "en": "Four lower train bearing jewels",
+      "descEn": "Four ruby bearing jewels set in the main plate for the pivots of the centre, third, fourth (seconds) and escape wheels."
+    },
+    "train_jewels_bridge": {
+      "en": "Four upper train jewels (centre in barrel bridge + three on train bridge)",
+      "descEn": "Upper ruby bearings of the four train wheels: the centre wheel jewel is set in the barrel bridge, while the third, fourth and escape jewels are in the separate train bridge (Pos 16). Together with the plate jewels these form the 8 train bearing jewels."
+    },
+    "pallet_jewels": {
+      "en": "Two pallet staff jewels",
+      "descEn": "Lower and upper ruby bearings of the pallet fork staff, one in the main plate and one in the pallet bridge."
+    },
+    "balance_jewels": {
+      "en": "Four balance shock-setting jewels",
+      "descEn": "Two rubies in each Incabloc setting: a pierced hole jewel carrying the pivot and a flat cap jewel (endstone) taking end thrust — 4 balance jewels in all. Total jewel accounting of this model: 8 train + 2 pallet staff + 4 balance + 2 ruby pallet stones + 1 roller impulse pin = exactly 17 working jewels. Older non-shock-protected Unitas versions used 15."
+    },
+    "hour_wheel": {
+      "en": "Hour wheel (Pos 29)",
+      "descEn": "Hour wheel with central tube (Pos 29), rotating freely on the cannon pinion tube at one revolution per 12 hours (0.00833°/s) via the 12:1 minute wheel and carrying the hour hand. On the dial side, service starts by removing the hour wheel and cannon pinion."
+    },
+    "cannon_pinion": {
+      "en": "Driver cannon pinion (Pos 24)",
+      "descEn": "Driver cannon pinion with central tube (Pos 24, 'chaussée entraîneuse'), friction-fitted on the extension of the centre wheel arbor on the dial side. Drives the minute hand and, through the minute wheel, the hour wheel."
+    },
+    "dial": {
+      "en": "Dial with small seconds subdial at 9",
+      "descEn": "Light classic dial with Arabic numerals, railway minute track and a subsidiary seconds track at 9 o'clock directly above the fourth wheel arbor. For the 6497 (Lépine tradition in wristwatch layout) small seconds sit at 9 opposite the crown at 3; the sibling 6498 places small seconds at 6."
+    },
+    "hour_hand": {
+      "en": "Hour hand",
+      "descEn": "Hour hand mounted on the hour wheel tube, shown in the classic ~10:10 display pose together with the minute hand, turning once every 12 hours."
+    },
+    "minute_hand": {
+      "en": "Minute hand",
+      "descEn": "Minute hand on the driver cannon pinion, making one turn per hour (0.1°/s) in sync with the centre wheel."
+    },
+    "small_seconds_hand": {
+      "en": "Small seconds hand",
+      "descEn": "Slim hand on the long lower pivot of the fourth (seconds) wheel above the subdial at 9. Turns once a minute (6°/s) with the seconds wheel; at 18,000 vph the real mechanism advances it in five discrete half-beat steps per second."
+    }
+  }
+}

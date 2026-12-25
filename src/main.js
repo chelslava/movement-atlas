@@ -174,6 +174,7 @@ async function bootstrap() {
   const brushed = createBrushedTexture();
   const materialSettings = {
     plate: { color: 0x737f79, metalness: 0.9, roughness: 0.38 },
+    bridge: { color: 0x8a938c, metalness: 0.86, roughness: 0.33 },
     steel: { color: 0x77837f, metalness: 0.94, roughness: 0.3 },
     brass: { color: 0x9c783d, metalness: 0.9, roughness: 0.33 },
     gold: { color: 0xae853a, metalness: 0.91, roughness: 0.28 },
@@ -186,7 +187,7 @@ async function bootstrap() {
   for (const [name, settings] of Object.entries(materialSettings)) {
     materials[name] = new THREE.MeshStandardMaterial({
       ...settings,
-      roughnessMap: name === 'plate' || name === 'steel' ? brushed : null,
+      roughnessMap: name === 'plate' || name === 'steel' || name === 'bridge' ? brushed : null,
       envMapIntensity: 0.85,
       emissive: 0x000000,
       emissiveIntensity: 0,
