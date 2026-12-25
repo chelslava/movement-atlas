@@ -53,6 +53,7 @@ Every model is a reconstruction with its own accuracy notes — see [CREDITS.md]
 The features below are described for Slava 2414, the first model in the atlas.
 
 - **88 selectable objects** in 7 functional groups: plates and bridges (20), winding and barrels (21), gear train (14), escapement (8), balance and hairspring (10), instant calendar (11), dial and hands (4).
+- **Model catalog**: a start page with model cards and previews, a model switcher in the 3D view and shareable `?model=<id>` links.
 - **Exploded view** with a smooth slider from fully assembled to fully disassembled.
 - **Orbit camera**: rotate, zoom, four preset views (volume, movement, dial, side).
 - **Part catalog** with search, descriptions, materials and triangle counts; click a part in the scene or in the list, then focus the camera on it.
@@ -103,20 +104,25 @@ npm run preview   # serves dist/ on http://127.0.0.1:4173/
 
 ## URL parameters
 
+Opening `/` (or `/movement-atlas/` on GitHub Pages) shows the start page with model previews. Opening `?model=<id>` loads a specific caliber; its 3D view also has a model selector and a **Все калибры** link back to the start page.
+
 The scene can be configured through the query string, which is handy for deep links and screenshots.
 
 | Parameter | Example | Effect |
 | --- | --- | --- |
-| `view` | `?view=top` | Camera preset: `iso`, `top`, `dial`, `side` |
-| `explode` | `?explode=0.7` | Explode amount from `0` to `1` |
-| `filter` | `?filter=escapement` | Group: `case`, `winding`, `train`, `escapement`, `balance`, `calendar`, `hands` |
-| `select` | `?select=<part id>` | Select a part by its key from `slava2414_parts.json` |
-| `speed` | `?speed=0.5` | Animation speed multiplier |
-| `pause` | `?pause` | Start paused |
-| `t` | `?t=1.3` | Seek the animation to time `t` (seconds) and render on demand |
-| `capture` | `?capture` | Render on demand only (no animation loop), useful for automated screenshots |
+| `model` | `?model=slava-2414` | Model ID from `public/models/models.json`; omit to open the start page |
+| `view` | `?model=slava-2414&view=top` | Camera preset: `iso`, `top`, `dial`, `side` |
+| `explode` | `?model=slava-2414&explode=0.7` | Explode amount from `0` to `1` |
+| `filter` | `?model=slava-2414&filter=escapement` | Group ID from the model's `parts.json` (`case`, `winding`, `train`, `escapement`, `balance`, `calendar`, `hands` for Slava) |
+| `select` | `?model=slava-2414&select=<part id>` | Select a part by its key from the model's `parts.json` |
+| `speed` | `?model=slava-2414&speed=0.5` | Animation speed multiplier |
+| `pause` | `?model=slava-2414&pause` | Start paused |
+| `t` | `?model=slava-2414&t=1.3` | Seek the animation to time `t` (seconds) and render on demand |
+| `capture` | `?model=slava-2414&capture` | Render on demand only (no animation loop), useful for automated screenshots |
 
-Example: <code>?view=iso&amp;explode=0.8&amp;filter=balance</code>
+Example: <code>?model=slava-2414&amp;view=iso&amp;explode=0.8&amp;filter=balance</code>
+
+**Backward compatibility.** Older Slava 2414 links without `model` still open the model directly whenever the query contains any scene parameter (`view`, `explode`, `filter`, `select`, `speed`, `pause`, `t`, `capture`). For example, `?view=top&explode=0.5` opens Slava 2414. An unknown `model` value shows the start page with a notice instead of failing silently. Query-based routing works on static hosting such as GitHub Pages without server rewrite rules.
 
 ## Deploy to GitHub Pages
 
@@ -159,15 +165,17 @@ Sub-path hosting is supported out of the box: assets are loaded through `import.
 ├── docs/
 │   └── images/                  # screenshots and social preview
 ├── public/
-│   ├── assets/
-│   │   ├── slava2414.glb        # model geometry
-│   │   ├── slava2414_parts.json # descriptions, centres, axes and motion of parts
-│   │   ├── slava2414_dial.png   # dial texture
-│   │   └── slava2414_date.png   # date ring texture
+│   ├── models/
+│   │   ├── models.json          # catalog manifest (relative paths)
+│   │   └── slava-2414/
+│   │       ├── model.glb        # model geometry (textures embedded)
+│   │       ├── parts.json       # descriptions, centres, axes and motion of parts
+│   │       └── preview.webp     # model card preview
 │   ├── draco/                   # local Draco decoder
 │   └── fonts/                   # local Noto fonts
 ├── src/
 │   ├── main.js                  # scene, asset loading, main loop
+│   ├── catalog.js               # manifest, routing, relative URLs, start page
 │   ├── movement.js              # movement kinematics
 │   ├── explode.js               # exploded view
 │   ├── picking.js               # object picking
@@ -185,13 +193,13 @@ Sub-path hosting is supported out of the box: assets are loaded through `import.
 └── README.ru.md                 # Русский
 ```
 
-The ready-made model assets are already in `public/assets/`, so **Blender is not needed to build the site**. Regenerating the model is a separate task for a Blender environment with Pillow installed; it overwrites the GLB, JSON and textures in `public/assets/`.
+The ready-made model assets are already in `public/models/`, so **Blender is not needed to build the site**. Regenerating Slava 2414 is a separate task for a Blender environment with Pillow installed: `src/model_slava2414.py` writes `public/models/slava-2414/model.glb` and `parts.json` (textures are created in a temporary directory, embedded in the GLB and removed).
 
 ## Adding more models
 
-The current release is **single-model**: `src/main.js` loads Slava 2414 directly. To add a second model without duplicating the site, move models into a catalog with a manifest and add a model switcher to the UI.
+The site is driven by `public/models/models.json`. Adding a caliber means adding a folder under `public/models/` and one entry to the manifest — the start page card, the model switcher, the route `?model=<id>`, the group filters and the **About** dialog are built from that entry and `parts.json`.
 
-Recommended layout:
+Layout:
 
 ```text
 public/models/
@@ -206,55 +214,60 @@ public/models/
     └── preview.webp
 ```
 
-Example `models.json`:
+Example `models.json` entry (the `models` array holds every model; `defaultModel` receives legacy Slava 2414 links):
 
 ```json
 {
+  "version": 1,
+  "defaultModel": "slava-2414",
   "models": [
-    {
-      "id": "slava-2414",
-      "title": "Slava 2414",
-      "model": "models/slava-2414/model.glb",
-      "parts": "models/slava-2414/parts.json",
-      "preview": "models/slava-2414/preview.webp"
-    },
     {
       "id": "another-caliber",
       "title": "Another caliber",
+      "shortTitle": "AC 100",
+      "overline": "ANOTHER · MECHANICS IN DETAIL",
+      "subtitle": "Interactive movement breakdown",
+      "description": "Short description for the start-page card.",
       "model": "models/another-caliber/model.glb",
       "parts": "models/another-caliber/parts.json",
-      "preview": "models/another-caliber/preview.webp"
+      "preview": "models/another-caliber/preview.webp",
+      "partsCount": 100,
+      "tags": ["28 mm", "25 jewels", "Automatic"],
+      "about": {
+        "heading": "Another caliber — visual reconstruction",
+        "summary": "Overview shown at the top of the About dialog.",
+        "facts": [{ "value": "28 mm", "label": "movement diameter" }],
+        "sections": [{ "title": "Accuracy", "text": "Sources, assumptions and kinematics notes." }],
+        "links": [{ "label": "Reference", "url": "https://example.org/reference" }]
+      }
     }
   ]
 }
 ```
 
-Manifest paths must be relative, without a leading `/`, and prefixed with the base URL at load time:
-
-```js
-const baseUrl = import.meta.env.BASE_URL;
-const manifest = await fetch(`${baseUrl}models/models.json`).then(response => response.json());
-const entry = manifest.models[0];
-const modelUrl = `${baseUrl}${entry.model}`;
-const partsUrl = `${baseUrl}${entry.parts}`;
-```
+- **Required manifest fields:** `id` (unique URL-safe slug), `title`, `model`, `parts`, `preview`. The other fields are optional presentation metadata (`partsCount` is also used for the loading/card counters). `about.facts`, `about.sections` and `about.links` may be omitted or left empty.
+- **Paths and `BASE_URL`:** paths in `models.json` are relative to the site root and must not start with `/`. `assetUrl()` in `src/catalog.js` prefixes them with `import.meta.env.BASE_URL` (including the Draco decoder and preview images). Do not hard-code `/models/...` or `public/...` URLs in JavaScript.
+- **Routing:** `?model=<id>` opens a model and preserves scene parameters such as `view`, `explode`, `filter`, `select`, `speed`, `pause`, `t` and `capture` in shared links. The start-page links and the model `<select>` navigate to a clean `?model=<id>` URL so a part key from one caliber is never applied to another. Switching models performs a normal page navigation, keeping WebGL state clean and browser Back/Forward working on static hosting.
+- **Filters and controls:** functional groups are read from `group` and `groupRu` in `parts.json` (common group IDs keep their usual order; new groups follow). The **Date +1** button appears automatically only when at least one part has motion type `date`.
 
 ### Requirements for a new model
 
 1. **Matching names.** The name of every selectable GLB node must match a key in the `parts` object of the corresponding JSON.
-2. **Part metadata.** The existing renderer needs the fields `ru`, `desc`, `material`, `group`, `groupRu`, `motion`, `center`, `axis`, `explodeRank`, `tris` and `size`. The JSON root contains `meta` and `parts`.
+2. **Part metadata.** The renderer needs the fields `ru`, `desc`, `material`, `group`, `groupRu`, `motion`, `center`, `axis`, `explodeRank`, `tris` and `size`. The JSON root contains `meta` and `parts`. Generate GLB and JSON with a script rather than editing generated files by hand; for Slava 2414 run Blender with `src/model_slava2414.py`.
 3. **Coordinates.** `center` is given in Three.js coordinates as `[x, y, z]`; the existing generator converts from Blender to Three.js as `[x, z, -y]`.
 4. **Materials.** Use the existing material keys or extend `materialSettings` in `src/main.js`.
 5. **Kinematics.** Supported motion types are `spin`, `osc`, `step`, `breathe`, `date` and `static`. New operating principles need their own logic.
-6. **Self-contained.** The model, textures, descriptions and preview must live in the repository — no temporary links or resources that require authorization.
-7. **Size.** Check GLB and texture sizes before committing. If the repository grows significantly, optimize geometry and images; GitHub Pages is not a file store for heavy source files.
+6. **Preview.** Save a clean render (no UI panels needed, 16:9 such as 960×540) as `preview.webp` in the model folder; it is loaded from the manifest just like the GLB.
+7. **Self-contained.** The model, textures, descriptions and preview must live in the repository — no temporary links or resources that require authorization.
+8. **Size.** Check GLB and texture sizes before committing. If the repository grows significantly, optimize geometry and images; GitHub Pages is not a file store for heavy source files.
 
-After wiring a new model, verify the number of loaded parts, rotation centres, exploding, picking and that the console is free of errors. If the reconstruction accuracy differs, state that in the model metadata and in `CREDITS.md`.
+After wiring a new model, verify its card preview, `?model=<id>` deep link, model switcher, number of loaded parts, rotation centres, exploding, picking and that the console is free of errors. If the reconstruction accuracy differs, state that in the model metadata and in `CREDITS.md`.
 
 ## Roadmap
 
 - [x] Slava 2414 — first model
-- [ ] Next steps in [ROADMAP.md](ROADMAP.md): catalog infrastructure and English i18n ([#7](../../issues/7), [#8](../../issues/8)), then new calibers in order of fame and CAD availability — Слава 2428 ([#12](../../issues/12)), ETA/Unitas 6497 ([#9](../../issues/9)), ETA 2824-2 ([#10](../../issues/10)), Valjoux 7750 ([#11](../../issues/11)), Молния 3602 ([#13](../../issues/13)), Восток 2416 ([#14](../../issues/14)), Полёт 2609 ([#15](../../issues/15))
+- [x] Catalog infrastructure ([#7](../../issues/7)) — `public/models/`, manifest, start page, switcher and model links
+- [ ] Next step in [ROADMAP.md](ROADMAP.md): English i18n ([#8](../../issues/8)), then new calibers in order of fame and CAD availability — Слава 2428 ([#12](../../issues/12)), ETA/Unitas 6497 ([#9](../../issues/9)), ETA 2824-2 ([#10](../../issues/10)), Valjoux 7750 ([#11](../../issues/11)), Молния 3602 ([#13](../../issues/13)), Восток 2416 ([#14](../../issues/14)), Полёт 2609 ([#15](../../issues/15))
 
 Suggestions for other calibers are welcome via an [issue](../../issues/new/choose).
 
@@ -268,10 +281,12 @@ npm run preview
 
 Then check that:
 
-- the model and all 88 parts load;
+- the start page shows model previews, and cards open `?model=slava-2414`;
+- the model and all 88 parts load; the model selector and **Все калибры** link work;
+- legacy links such as `/?view=top&explode=0.5` still open Slava 2414;
 - camera rotation, exploding, part selection and animation controls work;
-- DevTools shows no console errors and no 404 responses for the GLB, JSON, Draco or fonts;
-- after publishing, the page survives a normal refresh at `/movement-atlas/`.
+- DevTools shows no console errors and no 404 responses for the manifest, preview, GLB, JSON, Draco or fonts;
+- after publishing, both `/movement-atlas/` and `/movement-atlas/?model=slava-2414` survive a normal refresh.
 
 ## Contributing
 

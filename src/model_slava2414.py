@@ -2,11 +2,14 @@ import bpy
 import math
 import json
 import os
+import shutil
+import tempfile
 from mathutils import Matrix
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'public', 'assets')
+OUT = os.path.join(ROOT, 'public', 'models', 'slava-2414')
+TEXTURE_DIR = tempfile.mkdtemp(prefix='slava2414_textures_')
 os.makedirs(OUT, exist_ok=True)
 S = 4.2  # display units per actual millimetre; proportions remain 1:1
 DIAMETER = 24.0
@@ -78,7 +81,7 @@ def make_dial_texture():
     centered_text(d, (c, 1320), '21 КАМЕНЬ', text_font(FONT_SANS, 34), (45,49,45))
     centered_text(d, (c, 1790), 'СДЕЛАНО В РОССИИ', text_font(FONT_SANS, 29), (45,49,45))
     d.rectangle((1515, 949, 1695, 1099), fill=(30,34,31))
-    path = os.path.join(OUT, 'slava2414_dial.png')
+    path = os.path.join(TEXTURE_DIR, 'dial.png')
     im.save(path)
     return path
 
@@ -94,7 +97,7 @@ def make_date_texture():
         x, y = c + 630*math.sin(a), c - 630*math.cos(a)
         # Each numeral is pre-oriented so it is upright when it reaches the 3 o'clock window.
         centered_rotated_text(im, (x,y), str(value), font, (25,29,27), math.degrees(window_angle-a))
-    path = os.path.join(OUT, 'slava2414_date.png')
+    path = os.path.join(TEXTURE_DIR, 'date.png')
     im.save(path)
     return path
 
@@ -507,7 +510,7 @@ register(plate_details,'plate_recesses','Технологические углу
 
 # Export and metadata.
 bpy.ops.object.select_all(action='SELECT')
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,'slava2414.glb'),export_format='GLB',export_apply=True,export_yup=True,export_materials='EXPORT')
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,'model.glb'),export_format='GLB',export_apply=True,export_yup=True,export_materials='EXPORT')
 meta={
     'meta':{
         'title':'Слава 2414 — визуальная реконструкция по фотографиям',
@@ -522,7 +525,8 @@ meta={
         'axisAccounting':'16 осей вращения: две барабанные, заводное передаточное колесо, суммирующий и передаточный трибы, заводной триб, ведущее, промежуточное, секундное и анкерное колёса, вилка, баланс, заводной вал, вексельное, переводное и командное колёса. Четыре неподвижные оси рычагов: переводной рычаг, градусник, переключатель и фиксатор дат. Минутный триб и часовое колесо имеют центральные трубки; числовое кольцо отдельной оси не имеет.',
         'sources':['https://17jewels.info/movements/s/slava/slava-2414/','https://mysku.club/blog/diy/81961.html','http://book-online.com.ua/read.php?book=1096&page=12','https://chasogolik.ru/slava-2414/','https://www.elremont.ru/clock/clock_rem6.php']
     },'parts':PARTS}
-with open(os.path.join(OUT,'slava2414_parts.json'),'w',encoding='utf-8') as f:
+with open(os.path.join(OUT,'parts.json'),'w',encoding='utf-8') as f:
     json.dump(meta,f,ensure_ascii=False,indent=2)
+shutil.rmtree(TEXTURE_DIR, ignore_errors=True)
 print('SLAVA_2414_PARTS',len(PARTS),'TRIS',meta['meta']['totalTris'])
-print('EXPORTED',os.path.join(OUT,'slava2414.glb'))
+print('EXPORTED',os.path.join(OUT,'model.glb'))

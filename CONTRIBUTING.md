@@ -14,7 +14,7 @@ Use the [issue templates](../../issues/new/choose). For a bug please include you
 
 ### Improving accuracy
 
-The model is a reconstruction (see [CREDITS.md](CREDITS.md)). If you have photographs, a kinematic diagram or documentation that contradicts a part's shape, tooth count or description, open an issue with a link or an attached image and name the part (its key from `public/assets/slava2414_parts.json`).
+The model is a reconstruction (see [CREDITS.md](CREDITS.md)). If you have photographs, a kinematic diagram or documentation that contradicts a part's shape, tooth count or description, open an issue with a link or an attached image and name the part (its key from `public/models/slava-2414/parts.json`).
 
 ### Development setup
 
@@ -36,7 +36,7 @@ npm run preview
 - Do not commit `dist/` or `node_modules/`.
 - Keep the site self-contained: no external CDNs, fonts or runtime requests.
 - Mind the repository size: check GLB and texture sizes before committing.
-- Changes to `public/assets/` (GLB, JSON, textures) should be regenerated from `src/model_slava2414.py` rather than edited by hand, and the generator change should be part of the same pull request.
+- Files in `public/models/<id>/` (`model.glb`, `parts.json`) should be generated rather than edited by hand. For Slava 2414, regenerate them from `src/model_slava2414.py` and include the generator change in the same pull request. Add the model card and paths to `public/models/models.json` using relative paths.
 - If you change visible text, update both languages in the documentation (`README.md` and `README.ru.md`).
 
 ---
@@ -51,7 +51,7 @@ npm run preview
 
 ### Повышение точности
 
-Модель — реконструкция (см. [CREDITS.md](CREDITS.md)). Если у вас есть фотографии, кинематическая схема или документация, противоречащие форме детали, числу зубьев или описанию, создайте issue со ссылкой или изображением и назовите деталь (её ключ из `public/assets/slava2414_parts.json`).
+Модель — реконструкция (см. [CREDITS.md](CREDITS.md)). Если у вас есть фотографии, кинематическая схема или документация, противоречащие форме детали, числу зубьев или описанию, создайте issue со ссылкой или изображением и назовите деталь (её ключ из `public/models/slava-2414/parts.json`).
 
 ### Настройка окружения
 
@@ -73,5 +73,5 @@ npm run preview
 - Не добавляйте в коммиты `dist/` и `node_modules/`.
 - Сайт должен оставаться автономным: без внешних CDN, шрифтов и сетевых запросов во время работы.
 - Следите за размером репозитория: проверяйте размер GLB и текстур до коммита.
-- Файлы в `public/assets/` (GLB, JSON, текстуры) следует пересоздавать из `src/model_slava2414.py`, а не править вручную; изменение генератора должно быть в том же pull request.
+- Файлы в `public/models/<id>/` (`model.glb`, `parts.json`) должны создаваться генератором, а не правиться вручную. Для Слава 2414 их пересоздаёт `src/model_slava2414.py`, и изменение генератора должно быть в том же pull request. Карточку модели и пути добавляйте в `public/models/models.json`, используя относительные пути.
 - При изменении видимых текстов обновляйте документацию на обоих языках (`README.md` и `README.ru.md`).

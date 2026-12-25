@@ -4,24 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a18">
-  <meta name="description" content="Интерактивная 3D-реконструкция калибра Слава 2414: 88 деталей, два барабана, мгновенный календарь и баланс 18 000 полуколебаний в час.">
-  <title>Слава 2414 — интерактивный разбор калибра</title>
+  <meta name="description" content="Movement Atlas — интерактивные 3D-разборки механических часовых калибров в браузере.">
+  <title>Атлас механизмов — интерактивные 3D-разборки калибров</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101a18'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23c34a40' stroke-width='3'/%3E%3Cpath d='M32 17v15l10 7' fill='none' stroke='%23e8e4d8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-  <div id="app" role="application" aria-label="Интерактивная трёхмерная реконструкция часового калибра Слава 2414"></div>
+  <div id="app" role="application" aria-label="Интерактивная трёхмерная реконструкция часового калибра"></div>
 
   <div id="loading" aria-live="polite">
     <div class="loading-watch" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p>Собираем калибр 2414</p>
-    <small>88 деталей · локальная 3D-модель</small>
+    <p id="loading-title">Загружаем атлас</p>
+    <small id="loading-subtitle">Локальные 3D-модели</small>
   </div>
+
+  <main id="catalog-page" class="catalog-page" hidden>
+    <header class="catalog-hero">
+      <p class="catalog-eyebrow">MOVEMENT ATLAS · АТЛАС МЕХАНИЗМОВ</p>
+      <h1>Часовые механизмы <em>изнутри</em></h1>
+      <p class="catalog-lead">Интерактивные 3D-разборки калибров: вращайте модель, разбирайте её по слоям, выбирайте детали и наблюдайте работу механизма.</p>
+    </header>
+    <p id="catalog-notice" class="catalog-notice" role="status" hidden></p>
+    <section class="catalog-section" aria-labelledby="catalog-models-title">
+      <div class="catalog-section-heading">
+        <h2 id="catalog-models-title">Доступные калибры</h2>
+        <span id="catalog-models-count"></span>
+      </div>
+      <div id="model-grid" class="model-grid"></div>
+    </section>
+    <footer class="catalog-footer">
+      <span>Локальные 3D-модели · работа без внешних сервисов</span>
+      <span>Визуальная и кинематическая реконструкция, не заводской CAD</span>
+    </footer>
+  </main>
 
   <header class="brand panel">
     <div class="brand-copy">
-      <p class="brand-overline">СЛАВА · МЕХАНИКА В ДЕТАЛЯХ</p>
-      <h1>2414</h1>
-      <p class="brand-subtitle">Интерактивный разбор калибра</p>
+      <p class="brand-overline" id="brand-overline">МЕХАНИКА В ДЕТАЛЯХ</p>
+      <h1 id="brand-title">Калибр</h1>
+      <p class="brand-subtitle" id="brand-subtitle">Интерактивный разбор калибра</p>
     </div>
     <div class="live-state" title="Состояние анимации">
       <span id="movement-dot"></span>
@@ -29,35 +49,31 @@
     </div>
   </header>
 
-  <nav class="view-nav panel" aria-label="Ракурс модели">
+  <nav class="view-nav panel" aria-label="Ракурс модели и выбор калибра">
+    <label class="model-switcher">
+      <span class="visually-hidden">Калибр</span>
+      <select id="model-select" aria-label="Выбор калибра"></select>
+    </label>
     <div class="view-buttons">
       <button type="button" data-view="iso" class="on" aria-pressed="true">Объём</button>
       <button type="button" data-view="top" aria-pressed="false">Механизм</button>
       <button type="button" data-view="dial" aria-pressed="false">Циферблат</button>
       <button type="button" data-view="side" aria-pressed="false">Сбоку</button>
     </div>
+    <a id="catalog-link" class="catalog-link" href="./">Все калибры</a>
     <button type="button" id="about-button" class="about-button">О модели</button>
   </nav>
 
   <aside class="filter-panel panel" aria-label="Фильтр по узлам">
     <p class="panel-label">УЗЛЫ МЕХАНИЗМА</p>
-    <div class="filter-list">
-      <button type="button" data-group-filter="all" class="on" aria-pressed="true"><span>Весь механизм</span><b>88</b></button>
-      <button type="button" data-group-filter="case" aria-pressed="false"><span>Платины и мосты</span><b></b></button>
-      <button type="button" data-group-filter="winding" aria-pressed="false"><span>Завод и барабаны</span><b></b></button>
-      <button type="button" data-group-filter="train" aria-pressed="false"><span>Колёсная система</span><b></b></button>
-      <button type="button" data-group-filter="escapement" aria-pressed="false"><span>Анкерный узел</span><b></b></button>
-      <button type="button" data-group-filter="balance" aria-pressed="false"><span>Баланс и спираль</span><b></b></button>
-      <button type="button" data-group-filter="calendar" aria-pressed="false"><span>Мгновенный календарь</span><b></b></button>
-      <button type="button" data-group-filter="hands" aria-pressed="false"><span>Циферблат и стрелки</span><b></b></button>
-    </div>
+    <div class="filter-list" id="filter-list"></div>
     <p class="filter-note">Остальные детали останутся полупрозрачными.</p>
   </aside>
 
   <aside id="inspector" class="inspector panel" aria-label="Каталог и описание деталей">
     <div class="inspector-heading">
       <div>
-        <p class="panel-label" id="catalog-count">КАТАЛОГ · 88 ДЕТАЛЕЙ</p>
+        <p class="panel-label" id="catalog-count">КАТАЛОГ</p>
         <h2>Устройство</h2>
       </div>
       <button type="button" id="close-inspector" class="close-button" aria-label="Скрыть каталог">×</button>
@@ -80,7 +96,7 @@
     <p id="no-results" class="no-results" hidden>По вашему запросу ничего не найдено.</p>
   </aside>
 
-  <button type="button" id="open-inspector" class="open-inspector panel">Детали <span>88</span></button>
+  <button type="button" id="open-inspector" class="open-inspector panel">Детали <span></span></button>
 
   <div class="scene-readout" aria-live="polite">
     <span id="assembly-state">Собрано</span>
@@ -96,7 +112,7 @@
           <output id="explode-value" for="explode">0%</output>
           <span>Разборка</span>
         </div>
-        <input id="explode" type="range" min="0" max="1" step="0.001" value="0" aria-label="Степень разборки механизма">
+        <input id="explode" type="range" min="0" max="1" step="0.001" value="0" aria-label="Степень разнесения механизма">
       </div>
     </div>
     <div class="transport-row">
@@ -115,16 +131,7 @@
         </select>
       </label>
       <label class="mobile-filter-field">Узел
-        <select id="mobile-filter">
-          <option value="all">Весь механизм</option>
-          <option value="case">Платины и мосты</option>
-          <option value="winding">Завод и барабаны</option>
-          <option value="train">Колёсная система</option>
-          <option value="escapement">Анкерный узел</option>
-          <option value="balance">Баланс и спираль</option>
-          <option value="calendar">Мгновенный календарь</option>
-          <option value="hands">Циферблат и стрелки</option>
-        </select>
+        <select id="mobile-filter"></select>
       </label>
       <button type="button" id="reset">Сбросить</button>
     </div>
@@ -135,24 +142,15 @@
     <div class="dialog-heading">
       <div>
         <p class="panel-label">О 3D-МОДЕЛИ</p>
-        <h2>Слава 2414 — визуальная реконструкция</h2>
+        <h2 id="about-title">Модель калибра</h2>
       </div>
       <button type="button" data-close-dialog class="close-button" aria-label="Закрыть">×</button>
     </div>
-    <p>Оригинальная параметрическая модель воспроизводит характерную компоновку калибра: два заводных барабана, совместно передающих усилие на суммирующий триб, центральную секундную стрелку, швейцарский анкерный спуск и мгновенный календарь с 31 положением. Ручной завод и ремонтуар показаны отдельными деталями.</p>
-    <div class="about-facts">
-      <div><strong>24 мм</strong><span>диаметр платины</span></div>
-      <div><strong>21</strong><span>рубиновый камень</span></div>
-      <div><strong>18 000</strong><span>полуколебаний в час</span></div>
-    </div>
-    <p>В каталоге — <strong id="about-parts">88</strong> выбираемых объектов в <strong id="about-groups">7</strong> функциональных узлах. Баланс и вилка анимируются с частотой 2,5 Гц; анкерное колесо делает полушаг 12° пять раз в секунду, секундная ось — 6°/с. Кнопка «Дата +1» показывает мгновенное переключение на 1/31 оборота. Остальные скорости вращения предназначены для наглядной демонстрации.</p>
-    <h3>Что проверено в анкерном узле</h3>
-    <p>Вилка качается вокруг собственной оси между камнем платины и камнем отдельного двухвинтового моста. Входная и выходная паллеты по очереди запирают анкерное колесо; их одновременный контакт допускается только в короткой переходной фазе. Рожки работают с эллипсом двойного ролика, предохранительный штифт — с малым роликом, а банкинговые штифты ограничивают качание. Расчёт полного цикла подтвердил чередование паллет и контакт эллипса при разблокировке; оси и ролики не имеют недопустимых пересечений. Секундная ось соосна стрелке и свободно проходит через полые стрелочные колёса.</p>
-    <h3>Проверка осей и опор</h3>
-    <p>В сцене представлены 16 осей вращения и четыре неподвижные оси рычагов. Добавлены оси заводного передаточного колеса, заводного триба, вексельного и переводного колёс, общая ось командного колеса и кулачка календаря, а также оси переводного рычага, градусника, переключателя и фиксатора дат. Центры осей совпадают с центрами соответствующих колёс; проход через платины и мосты проверен расчётом пересечений. Минутный триб и часовое колесо используют центральные трубки, числовое кольцо отдельной оси не имеет.</p>
-    <h3>Точность и источники</h3>
-    <p>Габарит, узлы и компоновка реконструированы по фотографиям разборки, кинематической схеме и техническим описаниям. Числа зубьев части колёс, мелкие размеры и рабочие углы паллет выбраны для механически согласованной демонстрации. Это не заводской CAD, не производственная модель и не ремонтная размерная цепочка.</p>
-    <p class="dialog-links"><a href="https://17jewels.info/movements/s/slava/slava-2414/" target="_blank" rel="noreferrer">Архив 17jewels</a><a href="https://mysku.club/blog/diy/81961.html" target="_blank" rel="noreferrer">Фоторазбор 2414</a><a href="http://book-online.com.ua/read.php?book=1096&amp;page=12" target="_blank" rel="noreferrer">Кинематическая схема</a><a href="https://chasogolik.ru/slava-2414/" target="_blank" rel="noreferrer">Описание калибра</a><a href="https://www.elremont.ru/clock/clock_rem6.php" target="_blank" rel="noreferrer">Устройство календаря</a></p>
+    <p id="about-summary"></p>
+    <div class="about-facts" id="about-facts"></div>
+    <p id="about-catalog-summary"></p>
+    <div id="about-sections"></div>
+    <p class="dialog-links" id="about-links"></p>
     <p class="render-stats" id="render-stats"></p>
   </dialog>
 
