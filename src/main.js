@@ -8,12 +8,39 @@ import { Movement } from './movement.js';
 import { Explode } from './explode.js';
 import { Picking } from './picking.js';
 import { UI } from './ui.js';
+import { assetUrl, fetchManifest, formatPartsCount, renderCatalog, resolveRoute } from './catalog.js';
 
 const query = new URLSearchParams(location.search);
 const captureMode = query.has('capture') || query.has('t');
-const baseUrl = import.meta.env.BASE_URL;
 
 async function bootstrap() {
+  const manifest = await fetchManifest();
+  const route = resolveRoute(manifest);
+  const loading = document.getElementById('loading');
+
+  if (route.mode === 'catalog') {
+    renderCatalog(manifest, route.missingModel);
+    document.title = 'Атлас механизмов — интерактивные 3D-разборки калибров';
+    loading.remove();
+    window.__manifest = manifest;
+    window.__ready = true;
+    window.__CATALOG_READY__ = true;
+    return;
+  }
+
+  const modelEntry = route.model;
+  document.body.dataset.route = 'model';
+  document.body.dataset.model = modelEntry.id;
+  document.title = `${modelEntry.title} — интерактивный разбор калибра`;
+  document.querySelector('meta[name="description"]').setAttribute('content', modelEntry.description || document.title);
+  document.getElementById('brand-overline').textContent = modelEntry.overline || 'МЕХАНИКА В ДЕТАЛЯХ';
+  document.getElementById('brand-title').textContent = modelEntry.shortTitle || modelEntry.title;
+  document.getElementById('brand-subtitle').textContent = modelEntry.subtitle || 'Интерактивный разбор калибра';
+  document.getElementById('loading-title').textContent = `Собираем ${modelEntry.title}`;
+  document.getElementById('loading-subtitle').textContent = modelEntry.partsCount
+    ? `${formatPartsCount(modelEntry.partsCount)} · локальная 3D-модель`
+    : 'Локальная 3D-модель';
+
   const app = document.getElementById('app');
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -26,7 +53,7 @@ async function bootstrap() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.82;
   app.appendChild(renderer.domElement);
-  renderer.domElement.setAttribute('aria-label', '3D-модель: перетаскивайте для вращения, нажимайте на детали для выбора');
+  renderer.domElement.setAttribute('aria-label', `3D-модель ${modelEntry.title}: перетаскивайте для вращения, нажимайте на детали для выбора`);
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b1211);
@@ -85,11 +112,11 @@ async function bootstrap() {
   scene.add(contactShadow);
 
   const [partsResponse, gltf] = await Promise.all([
-    fetch(`${baseUrl}assets/slava2414_parts.json`),
+    fetch(assetUrl(modelEntry.parts)),
     new Promise((resolve, reject) => {
-      const draco = new DRACOLoader().setDecoderPath(`${baseUrl}draco/`);
+      const draco = new DRACOLoader().setDecoderPath(assetUrl('draco/'));
       const loader = new GLTFLoader().setDRACOLoader(draco);
-      loader.load(`${baseUrl}assets/slava2414.glb`, result => {
+      loader.load(assetUrl(modelEntry.model), result => {
         draco.dispose();
         resolve(result);
       }, undefined, reject);
@@ -258,12 +285,30 @@ async function bootstrap() {
   let fpsStart = performance.now();
   let drawing = false;
 
+  const groupMap = new Map();
+  for (const { meta } of partNodes.values()) {
+    if (!groupMap.has(meta.group)) groupMap.set(meta.group, meta.groupRu);
+  }
+  const preferredGroupOrder = ['case', 'winding', 'train', 'escapement', 'balance', 'calendar', 'hands'];
+  const orderedGroups = [...groupMap].sort(([a], [b]) => {
+    const ai = preferredGroupOrder.indexOf(a);
+    const bi = preferredGroupOrder.indexOf(b);
+    return (ai === -1 ? preferredGroupOrder.length : ai) - (bi === -1 ? preferredGroupOrder.length : bi);
+  });
+  const groups = [
+    { id: 'all', label: 'Весь механизм' },
+    ...orderedGroups.map(([id, label]) => ({ id, label })),
+  ];
+
   ui = new UI({
     movement,
     explode,
     partNodes,
     picking,
     cameraAPI,
+    manifest,
+    model: modelEntry,
+    groups,
     onExplode: updateExplodeCamera,
     getStats: () => ({
       calls: renderer.info.render.calls,
@@ -374,7 +419,8 @@ async function bootstrap() {
   cameraAPI.setView(query.get('view') || 'iso');
 
   draw();
-  const loading = document.getElementById('loading');
+  window.__manifest = manifest;
+  window.__model = modelEntry;
   loading.style.opacity = '0';
   setTimeout(() => loading.remove(), 320);
   window.__SCENE_READY__ = true;
@@ -383,6 +429,7 @@ async function bootstrap() {
 bootstrap().catch(error => {
   console.error(error);
   const loading = document.getElementById('loading');
-  loading.innerHTML = '<p>Не удалось загрузить модель</p><div id="load-error">Проверьте соединение и попробуйте ещё раз.</div><button type="button" id="retry-load">Повторить</button>';
+  loading.style.opacity = '1';
+  loading.innerHTML = '<p>Не удалось загрузить данные</p><div id="load-error">Проверьте соединение и попробуйте ещё раз.</div><button type="button" id="retry-load">Повторить</button>';
   document.getElementById('retry-load').addEventListener('click', () => location.reload());
 });

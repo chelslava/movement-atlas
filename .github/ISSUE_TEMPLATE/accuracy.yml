@@ -5,7 +5,7 @@ body:
   - type: input
     id: part
     attributes:
-      label: Part (key from slava2414_parts.json) / Деталь (ключ из slava2414_parts.json)
+      label: Part (key from public/models/<id>/parts.json) / Деталь (ключ из public/models/<id>/parts.json)
       placeholder: balance_wheel
     validations:
       required: true

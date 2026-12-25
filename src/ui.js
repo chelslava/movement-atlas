@@ -1,21 +1,16 @@
-const GROUPS = {
-  all: 'Весь механизм',
-  case: 'Платины и мосты',
-  winding: 'Завод и барабаны',
-  train: 'Колёсная система',
-  escapement: 'Анкерный узел',
-  balance: 'Баланс и спираль',
-  hands: 'Циферблат и стрелки',
-  calendar: 'Мгновенный календарь',
-};
+import { formatPartsCount, modelHref } from './catalog.js';
 
 export class UI {
-  constructor({ movement, explode, partNodes, picking, cameraAPI, getStats, onExplode }) {
+  constructor({ movement, explode, partNodes, picking, cameraAPI, manifest, model, groups, getStats, onExplode }) {
     this.movement = movement;
     this.explode = explode;
     this.nodes = partNodes;
     this.picking = picking;
     this.cameraAPI = cameraAPI;
+    this.manifest = manifest || { models: [model] };
+    this.model = model;
+    this.groups = groups || [{ id: 'all', label: 'Весь механизм' }];
+    this.groupLabels = new Map(this.groups.map(group => [group.id, group.label]));
     this.getStats = getStats;
     this.onExplode = onExplode;
     this.activeGroup = 'all';
@@ -30,11 +25,13 @@ export class UI {
     this.mobileFilter = document.getElementById('mobile-filter');
     this.toastTimer = null;
 
+    this.configureModel();
+    this.buildGroupFilters();
     this.buildPartList();
-    document.getElementById('catalog-count').textContent = `КАТАЛОГ · ${this.nodes.size} ДЕТАЛЕЙ`;
+    document.getElementById('catalog-count').textContent = `КАТАЛОГ · ${formatPartsCount(this.nodes.size).toUpperCase()}`;
     document.querySelector('#open-inspector span').textContent = String(this.nodes.size);
-    document.getElementById('about-parts').textContent = String(this.nodes.size);
-    document.getElementById('about-groups').textContent = String(Object.keys(GROUPS).length - 1);
+    const hasDate = [...this.nodes.values()].some(node => node.meta.motion?.type === 'date');
+    document.getElementById('date-step').hidden = !hasDate;
     this.bindTransport();
     this.bindFilters();
     this.bindInspector();
@@ -58,6 +55,92 @@ export class UI {
     this.picking.onClear = () => this.resetSelection();
     this.updatePlayButton();
     this.explode.set(0);
+  }
+
+  configureModel() {
+    const modelSelect = document.getElementById('model-select');
+    modelSelect.replaceChildren();
+    for (const entry of this.manifest.models) {
+      const option = document.createElement('option');
+      option.value = entry.id;
+      option.textContent = entry.title;
+      modelSelect.appendChild(option);
+    }
+    modelSelect.value = this.model.id;
+    modelSelect.addEventListener('change', () => {
+      if (modelSelect.value && modelSelect.value !== this.model.id) {
+        location.assign(modelHref(modelSelect.value));
+      }
+    });
+    document.getElementById('catalog-link').href = modelHref(null);
+
+    const about = this.model.about || {};
+    document.getElementById('about-title').textContent = about.heading || `${this.model.title} — визуальная реконструкция`;
+    document.getElementById('about-summary').textContent = about.summary || this.model.description || '';
+
+    const facts = document.getElementById('about-facts');
+    facts.replaceChildren();
+    facts.hidden = !(about.facts || []).length;
+    for (const fact of about.facts || []) {
+      const item = document.createElement('div');
+      const value = document.createElement('strong');
+      const label = document.createElement('span');
+      value.textContent = fact.value;
+      label.textContent = fact.label;
+      item.append(value, label);
+      facts.appendChild(item);
+    }
+
+    document.getElementById('about-catalog-summary').textContent =
+      `В модели ${formatPartsCount(this.nodes.size)}. Они объединены в функциональные узлы — фильтры доступны на панели узлов и в нижней панели управления.`;
+
+    const sections = document.getElementById('about-sections');
+    sections.replaceChildren();
+    for (const section of about.sections || []) {
+      const block = document.createElement('section');
+      block.className = 'about-section';
+      const heading = document.createElement('h3');
+      const text = document.createElement('p');
+      heading.textContent = section.title;
+      text.textContent = section.text;
+      block.append(heading, text);
+      sections.appendChild(block);
+    }
+
+    const links = document.getElementById('about-links');
+    links.replaceChildren();
+    links.hidden = !(about.links || []).length;
+    for (const link of about.links || []) {
+      const anchor = document.createElement('a');
+      anchor.href = link.url;
+      anchor.target = '_blank';
+      anchor.rel = 'noreferrer';
+      anchor.textContent = link.label;
+      links.appendChild(anchor);
+    }
+  }
+
+  buildGroupFilters() {
+    const list = document.getElementById('filter-list');
+    list.replaceChildren();
+    this.mobileFilter.replaceChildren();
+    for (const group of this.groups) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.groupFilter = group.id;
+      button.setAttribute('aria-pressed', String(group.id === 'all'));
+      if (group.id === 'all') button.classList.add('on');
+      const label = document.createElement('span');
+      const count = document.createElement('b');
+      label.textContent = group.label;
+      button.append(label, count);
+      list.appendChild(button);
+
+      const option = document.createElement('option');
+      option.value = group.id;
+      option.textContent = group.label;
+      this.mobileFilter.appendChild(option);
+    }
   }
 
   buildPartList() {
@@ -209,6 +292,8 @@ export class UI {
       button.setAttribute('aria-pressed', String(active));
     }
     this.mobileFilter.value = group;
+    const groupLabel = this.groupLabels.get(group) || 'Весь механизм';
+    if (!this.selectedCanon) document.getElementById('selected-group').textContent = groupLabel;
     this.updateListVisibility();
   }
 
@@ -243,7 +328,7 @@ export class UI {
 
   resetSelection() {
     this.selectedCanon = null;
-    document.getElementById('selected-group').textContent = GROUPS[this.activeGroup] || GROUPS.all;
+    document.getElementById('selected-group').textContent = this.groupLabels.get(this.activeGroup) || 'Весь механизм';
     document.getElementById('selected-name').textContent = 'Выберите деталь';
     document.getElementById('selected-desc').textContent = 'Нажмите на деталь модели или на её название в каталоге, чтобы увидеть описание и назначение.';
     document.getElementById('selected-source').hidden = true;
